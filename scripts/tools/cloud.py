@@ -228,7 +228,7 @@ def upload(d, state, args):
     os.makedirs(up, exist_ok=True)
     subprocess.run(["git", "-C", ROOT, "bundle", "create", "-q", os.path.join(up, "repo.bundle"), "--all"], check=True)
     with open(os.path.join(up, "commits.txt"), "w") as f:
-        f.write("\n".join(args.commit) + "\n")
+        f.write("\n".join(state["commits"]) + "\n")
     doom, doom2 = env_iwads()
     shutil.copy(doom, os.path.join(up, "DOOM.WAD"))
     shutil.copy(doom2, os.path.join(up, "DOOM2.WAD"))
@@ -378,7 +378,9 @@ def main():
             p.error("give --commit")
         args.commit = [sh("git", "-C", ROOT, "rev-parse", "--short", c) for c in args.commit]
         os.makedirs(d, exist_ok=True)
-        state = dict(name=args.name, commits=args.commit, jobs=jobs(args), started=time.strftime("%F %T"))
+        state = dict(name=args.name, jobs=jobs(args), started=time.strftime("%F %T"))
+        # the commits to check out: --commit's, and any a --jobs line names
+        state["commits"] = list(dict.fromkeys(args.commit + [j[1] for j in state["jobs"]]))
         if not state["jobs"]:
             p.error("no jobs: give --idmaps, --nukage, --rescore, --plays, --videos or --jobs")
         save(d, state)
