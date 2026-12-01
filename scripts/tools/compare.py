@@ -40,6 +40,7 @@ RUBRIC = 4
 # whenever explore.py, playtest.py's planner or movement, or levels/ change.
 SAME_EXPLORER = [
     "3a514bf",   # round 4a: one switch, many lines; a doorway tried once per door and room
+    "3c71cdb",   # the merge into main: plan status and SAME_EXPLORER only
 ]
 TIC = 35
 CAP = 15 * 60 * TIC   # runs are cut off at 15 minutes
