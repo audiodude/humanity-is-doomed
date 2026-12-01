@@ -7,7 +7,8 @@ rule-2 seams (two wall materials meeting in one plane with no border texture
 between them) by sector, and a table of the research metrics (scripts/metrics/)
 with each one's median and interquartile range over the game's maps, flagged
 when outside it, then the resource curve and exposure flags along the route
-(levels/balance.py). The progression metrics reuse the build checks'
+(levels/balance.py), what each switch moves, and the excursions: optional floor
+far off the critical path. The progression metrics reuse the build checks'
 reach-model run.
 """
 import math
@@ -17,7 +18,9 @@ import sys
 from collections import Counter, defaultdict
 
 from .balance import health_rate, report, route_balance
+from .doom2 import BLUEARMOR, GREENARMOR, MONSTERS, POWERUPS, THING_NAMES, WEAPONS
 from .model import label_point
+from .wadmap import HARD, MULTI_ONLY
 
 METRICS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "metrics")
 
@@ -38,7 +41,8 @@ DOOM2 = {
     "sym_max": (0.4349, 0.5367, 0.642),
     "off_axis_frac": (0.1077, 0.2341, 0.3888),
     "axis_sector_frac": (0.2729, 0.389, 0.5),
-    "optional_area_share": (0.3285, 0.497, 0.7077),
+    "excursion_area_share": (0.02275, 0.2135, 0.3463),
+    "n_excursions": (0, 1, 2),
     "n_secrets": (2, 4, 6.75),
     "monsters_hard": (80, 111.5, 158),
     "hp_density_hard": (1021, 1985, 2477),
@@ -66,7 +70,8 @@ ULTIMATE = {
     "sym_max": (0.4617, 0.5495, 0.64),
     "off_axis_frac": (0.2326, 0.2909, 0.3598),
     "axis_sector_frac": (0.2087, 0.2927, 0.4099),
-    "optional_area_share": (0.3553, 0.4395, 0.587),
+    "excursion_area_share": (0.02925, 0.195, 0.3235),
+    "n_excursions": (1, 3, 3),
     "n_secrets": (2, 3.5, 6),
     "monsters_hard": (60.75, 90.5, 124.5),
     "hp_density_hard": (826.7, 1552, 2443),
@@ -94,7 +99,8 @@ LABELS = {
     "sym_max": "whole-map symmetry",
     "off_axis_frac": "off-axis share of line length",
     "axis_sector_frac": "axis-aligned share of rooms >= 128x128",
-    "optional_area_share": "optional share of area",
+    "excursion_area_share": "excursion share of floor (512+ off route)",
+    "n_excursions": "excursions of 2%+ of the floor",
     "n_secrets": "secrets",
     "monsters_hard": "monsters (UV)",
     "hp_density_hard": "monster HP per million units^2 (UV)",
@@ -216,7 +222,41 @@ def measure(level, lines, found):
         out.append(f"{LABELS[k]:<44} {fmt(v):>9}   {fmt(med)} [{fmt(q1)}-{fmt(q3)}]{flag}")
     lines, warnings = report(bal, level.game, own=not level.imported)
     sw_lines, sw_warnings = switch_report(md, route["switches"], list(level.sectors))
-    return out + lines + sw_lines, warnings + sw_warnings
+    return out + lines + sw_lines + excursion_report(md, route, list(level.sectors)), warnings + sw_warnings
+
+
+def excursion_report(md, route, names):
+    """Lines listing the map's excursions (progression_metrics.excursions) that
+    cover at least EXCURSION_MIN_SHARE of the reachable floor: the sectors they
+    cover, their share of the floor, how far off the critical path they
+    reach, and the UV monsters and the weapons, powerups and armor in them."""
+    import progression_metrics as pm
+    floor, trips = route["floor"], route["excursions"]
+    if not floor or not floor[0]:
+        return []
+    cell, n = floor[0], len(floor[0])
+    big = [(cells, deepest) for cells, deepest in trips if len(cells) >= pm.EXCURSION_MIN_SHARE * n]
+    head = (f"excursions (optional floor {pm.EXCURSION}+ walking units off the critical path, "
+            f"{pm.EXCURSION_MIN_SHARE:.0%}+ of the floor; damaging floor left out)")
+    if not big:
+        return [head + ": none"]
+    m = md.m
+    x0, y0 = pm.grid_origin(m)
+    where = defaultdict(list)
+    for t in m.things:
+        if not t.flags & MULTI_ONLY:
+            where[int((t.x - x0) / pm.GRID), int((t.y - y0) / pm.GRID)].append(t)
+    prize = set(WEAPONS) | set(POWERUPS) | {GREENARMOR, BLUEARMOR}
+    lines = [head + ": floor share, deepest point, UV monsters, pickups"]
+    for cells, deepest in big:
+        secs = Counter(md.nsec[cell[c]] for c in cells)
+        what = "/".join(names[o] if o < len(names) else f"sector {o}" for o, _ in secs.most_common(3))
+        things = [t for c in cells for t in where.get(c, ())]
+        monsters = sum(1 for t in things if t.type in MONSTERS and t.flags & HARD)
+        pickups = ", ".join(THING_NAMES[t.type].lower() for t in things if t.type in prize) or "nothing"
+        lines.append(f"  {what + ('...' if len(secs) > 3 else ''):<40} {len(cells) / n:>4.0%} "
+                     f"{deepest:>5.0f} deep, {monsters} monsters; {pickups}")
+    return lines
 
 
 def switch_report(md, views, names):

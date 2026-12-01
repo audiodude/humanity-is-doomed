@@ -1,7 +1,7 @@
 """Event-driven reachability model of the vanilla DOOM / DOOM II maps, and the
 layout/progression metrics derived from it (keys and locks, critical path,
-optional area, backtracking, loops, dead ends, one-way drops, teleporters,
-secrets, sky). Writes data/metrics/metrics_progression.csv.
+optional area, excursions, backtracking, loops, dead ends, one-way drops,
+teleporters, secrets, sky). Writes data/metrics/metrics_progression.csv.
 
 Run from the repo root:
     python3 scripts/metrics/progression_metrics.py          # all 68 maps
@@ -323,6 +323,140 @@ def scc(graph):
     return out
 
 
+GRID = 32      # spacing of the floor sample route_depths walks over
+EXCURSION = 512   # walking units off the critical path where floor stops being the route's own space
+EXCURSION_MIN_SHARE = 0.02   # share of the reachable floor an excursion needs to count in n_excursions
+
+
+def grid_origin(m):
+    """The corner route_depths keys its cells from: cell (i, j) holds the
+    point origin + ((i + .5) * GRID, (j + .5) * GRID)."""
+    return min(v[0] for v in m.verts), min(v[1] for v in m.verts)
+
+
+def route_depths(md, out, R, crit_seq):
+    """(cells, graph, dist): the reachable floor sampled every GRID units as
+    {cell: region}, keyed (i, j) from grid_origin; the walking graph over
+    those cells, {node: [(node, length)]}; and {node: walking distance from
+    the critical path}. The route is the model's own line: centroid -> portal
+    -> centroid through crit_seq, so splitting a sector moves it only by its
+    portals. Walking runs between neighbouring cells of a region and across
+    the passable lines of the final graph `out` (line nodes every GRID units,
+    so doors too thin to hold a cell still join); non-walk moves (teleports,
+    gaps, jumps) join their regions' inner points."""
+    m = md.m
+    x0, y0 = grid_origin(m)
+    xs, ys = [v[0] for v in m.verts], [v[1] for v in m.verts]
+    cell, cells_of = {}, defaultdict(list)
+    for i in range(int((max(xs) - x0) / GRID) + 1):
+        for j in range(int((max(ys) - y0) / GRID) + 1):
+            r = md.region_of_point(x0 + (i + .5) * GRID, y0 + (j + .5) * GRID)
+            if r in R:
+                cell[i, j] = r
+                cells_of[r].append((i, j))
+
+    def centre(c):
+        return x0 + (c[0] + .5) * GRID, y0 + (c[1] + .5) * GRID
+
+    adj = defaultdict(list)
+
+    def join(u, v, w):
+        adj[u].append((v, w))
+        adj[v].append((u, w))
+
+    for c, r in cell.items():
+        for dx, dy in ((1, 0), (0, 1), (1, 1), (1, -1)):
+            q = (c[0] + dx, c[1] + dy)
+            if cell.get(q) == r:
+                join(c, q, GRID * math.hypot(dx, dy))
+    samples = defaultdict(list)   # region -> [(node, point)] on its passable lines
+    for li, ln in enumerate(m.lines):
+        f, b = md.secs_of_line[li]
+        if b is None or f == b or f not in R or b not in R or (b not in out[f] and f not in out[b]):
+            continue
+        p, q = m.verts[ln.v1], m.verts[ln.v2]
+        n = max(1, int(math.dist(p, q) // GRID))
+        for k in range(n):
+            t = (k + .5) / n
+            node, pt = ("line", li, k), (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+            ci, cj = int((pt[0] - x0) / GRID), int((pt[1] - y0) / GRID)
+            for r in (f, b):
+                samples[r].append((node, pt))
+                for c in itertools.product((ci - 1, ci, ci + 1), (cj - 1, cj, cj + 1)):
+                    if cell.get(c) == r and (w := math.dist(pt, centre(c))) <= 1.5 * GRID:
+                        join(node, c, w)
+    for r, ss in samples.items():
+        if len(cells_of[r]) < 2:   # too thin for the grid (doors, steps): cross it line to line
+            for (u, pu), (v, pv) in itertools.combinations(ss, 2):
+                join(u, v, math.dist(pu, pv))
+    hubs = set()
+    for a in R:
+        for b, kind in out[a].items():
+            if kind != "walk" and b in R:
+                join(("inner", a), ("inner", b), 0.0)
+                hubs.update((a, b))
+    for r in hubs:
+        for c in cells_of[r]:
+            join(("inner", r), c, math.dist(md.inner[r], centre(c)))
+
+    dist = {}
+    for a, b in zip(crit_seq, crit_seq[1:]):
+        p = md.portal.get((min(a, b), max(a, b)))
+        if p is None:
+            continue
+        for r, u, v in ((a, md.centroid[a], p), (b, p, md.centroid[b])):
+            n = max(1, int(math.dist(u, v) / (GRID / 2)))
+            for t in range(n + 1):
+                c = (int((u[0] + (v[0] - u[0]) * t / n - x0) / GRID), int((u[1] + (v[1] - u[1]) * t / n - y0) / GRID))
+                if cell.get(c) == r:
+                    dist[c] = 0.0
+    if not dist:   # start and exit in one region
+        dist.update((c, 0.0) for c in cells_of[crit_seq[0]])
+    pq = [(0.0, i, c) for i, c in enumerate(dist)]   # the index breaks ties between unlike node keys
+    heapq.heapify(pq)
+    tie = len(pq)
+    while pq:
+        d, _, u = heapq.heappop(pq)
+        if d > dist[u]:
+            continue
+        for v, w in adj[u]:
+            if d + w < dist.get(v, math.inf):
+                dist[v] = d + w
+                tie += 1
+                heapq.heappush(pq, (d + w, tie, v))
+    return cell, adj, dist
+
+
+def excursions(md, floor, crit):
+    """[(cells, deepest)] of the stretches of floor at least EXCURSION walking
+    units off the critical path that connect by walking, largest first: the
+    excursions a player has to choose to make. floor: route_depths. Floor of
+    the regions the critical path crosses (a boss arena, the plaza it runs
+    over) and damaging floor (the nukage beside a walkway) never count."""
+    cell, graph, dist = floor
+
+    def far(u):
+        r = cell.get(u)
+        return EXCURSION <= dist.get(u, math.inf) < math.inf and (
+            r is None or r not in crit and md.sec(r).special not in dw.DAMAGE_SPECIALS)
+    seen, trips = set(), []
+    for u0 in cell:
+        if u0 in seen or not far(u0):
+            continue
+        seen.add(u0)
+        comp, todo = [], [u0]
+        while todo:
+            u = todo.pop()
+            if u in cell:
+                comp.append(u)
+            for v, _ in graph[u]:
+                if v not in seen and far(v):
+                    seen.add(v)
+                    todo.append(v)
+        trips.append((comp, max(dist[c] for c in comp)))
+    return sorted(trips, key=lambda x: -len(x[0]))
+
+
 def analyse(md, res):
     """The metrics row (and debug data) of a model and its run (run with snapshots)."""
     m = md.m
@@ -583,6 +717,13 @@ def analyse(md, res):
             mst += w
     row["crit_tour_share"] = round(crit_len / (2 * mst), 3) if ex and mst else ""
 
+    # ---- excursions: optional floor far enough off the critical path to be a trip of its own
+    floor = route_depths(md, out, R, crit_seq) if ex else None
+    trips = excursions(md, floor, uniq) if floor and floor[0] else []
+    n_cells = len(floor[0]) if floor else 0
+    row["excursion_area_share"] = round(sum(len(c) for c, _ in trips) / n_cells, 3) if n_cells else ""
+    row["n_excursions"] = sum(1 for c, _ in trips if len(c) >= EXCURSION_MIN_SHARE * n_cells) if n_cells else ""
+
     # ---- teleporters
     row["n_teleport_lines"] = len(md.teleports)
     row["n_teleporters"] = len({(b, ds) for i, f, b, ds, _ in md.teleports if f in R})
@@ -635,7 +776,7 @@ def analyse(md, res):
         row[pre + "switch_hidden_max_dist"] = max((v["dist"] for v in hidden if v["dist"] != math.inf), default="")
     debug = dict(model=md, res=res, goals=goals, keys_req=keys_req, required=required,
                  effective=effective, key_dep=key_dep, crit_seq=crit_seq, legs=legs, room=room, exit=ex,
-                 switches=views)
+                 switches=views, floor=floor, excursions=trips)
     return row, debug
 
 
