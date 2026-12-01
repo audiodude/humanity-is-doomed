@@ -18,7 +18,9 @@ in ~/.cache/playtest/cloud/NAME/, so `resume` picks a run up after a power cut.
 Job sets, for each --commit:
   --idmaps   the explorer on every id map whose exit isn't a boss death, seeds 1-3
   --nukage   the six NUKAGE maps without a boss gate, seeds 1-3
-  --rescore  compare.py on every blind play not spoiled; the compare-<commit>/
+  --rescore  compare.py on every blind play not spoiled and not yet scored at
+             the commit (to score one again, delete its compare-<commit>/
+             folder, or give it in --jobs); the compare-<commit>/
              folders (and a first score, for a play that had none) are copied
              back into the local plays folder
   --plays    the explorer, seeds 1-3, on the map of each named play folder
@@ -123,7 +125,8 @@ def jobs(args):
     out = []
     for c in args.commit:
         if args.rescore:   # the longest jobs first
-            out += [(f"rescore-{c}-{f}", c, f"$PY $TREE/scripts/tools/compare.py $PLAYS/{f}") for f, _m in pool_plays()]
+            out += [(f"rescore-{c}-{f}", c, f"$PY $TREE/scripts/tools/compare.py $PLAYS/{f}") for f, _m in pool_plays()
+                    if not os.path.exists(os.path.join(PLAYS, f, f"compare-{c}", "scores.json"))]
         for f in args.plays:
             with open(os.path.join(PLAYS, f, "meta.json")) as fh:
                 meta = json.load(fh)
