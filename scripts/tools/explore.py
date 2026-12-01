@@ -41,6 +41,10 @@ uses them all. A switch whose use opened what was shut right behind it (a door
 with switches on its faces) is a door from then on, all its faces: it walks
 through it, using it, as through any door.
 
+It knows floors and ceilings only as it last saw them, or heard them move
+within HEAR: a door a switch opened out of its sight is shut to it until it
+sees it open, as for a player (lifts excepted: it rides those as they are).
+
 With no edge left, it goes and looks round beside walls it has seen the floor
 up to but never the face of (seen from afar at a slant: a switch in a niche),
 once each. When none is left it goes and stands in places it has only seen
@@ -234,6 +238,7 @@ class Explorer(pt.Run):
         self.moves = 0            # times since the last progress something it saw moved
         self.movers = set()       # the sectors it has seen move since the last progress
         self._h_last, self._seen_n, self._seen_secs = None, -1, set()
+        self._known = None        # sector -> (floor, ceiling) as it last saw or heard it
         self.visited = set()      # cells within VISITED of where it has been
         # Doors a player can open by hand: line -> (door sector, key). Once
         # it has seen one, it can walk through it, opening it on the way.
@@ -380,10 +385,12 @@ class Explorer(pt.Run):
         g, plan = self.geo, self.plan
         h = self.heights()
         closed = {s for s, (f, c) in enumerate(h) if c - f <= 0}
+        moved = set()
         if self._h_look is not None:
             for s, hs in enumerate(h):
                 if hs != self._h_look[s]:
                     self.moved_at[s] = self.tics
+                    moved.add(s)
         self._h_look = h
         # A lift that didn't come, heard moving: something called it, it may come now.
         for s in [s for s, was in self.dead.items() if h[s] != was and math.dist((x, y), self.middle(s)) <= HEAR]:
@@ -393,6 +400,7 @@ class Explorer(pt.Run):
         self.visited |= {(here[0] + i, here[1] + j) for i in range(-VISITED, VISITED + 1)
                          for j in range(-VISITED, VISITED + 1) if i * i + j * j <= VISITED * VISITED}
         self.samples.append((self.tics, g.cell_sector[plan.cell((x, y))[1]][plan.cell((x, y))[0]], x, y))
+        seen = {g.cell_sector[here[1]][here[0]]}
         ang = self.var("ANGLE")
         for k in range(RAYS):
             a = math.radians(ang - FOV / 2 + FOV * k / (RAYS - 1))
@@ -411,6 +419,7 @@ class Explorer(pt.Run):
                 stop = not inside   # (but a wall on the map's very edge is seen first)
                 for _t, i in sorted(hits):
                     self.seen_lines.add(i)
+                    seen.update(g.lines[i][5:7])
                     if self.blocks(i, closed):
                         stop = True
                         break
@@ -418,6 +427,11 @@ class Explorer(pt.Run):
                     break
                 self.known.add(qc)
                 prev, pc = q, qc
+        # What it knows of the heights: what it saw just now, and what it heard move.
+        if self._known is None:
+            self._known = list(h)
+        for s in (seen | {s for s in moved if math.dist((x, y), self.middle(s)) <= HEAR}) - {None}:
+            self._known[s] = h[s]
 
     def look_round(self):
         for _ in range(24):
@@ -473,9 +487,18 @@ class Explorer(pt.Run):
         have = self.keys()
         return {bs for i, (bs, key) in self.door_lines.items() if i in self.seen_lines and (not key or key in have)}
 
+    def heights_known(self):
+        """The heights as it knows them: each sector as it last saw or heard
+        it, lifts as they are."""
+        h = self.heights()
+        if self._known is None:
+            self._known = list(h)
+        lifts = self.geo.lifts
+        return [h[s] if s in lifts else k for s, k in enumerate(self._known)]
+
     def route_heights(self, doors):
-        """The live heights, with the doors it can open taken as open."""
-        h = list(self.heights())
+        """The heights as it knows them, with the doors it can open taken as open."""
+        h = self.heights_known()
         for s in doors:
             top = min(h[n][1] for n in self.geo.neighbours(s)) - 4
             h[s] = (h[s][0], max(h[s][1], top))
@@ -510,7 +533,7 @@ class Explorer(pt.Run):
         # A cell whose box stands on a step its centre is beside (the side of
         # a stair, a ledge's lip) holds the player up only while it doesn't
         # drift off: a way up the middle costs less than one along the edge.
-        h = self.heights()
+        h = self.heights_known()
 
         def edge(n):
             f, s = lv[n[1]][n[0]], g.cell_sector[n[1]][n[0]]
@@ -599,7 +622,7 @@ class Explorer(pt.Run):
         Given a line to `use`, only cells it's within reach of from there."""
         c = self.plan.cell(p)
         s = self.sector_at(p) if lv else None
-        f = None if s is None else self.heights()[s][0]
+        f = None if s is None else self.heights_known()[s][0]
         ends = self.geo.lines[line][:2] if line is not None else None
         reach = self.geo.lines[use][:2] if use is not None else None
 
@@ -661,7 +684,7 @@ class Explorer(pt.Run):
                 c = self.near((x, y), dist, lv, pick=True)
                 if c:
                     out.append((dist[c], "key", c, ("key", oid, name, (x, y))))
-        h = self.heights()
+        h = self.heights_known()
         for i in self.seen_lines:
             a, b, flags, sp, _tag, fs, bs = self.geo.lines[i]
             spec = SPECIALS.get(sp)
@@ -1360,7 +1383,7 @@ class Explorer(pt.Run):
         ("wall"), and edges between two floors it has seen, can walk across
         and has never walked between ("cross": a walk-over line is invisible,
         so a stuck player crosses where they haven't)."""
-        h = self.heights()
+        h = self.heights_known()
         g, plan = self.geo, self.plan
         out = []
         for i in self.seen_lines:
@@ -1456,12 +1479,13 @@ class Explorer(pt.Run):
         return self._seen_secs - self.doors()
 
     def notice_moves(self):
-        """A floor or ceiling it has seen moved since it last looked (a walk-over
-        line it crossed, a switch far off): the edges it has looked round from
+        """A floor or ceiling it has seen moved since it last looked, as far
+        as it knows (seen, or heard: a walk-over line it crossed, a switch it
+        used): the edges it has looked round from
         and the places it couldn't reach are worth another try, as for progress,
         a few times between real progress, and once for each thing that moves
         (a crusher or a platform goes on moving)."""
-        h = self.heights()
+        h = self.heights_known()
         last, self._h_last = self._h_last, h
         if last is None or self.moves >= MOVES:
             return False
@@ -1483,9 +1507,9 @@ class Explorer(pt.Run):
         (up to 5 s) for it to stop, then look again. True if anything moved."""
         moved = False
         for _ in range(35):
-            h = self.heights()
+            h = self.heights_known()
             self.tic(n=5)
-            if not any(self.heights()[s] != h[s] for s in self.seen_sectors()):
+            if not any(self.heights_known()[s] != h[s] for s in self.seen_sectors()):
                 break
             moved = True
         if moved:
