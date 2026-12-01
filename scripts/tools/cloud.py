@@ -1,7 +1,8 @@
 """cloud.py: run explorer checks on one AWS Spot instance instead of this machine.
 
     python3 scripts/tools/cloud.py run NAME --commit C [--commit C2] [--idmaps] [--nukage]
-                                   [--rescore] [--plays FOLDER,...] [--jobs FILE] [--hours 2.5]
+                                   [--rescore] [--plays FOLDER,...] [--videos FOLDER,...|counted]
+                                   [--jobs FILE] [--hours 2.5]
     python3 scripts/tools/cloud.py resume NAME    # after this machine lost power or the run was killed
     python3 scripts/tools/cloud.py report NAME    # exits per commit, side by side
     python3 scripts/tools/cloud.py cleanup NAME   # terminate the instance, delete its key pair and security group
@@ -21,12 +22,18 @@ Job sets, for each --commit:
              folders (and a first score, for a play that had none) are copied
              back into the local plays folder
   --plays    the explorer, seeds 1-3, on the map of each named play folder
+  --videos   videos to code mismatches by (rubric section 6), 640x480 with sound:
+             the person's play and the explorer's seeds 1-3 as compare.py runs
+             them, for each named play folder, or every play that counts at
+             the commit ("counted": in the pool, not spoiled, out of scope or
+             Bot-limited there); they land in results/ as
+             videos-COMMIT-FOLDER-0.mp4 (the person) and -1, -2, -3 (the seeds)
   --jobs     extra lines: NAME<TAB>COMMIT<TAB>COMMAND, run with bash in a scratch
              folder; $PY (uv run with vizdoom), $TREE (the commit's files),
              $PLAYS, $DOOM_WAD and $DOOM2_WAD are set; output goes to NAME.txt
 
 Results land in ~/.cache/playtest/cloud/NAME/results/: one text file per job,
-named SET-COMMIT-.... Needs the AWS CLI
+named SET-COMMIT-..., and the videos. Needs the AWS CLI
 signed in (`aws login`), ssh, and git. About $1 an hour of instance time.
 """
 import argparse
@@ -65,7 +72,7 @@ first=$(ls -d trees/* | head -1); (cd run && uv run -q --project ~/batch/$first 
 job() { name=$1; c=$2; shift 2
   mkdir -p ~/batch/run/$name && cd ~/batch/run/$name
   TREE=~/batch/trees/$c PLAYS=~/.local/share/playtest/plays DOOM_WAD=~/batch/DOOM.WAD DOOM2_WAD=~/batch/DOOM2.WAD \
-  PY="uv run -q --project $HOME/batch/trees/$c --with vizdoom" \
+  OUT=~/batch/results PY="uv run -q --project $HOME/batch/trees/$c --with vizdoom" \
     timeout 3600 bash -c "$*" > ~/batch/results/$name.txt.part 2>&1
   mv ~/batch/results/$name.txt.part ~/batch/results/$name.txt; }
 export -f job
@@ -120,6 +127,19 @@ def jobs(args):
             wads = " ".join(f"$PLAYS/{f}/{w}" for w in meta["wads"])
             out += [(f"plays-{c}-{f}-{s}", c, f"$PY $TREE/scripts/tools/playtest.py {wads} {meta['map']} --explore "
                      f"--skill {meta['skill']} --seed {s}") for s in SEEDS]
+        videos = ([f for f, m in pool_plays() if not m.get("out_of_scope") and c not in m.get("bot_limited", ())]
+                  if args.videos == ["counted"] else args.videos)
+        for f in videos:
+            with open(os.path.join(PLAYS, f, "meta.json")) as fh:
+                meta = json.load(fh)
+            # as compare.py runs it: the play's own WADs, skill and IWAD, 15 minutes at most
+            run = (f"$PY $TREE/scripts/tools/playtest.py {' '.join(f'$PLAYS/{f}/{w}' for w in meta['wads'])} "
+                   f"{meta['map']} --skill {meta['skill']} "
+                   f"--iwad {'$DOOM_WAD' if os.path.basename(meta['iwad']).upper() == 'DOOM.WAD' else '$DOOM2_WAD'}")
+            out.append((f"videos-{c}-{f}-0", c, f"{run} --replay --recording $PLAYS/{f}/play.lmp "
+                                               f"--video $OUT/videos-{c}-{f}-0.mp4"))
+            out += [(f"videos-{c}-{f}-{s}", c, f"{run} --explore --seed {s} --max-time 15; {run} --replay --explore "
+                     f"--seed {s} --video $OUT/videos-{c}-{f}-{s}.mp4") for s in SEEDS]
         if args.idmaps:
             for m in ID_MAPS:
                 if m in BOSS_EXITS:
@@ -209,7 +229,7 @@ def upload(d, state, args):
     doom, doom2 = env_iwads()
     shutil.copy(doom, os.path.join(up, "DOOM.WAD"))
     shutil.copy(doom2, os.path.join(up, "DOOM2.WAD"))
-    if args.rescore or args.plays:
+    if args.rescore or args.plays or args.videos:
         with tarfile.open(os.path.join(up, "plays.tar"), "w") as t:
             t.add(PLAYS, arcname="plays")
     with open(os.path.join(up, "jobs.tsv"), "w") as f:
@@ -219,7 +239,7 @@ def upload(d, state, args):
     sh("scp", "-q", *ssh_args(d, state), *glob.glob(os.path.join(up, "*")), f"ubuntu@{state['host']}:batch/",
        timeout=1800)
     remote(d, state, "sudo apt-get -qq update >/dev/null 2>&1; "
-                     "sudo apt-get -qq install -y libsdl2-2.0-0 libgl1 >/dev/null 2>&1; "
+                     "sudo apt-get -qq install -y libsdl2-2.0-0 libgl1 ffmpeg >/dev/null 2>&1; "
                      "cd ~/batch && chmod +x run.sh && (setsid nohup ./run.sh > run.log 2>&1 < /dev/null &)",
            timeout=900)
     shutil.rmtree(up)
@@ -306,7 +326,7 @@ def report(d):
     for f in glob.glob(os.path.join(res, "*.txt")):
         name = os.path.basename(f)[:-4]
         kind, commit, rest = name.split("-", 2)
-        if kind == "rescore":
+        if kind not in ("idmaps", "nukage", "plays"):
             continue
         what, seed = rest.rsplit("-", 1)
         with open(f) as fh:
@@ -343,6 +363,7 @@ def main():
     p.add_argument("--nukage", action="store_true")
     p.add_argument("--rescore", action="store_true")
     p.add_argument("--plays", type=lambda s: [x for x in s.split(",") if x], default=[])
+    p.add_argument("--videos", type=lambda s: [x for x in s.split(",") if x], default=[])
     p.add_argument("--jobs")
     p.add_argument("--hours", type=float, default=2.5, help="the instance shuts itself down after this (default 2.5)")
     args = p.parse_args()
@@ -358,7 +379,7 @@ def main():
         os.makedirs(d, exist_ok=True)
         state = dict(name=args.name, commits=args.commit, jobs=jobs(args), started=time.strftime("%F %T"))
         if not state["jobs"]:
-            p.error("no jobs: give --idmaps, --nukage, --rescore, --plays or --jobs")
+            p.error("no jobs: give --idmaps, --nukage, --rescore, --plays, --videos or --jobs")
         save(d, state)
         print(f"{len(state['jobs'])} jobs at {', '.join(args.commit)}", flush=True)
     else:
