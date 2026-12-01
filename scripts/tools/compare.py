@@ -39,8 +39,7 @@ RUBRIC = 4
 # filed under any of them and this checkout's commit. Empty it, and rescore,
 # whenever explore.py, playtest.py's planner or movement, or levels/ change.
 SAME_EXPLORER = [
-    "2830ed5",   # round 3c: lifts by their switches, only ones that look like switches
-    "7bf3395",   # the merge into main: plan status and SAME_EXPLORER only
+    "3a514bf",   # round 4a: one switch, many lines; a doorway tried once per door and room
 ]
 TIC = 35
 CAP = 15 * 60 * TIC   # runs are cut off at 15 minutes
