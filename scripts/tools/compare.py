@@ -41,6 +41,7 @@ RUBRIC = 4
 SAME_EXPLORER = [
     "4ba3364",   # round 4b: heights as it saw or heard them, not live
     "40bd1f5",   # a comment only (HEAR)
+    "24c2bad",   # the merge into main: plan status and SAME_EXPLORER only
 ]
 TIC = 35
 CAP = 15 * 60 * TIC   # runs are cut off at 15 minutes
