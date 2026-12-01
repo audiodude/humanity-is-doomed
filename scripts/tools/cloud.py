@@ -77,8 +77,11 @@ job() { name=$1; c=$2; shift 2
   mv ~/batch/results/$name.txt.part ~/batch/results/$name.txt; }
 export -f job
 tr '\t' '\n' < jobs.tsv | xargs -d '\n' -n 3 -P PARALLEL bash -c 'job "$@"' _
+# only the compare folders this run wrote: the rest are the uploaded copies,
+# and bringing them back would undo whatever changed locally meanwhile
 tar -czf out.tgz results -C ~/.local/share/playtest \
-  $(cd ~/.local/share/playtest && for c in $(cat ~/batch/commits.txt); do ls -d plays/*/compare-$c; done 2>/dev/null) \
+  $(cd ~/.local/share/playtest && for c in $(cat ~/batch/commits.txt); do
+      find plays -path "*/compare-$c/scores.json" -newer ~/batch/jobs.tsv -printf '%h\n'; done) \
   $(cd ~/.local/share/playtest && ls plays/*/meta.json 2>/dev/null)
 touch DONE
 """
@@ -281,7 +284,8 @@ def wait_and_fetch(d, state):
 
 
 def merge_plays(d):
-    """Copy the instance's compare-<commit>/ folders into the local plays, and
+    """Copy the files of the compare-<commit>/ folders the run wrote into the
+    local plays (keeping local files it didn't write, such as codes.json), and
     a first score into a play's meta.json that had none."""
     for folder in glob.glob(os.path.join(d, "plays", "*")):
         name = os.path.basename(folder)
@@ -289,10 +293,7 @@ def merge_plays(d):
         if not os.path.isdir(here):
             continue
         for cmp_dir in glob.glob(os.path.join(folder, "compare-*")):
-            dst = os.path.join(here, os.path.basename(cmp_dir))
-            if os.path.exists(os.path.join(cmp_dir, "scores.json")):
-                shutil.rmtree(dst, ignore_errors=True)
-                shutil.copytree(cmp_dir, dst)
+            shutil.copytree(cmp_dir, os.path.join(here, os.path.basename(cmp_dir)), dirs_exist_ok=True)
         with open(os.path.join(folder, "meta.json")) as f:
             theirs = json.load(f)
         with open(os.path.join(here, "meta.json")) as f:
