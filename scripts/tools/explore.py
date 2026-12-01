@@ -21,7 +21,9 @@ by walking distance over floor it has seen:
     the key, that door is what it's after)
   - a shut door with no use action (it has a door's texture, and a
     walk-over line in front of it opens it): it walks up to it and uses it,
-    once, as a wall search does ("found" in the report if it opened)
+    once for each door and room it's in (the door's or a post's other faces
+    are the same door), as a wall search does ("found" in the report if it
+    opened)
   - a teleporter it has seen and not been through (a player knows a pad),
     if the pad has room to stand on: it steps on from the side that works,
     from a floor level with it
@@ -33,9 +35,11 @@ it can get within reach of it (a switch on a ledge it can't climb to isn't
 one to walk under); a walk-over exit only from a floor level with it. A key
 or switch it couldn't get to is given up after three goes and tried again a
 minute later, two minutes after the second time it gives up on it, and so on.
-A switch whose use opened what was shut right behind it (a door with switches
-on its faces) is a door from then on: it walks through it, using it, as
-through any door.
+A switch is every line with its action and tag that touches it (a round
+pillar's faces, a strip of small switch lines, the faces of a door): using one
+uses them all. A switch whose use opened what was shut right behind it (a door
+with switches on its faces) is a door from then on, all its faces: it walks
+through it, using it, as through any door.
 
 With no edge left, it goes and looks round beside walls it has seen the floor
 up to but never the face of (seen from afar at a slant: a switch in a niche),
@@ -156,6 +160,7 @@ LINK = 4              # cells a teleporter it has used costs to go through
 HEAR = 1024           # a lift moving this close is heard
 RECENT = 6 * 35       # a sector that moved this recently before it used a wall moves by itself
 PICK = 48             # a key on a ledge is in reach from a cell this close: it walks on to touch it
+SWITCH_GAP = 16       # switch lines with the same action and tag this close are one switch
 
 
 class Teleported(Exception):
@@ -247,6 +252,27 @@ class Explorer(pt.Run):
         for i, (a, b, *_rest) in enumerate(geo.lines):
             self.line_ends.setdefault(a, []).append(i)
             self.line_ends.setdefault(b, []).append(i)
+        # One switch, many lines: lines with the same switch action and tag
+        # within SWITCH_GAP of each other, in chains (line -> all of them).
+        self.switch_of = {}
+        same = {}
+        for i, (_a, _b, _f, sp, tag, _fs, _bs) in enumerate(geo.lines):
+            if sp in SPECIALS and SPECIALS[sp].trigger in ("S1", "SR", "G1", "GR"):
+                same.setdefault((sp, tag), []).append(i)
+        for lines in same.values():
+            left = set(lines)
+            while left:
+                group, todo = set(), [left.pop()]
+                while todo:
+                    k = todo.pop()
+                    group.add(k)
+                    near = {j for j in left if min(pt.seg_dist(p, *geo.lines[q][:2]) for p, q in
+                                                   ((geo.lines[k][0], j), (geo.lines[k][1], j),
+                                                    (geo.lines[j][0], k), (geo.lines[j][1], k))) <= SWITCH_GAP}
+                    left -= near
+                    todo += near
+                for k in group:
+                    self.switch_of[k] = tuple(sorted(group))
         self.searched = set()     # (line, side) of walls it used and shot at
         self.searching = False    # searching the walls since the last progress
         self.crossed = set()      # {sector, sector} pairs of floors it has walked between
@@ -690,13 +716,16 @@ class Explorer(pt.Run):
                     out.append((d, kind, c, ("line", i, spec, side)))
         closed = {s for s, (f, c) in enumerate(h) if c - f <= 0}
         # A shut door with no use action (one a walk-over line in front of it
-        # opens): it looks like a door, so it walks up to it and tries it, once.
+        # opens): it looks like a door, so it walks up to it and tries it, once
+        # for each door and room it's in (its other faces are the same door).
+        g = self.geo
+        tried = {(g.lines[j][6 - s], g.lines[j][5 + s]) for j, s in self.searched}
         for i in self.seen_lines:
-            if i in self.door_lines or SPECIALS.get(self.geo.lines[i][3]):
+            if i in self.door_lines or SPECIALS.get(g.lines[i][3]):
                 continue
             for side in self.wall_sides(i, h):
-                far = self.geo.lines[i][6 - side]
-                if far in closed and (i, side) not in self.searched and self.doorish(i, side):
+                far = g.lines[i][6 - side]
+                if far in closed and (far, g.lines[i][5 + side]) not in tried and self.doorish(i, side):
                     c = self.near(self.spot(i, side, 32), dist, use=i)
                     if c:
                         out.append((dist[c], "doorway", c, ("wall", i, side)))
@@ -1012,9 +1041,9 @@ class Explorer(pt.Run):
             self.done.add(("door", bs))
             self.event(kind, f"{self.name(bs)}" + (f" ({spec.key} key)" if spec.key else ""), bool(spec.key))
         else:
-            self.done.add(("line", i))
+            self.done.update(("line", j) for j in self.switch_of.get(i, (i,)))
             if kind == "again":
-                self.again.add(i)
+                self.again.update(self.switch_of.get(i, (i,)))
             moved = sorted({self.name(t) for t in self.tagged(tag)})
             self.event("shot" if spec.trigger in ("G1", "GR") else "switch" if kind == "again" else kind,
                        f"{spec.trigger} {spec.kind} by {self.name(fs)}"
@@ -1048,9 +1077,11 @@ class Explorer(pt.Run):
         if far is not None and pressed[far][1] - pressed[far][0] < pt.HEIGHT_P \
                 and self.heights()[far][1] > pressed[far][1]:
             # Using it opened what was shut right behind it: a door it can
-            # open again with it, from this side (another switch on the far
-            # face is another door line, once it has used that one).
-            self.door_lines[i] = (far, spec.key)
+            # open again with it, and with the switch's other lines on that
+            # door's faces, from their side.
+            for j in self.switch_of.get(i, (i,)):
+                if (self.geo.lines[j][6], self.geo.lines[j][5])[side] == far:
+                    self.door_lines[j] = (far, spec.key)
         if kind in ("switch", "again") and not heard:
             self.look_round()   # as a player does: what did that do?
 
@@ -1153,7 +1184,7 @@ class Explorer(pt.Run):
             pressed, lifts = self.heights(), self.seen_lifts()
             self.press()
             if spec.trigger == "S1":
-                self.done.add(("line", i))
+                self.done.update(("line", j) for j in self.switch_of.get(i, (i,)))
             self.event("switch", f"{spec.trigger} {spec.kind} by {self.name(fs)}, to call {self.name(s)}", False)
             for _ in range(40):
                 self.tic()
