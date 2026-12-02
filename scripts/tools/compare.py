@@ -310,17 +310,23 @@ def write_report(sc, human, bots, head):
             f"S5 stall precision  {pf(sc['S5'], 1 / 2)}",
             f"S6 lures            {len(sc['lures'])}",
             f"S7 bot traps        {len(sc['traps'])}",
-            f"verdict: {sc['verdict']} (unless the mismatches below make it Bot-limited)",
-            "", "to give a cause code (docs/explore-rubric.md section 6):"]
+            f"verdict: {sc['verdict']} (unless the mismatches below make it Bot-limited)"]
+
+    def spot(h):
+        a, b = h["span"]
+        ls = ", ".join(f"{pt.clock(t)} ({pt.clock(t - a)} in)" for t in h["presses"])
+        return (f"  {'lost stretch' if ls else 'your stall'} {pt.clock(a)}-{pt.clock(b)}"
+                + (f", L at {ls}," if ls else "") + f" around {hot(h['area'])}")
+    # The spots the seeds predicted, as the mismatches below are listed: a map
+    # review reads these first (doom-test, section 6).
+    out += ["", "where you and the seeds agree (same phase, same place):"]
+    out += [spot(h) + f": also seeds {', '.join(map(str, h['on']))}" for h in sc["items"] if h["ok"]] or ["  nothing"]
+    out += ["", "to give a cause code (docs/explore-rubric.md section 6):"]
     todo = 0
     for h in sc["items"]:
         if not h["ok"]:
             todo += 1
-            a, b = h["span"]
-            ls = ", ".join(f"{pt.clock(t)} ({pt.clock(t - a)} in)" for t in h["presses"])
-            out.append(f"  {'lost stretch' if ls else 'your stall'} {pt.clock(a)}-{pt.clock(b)}"
-                       + (f", L at {ls}," if ls else "")
-                       + f" around {hot(h['area'])}: predicted on {len(h['on'])} of {len(seeds)} seeds")
+            out.append(spot(h) + f": predicted on {len(h['on'])} of {len(seeds)} seeds")
     for g in sc["recurring"]:
         if not g["ok"]:
             todo += 1

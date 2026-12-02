@@ -1,6 +1,6 @@
 ---
 name: doom-test
-description: Playtest a DOOM II level in this repo: the build's static balance curve, then ViZDoom route script, wiring run, combat-bot balance runs, explore runs for where players get lost, screenshots. Use after building or changing a map, or when asked whether a map works, is balanced, or is easy to find the way through.
+description: Playtest a DOOM II level in this repo: the build's static balance curve, then ViZDoom route script, wiring run, combat-bot balance runs, explore runs checked against the user's own play for where players get lost, screenshots. Use after building or changing a map, or when asked whether a map works, is balanced, or is easy to find the way through.
 ---
 
 Prove the map plays: the intended route works end to end, and a fight through it is survivable with the health and ammo the map provides. The map comes from `doom-build`; its design doc (`levels/designs/<module>.md`) says what the route is.
@@ -79,22 +79,37 @@ Then extract frames around the death times (`ffmpeg -ss M:SS -i … -frames:v 1 
 
 Done when all three seeds have been run and read, every death cluster and skipped step is classified, every map problem is fixed or written down with why it stays, and the wiring run still passes.
 
-## 6. Explore runs
+## 6. Explore runs and the user's play
 
-Run `--explore` on seeds 1, 2 and 3, in parallel. No script: the bot finds its own way knowing only what it has seen, with monsters removed and god mode on, so the run measures finding the way, not fighting.
+The explorer (`--explore`) finds its own way knowing only what it has seen, with monsters removed and god mode on, so it measures finding the way, not fighting. Its stalls are **hints**: against the user's blind plays it predicted about half the places they got lost, and about two in three of its recurring stalls were places they stalled too ([docs/explorer-plan.md](../../../docs/explorer-plan.md)). The user plays every map. Their play says where a player gets lost; the seeds say which of their **spots** other players likely share, and where else to look.
 
-```sh
-uv run -q --with vizdoom scripts/tools/playtest.py <module> --explore --seed N
-```
+1. **Their play first,** before they see any explore output, so the bot's stalls don't steer it. Ask for it in a bold block and wait until they say they've played:
 
-Read each report: the timeline (keys, switches with what they moved, doors, exit; also `teleport`, `lift`, `shot`, `switch ... again`, `search` and `found`, which aren't progress), walked distance against the critical path, how much of the map it saw, and the longest stretches with no key, switch, locked door or exit, with the sectors it spent them in. A stretch in the same sectors on every seed is a place players get lost: the way on is out of sight, a switch's effect is far off and unseen, or the goal looks reachable and isn't. A `search` inside it means the bot ran out of ideas and started pressing walls; a `found` there is a secret door or hidden switch the route depends on. A stretch on one seed only is the seed's order. `NO EXIT ... nothing left it knows to try` on a map without a `bossaction` gate means the way on needs something the explorer can't find (a running jump, a gun line or barrel with no switch texture, a timed door or lift it's too slow for) or a bot weakness; watch it with `--replay --explore --seed N` before calling it.
+   **Play the map, pressing L whenever you feel lost and K to stop: `uv run --with vizdoom scripts/tools/playtest.py <module> --play`**
 
-A recurring stretch is a description, not a defect. Some searching is part of DOOM, and side areas and lures that pull players off the route add fun and dimension; a map with no wrong turns is one strangely shaped corridor. Report each recurring stretch with its likely cause and leave the call to the designer. Change the map only when the stretch is unintended *and* unfair: the way on gives no cue at all, a switch's effect can't be seen or heard, or a goal looks reachable and isn't. Then the fix is a cue (a window or sightline onto what a switch moves, light or a texture on the way on, the key or exit visible from where the player stalls), not a shorter or more linear map. Rerun the three seeds after any change.
+   The play is the newest folder in `~/.local/share/playtest/plays/` whose `meta.json` has `"module": "<module>"`. Only a play with no monsters (the default) is compared.
 
-Until the explorer passes the bar in [docs/explore-rubric.md](../../../docs/explore-rubric.md) (scored by `scripts/tools/compare.py` against people's `--play` runs), its stretches are hints about where players search, not evidence.
+2. **Compare.** It runs seeds 1, 2 and 3 on the play's copy of the map and writes `compare-<commit>/` into the play folder: each seed's explore report (`seedN.txt`) and `report.txt`.
 
-Done when all three seeds have been run and read, and every stretch that recurs across seeds is written into the doc's Targets section as intended (and why) or fixed with a cue.
+   ```sh
+   uv run -q --with vizdoom scripts/tools/compare.py ~/.local/share/playtest/plays/<folder>
+   ```
+
+   Read each seed's report: the timeline (keys, switches with what they moved, doors, exit; also `teleport`, `lift`, `shot`, `switch ... again`, `search` and `found`, which aren't progress), walked distance against the critical path, how much of the map it saw, and the longest stretches with no key, switch, locked door or exit, with the sectors it spent them in. A stretch in the same sectors on every seed is a recurring stall, and its usual causes are a way on out of sight, a switch whose effect is far off and unseen, or a goal that looks reachable and isn't. A `search` inside it means the bot ran out of ideas and started pressing walls; a `found` there is a secret door or hidden switch the route depends on. A stretch on one seed only is the seed's order. `NO EXIT ... nothing left it knows to try` on a map without a `bossaction` gate means the way on needs something the explorer can't find (a running jump, a gun line or barrel with no switch texture, a timed door or lift it's too slow for) or a bot weakness.
+
+3. **Sort the spots** in `report.txt`:
+   - **Shared** ("where you and the seeds agree"): a lost stretch or stall of theirs that two or more seeds stalled in, in the same phase and place. The strongest sign: most players search there.
+   - **Theirs only**: their lost stretches and stalls the seeds missed, and lures (30 s or more where no seed went). They happened to a player; the seeds' silence says nothing about the map.
+   - **Bot only**: recurring stalls they didn't have, and bot traps. Render the seed's run from the play's copy of the map (its recording is filed under that path: `uv run -q --with vizdoom scripts/tools/playtest.py <folder>/<WAD in meta.json "wads"> <MAP> --replay --explore --seed N --video /tmp/<module>-explore-N.mp4`, then frames with `ffmpeg -ss M:SS`) and call each **map** (another player could stall there) or **bot** (a weak spot in the explorer).
+
+   When `report.txt` and the seeds' timelines don't make a shared or theirs-only spot's cause plain, ask the user what they were looking for there, all such spots in one form.
+
+A spot is a description, not a defect. Some searching is part of DOOM, and side areas and lures that pull players off the route add fun and dimension; a map with no wrong turns is one strangely shaped corridor. Report each spot with its likely cause and leave the call to the designer. Change the map only when the spot is unintended *and* unfair: the way on gives no cue at all, a switch's effect can't be seen or heard, or a goal looks reachable and isn't. Then the fix is a cue (a window or sightline onto what a switch moves, light or a texture on the way on, the key or exit visible from where the player stalls), not a shorter or more linear map. After a fix, run `--explore` on seeds 1, 2 and 3 on the module again; the user's next play is the real check.
+
+If the user can't play yet, run `--explore` on seeds 1, 2 and 3 in parallel (`uv run -q --with vizdoom scripts/tools/playtest.py <module> --explore --seed N`), read them as in step 2, keep their recurring stalls for after the play, and report the play as the step left.
+
+Done when their play is compared, every shared and theirs-only spot is written into the doc's Targets section as intended (and why) or fixed with a cue, and every bot-only stall has a map or bot call from its rendered run.
 
 ## 7. Report
 
-The wiring result (checks, fails), the curve's low points (lowest detour ratio and the leg, any leg short on the thorough curve, health at the exit) and every static warning with its fix or reason, each seed's totals (kills, deaths by label, skipped steps, ammo left), the death clusters with their map/bot call, each explore seed's exit time and walked/critical-path ratio and the stretches that recur across seeds, the doc targets the map misses, and what a human should look at in dsda-doom: vanilla rendering, and whether it's fun, which none of this measures.
+The wiring result (checks, fails), the curve's low points (lowest detour ratio and the leg, any leg short on the thorough curve, health at the exit) and every static warning with its fix or reason, each seed's totals (kills, deaths by label, skipped steps, ammo left), the death clusters with their map/bot call, each explore seed's exit time and walked/critical-path ratio, the spots (shared, theirs only, bot only) each with its call, the doc targets the map misses, and what a human should look at in dsda-doom: vanilla rendering, and whether it's fun, which none of this measures.

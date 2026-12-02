@@ -61,3 +61,17 @@ def test_l_press_marks_its_whole_stretch():
     b = run([(50, (0, 0)), (60 * 35, (5, 6))], [(50, KEY)])
     sc = compare.score(h, {1: b, 2: b, 3: b})
     assert sc["S3"] == [1, 1]
+
+
+def test_report_lists_shared_spots_apart_from_mismatches():
+    # doom-test reads the shared spots; codes.json matches the mismatch lines
+    # by their text, so those keep their form.
+    near = run([(50, (0, 0)), (60 * 35, (5, 6))], [(50, KEY)])
+    far = run([(50, (0, 0)), (60 * 35, (20, 20))], [(50, KEY)])
+    h = human()
+    lines = compare.write_report(compare.score(h, {1: near, 2: near, 3: far}), h, {1: near, 2: near, 3: far}, [])
+    shared = lines[lines.index("where you and the seeds agree (same phase, same place):") + 1]
+    assert shared.startswith("  lost stretch 0:02-1:02, L at 0:22 (0:20 in), around") and shared.endswith(
+        ": also seeds 1, 2")
+    rest = lines[lines.index("to give a cause code (docs/explore-rubric.md section 6):") + 1:]
+    assert [r.split(" around")[0] for r in rest] == ["  lure: you spent 30 s or more", "  bot trap: seeds spent 30 s or more"]
