@@ -1,0 +1,107 @@
+# The Cistern wiring test: the vestibule and its lion-panel secret, the gallery
+# door and the reveal, the gallery's east arm and its secret, the stair down
+# the west wall to the bank, the sluice house excursion and the passage back,
+# the falls grotto off the moat, the maze (outer ring, middle ring, the long
+# way round the inner ring, back out to the middle ring, in to the goal ring),
+# the plinth switch and the bridge, the ambush closets, the exit.
+#   uv run --with vizdoom scripts/tools/playtest.py cistern_rings
+
+# Vestibule: the shotgun at your feet; the lion panel in the west wall (secret 1).
+shot start
+walk 0 1300
+expect has Shotgun
+open -288 1344
+walk -368 1344
+expect has Berserk
+expect secrets == 1
+
+# Gallery: the door opens on the whole cistern.
+walk 0 1100
+open 0 1040
+walk 0 960
+look 270 10
+shot reveal
+look 300 10
+shot reveal_exit
+killall
+
+# The east arm: the view of the landing and the line where the bridge will rise; the lion panel at its end (secret 2).
+walk 662 662 760 520
+look 285 20
+shot arm_view
+open 824 551
+walk 885 591
+expect has Soulsphere
+expect secrets == 2
+
+# Stair: down the west wall to the bank, the maze turning below.
+walk 0 936 -396 848 -811 468
+look 330 20
+shot stair_view
+walk -922 -163 -662 -662 -468 -811
+expect floor -468 -811 == 0
+
+# Sluice house (excursion): in by the entrance arc, the middle ring's south-east arc, b3 and the sluice spoke.
+walk -318 -769 -249 -684
+killall
+walk 95 -722 81 -619 68 -516 260 -450 413 -317 495 -380 578 -443 443 -578 506 -660 570 -743
+open 653 -745
+walk 742 -950
+expect has Chaingun
+killall
+
+# The passage back to the bank; its door opens only from this side.
+walk 575 -996 364 -1000 0 -1064 -257 -1032
+open -293 -964
+walk -274 -895
+expect floor -274 -895 == 0
+
+# Behind the falls (secret 3): down into the moat, the falls' middle panel.
+walk -116 -824 187 -811
+open 199 -856
+walk 196 -923
+expect has Backpack
+expect secrets == 3
+walk 187 -811 -116 -824 -441 -706 -396 -848
+expect floor -396 -848 == 0
+
+# The maze: the entrance spoke, a3, the spoke up to x2 at 217.5, the spoke in to h1 at cell 8.
+walk -318 -769 -279 -673 -578 -443 -495 -380 -413 -317 -199 -480 -159 -384 -107 -293
+killall
+look 105 10
+shot cell8_pier
+# The long way round h1, east under the exit and north under the gallery.
+walk 0 -312 156 -270 270 -156 312 0 270 156 156 270 0 312 -156 270 -242 196
+# Out to y2 at cell 9, round to cell 12, in to the goal ring g1.
+walk -330 253 -413 317 -502 135 -516 -68 -412 -54 -309 -41
+killall
+# The plinth spoke onto the plinth.
+walk -221 -221 -147 -147 -85 -85 96 0
+look 180
+shot plinth_switch
+
+# The switch raises the bridge east out of the water: 48, 24, 0, 0.
+use 32 0
+wait 70
+expect floor 208 0 == 48
+expect floor 416 0 == 24
+expect floor 624 0 == 0
+expect floor 832 0 == 0
+look 0 10
+shot bridge
+# Onto the bridge: the closets on the east landing open.
+walk 208 0
+wait 70
+expect ceil 968 192 > 0
+expect ceil 968 -192 > 0
+walk 416 0 624 0 832 0 920 0
+expect floor 920 0 == 24             # the landing, a step above the risen bridge
+killall
+look 0
+shot landing
+
+# Exit.
+open 976 0
+walk 1264 0
+shot exit_room
+exit 1440 0

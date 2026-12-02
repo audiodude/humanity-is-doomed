@@ -76,6 +76,20 @@ gzdoom -iwad doom2.wad -file wads/CATHEDRAL.WAD
 | MAP01 | [The Moated Close](docs/maps.md#the-moated-close-moated_close) | The cathedral's close is an island in a moat: take the barbican's tower to lower the drawbridge, then go through the almshouse to the great doors. | 14 / 26 / 37 |
 | MAP02 | [Cursed Altar](docs/maps.md#cursed-altar-cursed_altar) | Up a cathedral's axis to a baron on the altar; taking the skull sinks every pillar in the nave, and what was sealed in them comes for you. | 23 / 41 / 56 |
 
+## Labrynth (experimental)
+
+*Mazes, a different kind on each map.*
+
+`wads/LABRYNTH.WAD` is the test set for the `doom-maze` skill ([agent skills](docs/builder.md#agent-skills)): each map is designed around a maze. It has one map so far.
+
+```sh
+dsda-doom -iwad doom2 -file wads/LABRYNTH.WAD
+```
+
+| Slot | Map | What happens | Monsters (easy / medium / hard) |
+|---|---|---|---|
+| MAP01 | The Cistern (`cistern_rings`) | A round flooded cistern whose causeway rings make a maze round a lit plinth: seen whole from the gallery, walked in by its spokes, crossed straight out by the bridge the plinth's switch raises. | 18 / 32 / 37 |
+
 ## The level builder
 
 `levels/` is a DOOM and DOOM II level compiler. You describe a map as a Python module of plain data: rooms as polygons with floor and ceiling heights, plus doors, lifts, stairs, switches, monsters and pickups. The builder works out the lines and texture alignment, checks that the map can be finished (every key, secret and monster reachable, no softlocks), measures it against id's maps, and writes it into a WAD with a top-down preview. A decompiler turns any Doom-format map back into this form, and a ViZDoom runner playtests the routes, fights through them, and explores each map with no route to find where players get lost.
