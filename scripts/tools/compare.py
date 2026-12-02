@@ -38,13 +38,7 @@ RUBRIC = 4
 # docs or engine plumbing changed between them. Plain --pool pools the scores
 # filed under any of them and this checkout's commit. Empty it, and rescore,
 # whenever explore.py, playtest.py's planner or movement, or levels/ change.
-SAME_EXPLORER = [
-    "4ba3364",   # round 4b: heights as it saw or heard them, not live
-    "40bd1f5",   # a comment only (HEAR)
-    "24c2bad",   # the merge into main: plan status and SAME_EXPLORER only
-    "cc6b1c5",   # heights past ViZDoom's 2048 sectors: the same runs on every map with 2048 or fewer,
-                 # and on OBSIDIAN07's 2069 (seeds identical); deathinc (3115) is scored here only
-]
+SAME_EXPLORER = []
 TIC = 35
 CAP = 15 * 60 * TIC   # runs are cut off at 15 minutes
 STALL = 30 * TIC      # a stall, and a lure's or a trap's time
