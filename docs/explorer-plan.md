@@ -1,4 +1,4 @@
-# Plan: the explorer bot, tested against blind human play (v4)
+# Plan: the explorer bot, tested against blind human play (v5)
 
 The `--explore` bot finds its own way through a map and reports where it stalls. The aim is for those stalls to stand in for where a first-time player searches, so the map-building skills can use them on every build without a person playing it. This plan covers how we test that against people playing maps blind, and the fixed bar that says when the explorer is ready to report to the skills.
 
@@ -6,9 +6,9 @@ The explorer's stalls describe a map; they don't grade it. Some getting lost is 
 
 Scoring rules: [explore-rubric.md](explore-rubric.md). Tool: `scripts/tools/compare.py`.
 
-Versions: **v1** (2026-11-15) the plan as first written. **v2** (2026-11-17) SLIGE's share of the pool from play #14 on (section 1). **v3** (2026-11-17) every play's first score is out of sample, so gate C is taken over those instead of a holdout third; `--pool` shows 95% ranges (section "Ready means"). **v4** (2026-11-19) a map that isn't representative of DOOM maps in general can be ruled out of scope; #16 is (section 1).
+Versions: **v1** (2026-11-15) the plan as first written. **v2** (2026-11-17) SLIGE's share of the pool from play #14 on (section 1). **v3** (2026-11-17) every play's first score is out of sample, so gate C is taken over those instead of a holdout third; `--pool` shows 95% ranges (section "Ready means"). **v4** (2026-11-19) a map that isn't representative of DOOM maps in general can be ruled out of scope; #16 is (section 1). **v5** (2026-12-02) the blind plays end at 34 and tuning stops: the explorer is frozen at `054ea70` as hints, and doom-test compares it with the user's own play of each map it tests instead (section "Ready means").
 
-## Where it stands (2026-12-02, `054ea70`)
+## Where it stands (2026-12-02, `054ea70`, final)
 
 | Piece | State |
 |---|---|
@@ -16,12 +16,14 @@ Versions: **v1** (2026-11-15) the plan as first written. **v2** (2026-11-17) SLI
 | Known blind spots | Running jumps, gun lines with no switch texture (barrel walls), barrels screening a switch (Dark Eden), timed doors and lifts it's too slow for, a timed door that shuts behind it on one branch of a split (deathinc), perpetual lifts, deliberate death pits, huge open areas it sweeps rather than reads, walk-over lines in the middle of a room (Grime; E1M3 seed 3 on round 3's first version), anything moving past sector 2047, Boom locked doors that need any key or all keys (taken as unlocked). Diagnosed, not fixed (one note per map in [explorer-notes/](explorer-notes/), and the codes' reasons): it still drops into a pit it hasn't seen all of before it's in it (monlth04's 471, beyond a door; Grime; mek-dom1); a pad loop, two teleport pads it keeps going round (Marbellous); tag-0 lift lines, each a new switch to it (OBSIDIAN09's lava pit). Round 6a's planner takes a cell's level wherever its box overlaps a step or a shut sector, even by a fraction of a unit, so a few corridors beside a raised floor or a shut door read as closed (MAP22, E4M6, in an engine-free check of every id map's reach); 6d stood the box off the centre there, as for walls, and the shut-place list down to doors and rows of bar posts, but it made the seeds quicker than the person where they stalled and failed the round rule (recall 18/31 to 16/31), so it isn't merged. A face switch seen only from afar costs time on E4M4, whose way on is three gargoyle switches (no seed exits). |
 | `--play` | Done: L marks "I'm lost", K stops; the report uses the explorer's own bookkeeping |
 | Rubric and `compare.py` | v4: an L press marks the whole stretch it falls in; a detour (`--choice`) removes only its own time; cause codes include B-perception. `--pool` reports the gates |
-| Blind plays | 34 played (#1–#34; SJS2 spoiled). Bot-limited (rubric section 5, per commit in `meta.json` "bot_limited"): #5 CHORD_NG, #18 Tantrum 2, #22 DeathBelow, and #6 OBSIDIAN02 until `1ed823f`. Out of scope (plan v4): #16 The transport tycoon's epic fall. #34 deathinc's first score is from `cc6b1c5`: at `4ba3364` the explorer crashed at 0:01 (kept as "first_void" in its `meta.json`). At `054ea70`: gate B lost recall 18/31 = 58% (41–74%), precision 52/80 = 65%; gate C (first scores) 15/29 = 52%, precision 46/76: passes. Gate D passes (community 55%, obsidian 60%). B doesn't, by one lost stretch. Round 5a went from 14/31 to 15/31 and 59% to 63%; round 5b kept 15/31 at 64%; round 6a kept 15/31 at 64%; round 6b went to 18/31 at 65% (SLIGE02, Grime, PISA). Round 6c (out of mind a minute after it last saw a door, switch or edge, `577fddf`) reached 19/31 = 61% at 63% precision, so gates B, C and D all passed at that commit, but it failed the round rule (precision down, id maps on all three seeds 31 to 27, under 28) and isn't merged; a gentler version (3 minutes) is being checked. Two rounds were merged against the "recall must not drop" check, by the user's call: round 3 (14/25 to 13/25), because the lost point was an artefact (OBSIDIAN04: the round-1 bot was stuck at a lift it couldn't work during the user's lost stretch); round 4b (13/25 to 12/25, precision 66% to 61%), as a fix of the design rule (it knew of doors opened out of its sight). Every mismatch at `584992a` was coded (2026-12-02, from videos rendered on AWS); at `054ea70` the unchanged ones keep their codes, and 37 new ones on 18 counted plays aren't coded yet. |
+| Blind plays | 34 played (#1–#34; SJS2 spoiled); no more are planned (v5). Bot-limited (rubric section 5, per commit in `meta.json` "bot_limited"): #5 CHORD_NG, #18 Tantrum 2, #22 DeathBelow, and #6 OBSIDIAN02 until `1ed823f`. Out of scope (plan v4): #16 The transport tycoon's epic fall. #34 deathinc's first score is from `cc6b1c5`: at `4ba3364` the explorer crashed at 0:01 (kept as "first_void" in its `meta.json`). At `054ea70`: gate B lost recall 18/31 = 58% (41–74%), precision 52/80 = 65%; with seeds 4–6, which no round was tuned on (`compare.py --seeds 4,5,6`), 15/31 = 48% and 50/79 = 63%; gate C (first scores) 15/29 = 52%, precision 46/76: passes. Gate D passes (community 55%, obsidian 60%). B doesn't. Round 5a went from 14/31 to 15/31 and 59% to 63%; round 5b kept 15/31 at 64%; round 6a kept 15/31 at 64%; round 6b went to 18/31 at 65% (SLIGE02, Grime, PISA). Round 6c (out of mind a minute after it last saw a door, switch or edge, `577fddf`) reached 19/31 = 61% at 63% precision, so gates B, C and D all passed at that commit, but it failed the round rule (precision down, id maps on all three seeds 31 to 27, under 28) and isn't merged; at 3 minutes (`ca9cb56`) it kept 18/31 at 66%, with 29 id maps, and isn't merged either: tuning had stopped. Two rounds were merged against the "recall must not drop" check, by the user's call: round 3 (14/25 to 13/25), because the lost point was an artefact (OBSIDIAN04: the round-1 bot was stuck at a lift it couldn't work during the user's lost stretch); round 4b (13/25 to 12/25, precision 66% to 61%), as a fix of the design rule (it knew of doors opened out of its sight). Every mismatch at `584992a` was coded (2026-12-02, from videos rendered on AWS); at `054ea70` the unchanged ones keep their codes, and 37 new ones on 18 counted plays are left uncoded. |
 | Not blind | OBSIDIAN01 MAP01 was analysed with the user, so it can't be in the pool. Its two 11-minute bot stalls are navigation bugs being fixed separately. |
 
 ## Ready means
 
 The explorer is ready to report to the skills when gates B and D pass **at one frozen explorer commit** and gate C passes over the first scores. Until then its stalls are hints, as the doom-test skill says now.
+
+**Where this ended (v5).** It didn't get there, and it won't: the user stopped the blind plays at 34, and without new plays gate B can only be pushed up on plays the rounds were already tuned on. By the end it was being pushed. Six rounds took B from 45% to 58% on the same 31 lost stretches, but with seeds 4–6 the frozen commit scores 48%, the first scores (gate C) 52%, and the last fresh batch (#29–#34) 2/6 at first score. A round that moves a dozen plays' scores to gain one stretch, judged against a ±17-point range, is mostly reshuffling three seeds. The honest reading: the explorer predicts about half the places this player gets lost, and about two in three of its recurring stalls are places they stalled too. That's a hint, not evidence. So the explorer is frozen at `054ea70` (rounds 6a and 6b), and doom-test (section 6) uses it the way a hint is used: the user plays every map they build anyway, with monsters (`--play --buddha`), and doom-test sorts the explorer's stalls by that play, into spots it shares with the player, the player's own, and the bot's own. Section 5's evidence-only changes (the explore metrics bands, the design doc's search spots matched against stalls) aren't made.
 
 ```mermaid
 flowchart LR
@@ -98,7 +100,7 @@ Precision is the guard against overtuning. A bot that stalls everywhere would sc
 - **When B, C and D all pass,** the commit is frozen.
 - **After readiness,** every new play's first score is at the frozen commit. That's a running check: if lost recall over the last 5 such plays falls below 50%, the explorer goes back to hints until it passes B, C and D again. Any change to the explorer after readiness means scoring every play again at the new commit, and B, C and D must still pass.
 
-## 5. What the building skills get when it's ready
+## 5. What the building skills would have got at readiness (not made: see "Where this ended")
 
 - **doom-test, section 6:** the explorer's recurring stalls become evidence instead of hints. Each is reported with its phase, place, length and how many seeds hit it, plus its likely cause. They're still descriptions. A stall leads to a change in the map only when it's unintended *and* unfair, and then the fix is a cue (a sightline, light, a texture), never a more linear map.
 - **doom-design:** the design doc names its intended search spots and lures. doom-test matches recurring stalls against them: an intended one is noted, and only an unintended one is up for a cue.
@@ -117,10 +119,11 @@ Precision is the guard against overtuning. A bot that stalls everywhere would sc
 - [x] `compare.py`: read `codes.json`, add the codes up by stall time in `--pool`.
 - [x] `compare.py --pool` reports gates B, C and D, with 95% ranges; gate C over first scores (v3).
 - [x] Play the first wave (plays #2–#9; the canyon is #1). #5 (CHORD_NG) is Bot-limited; SJS2 was spoiled (interrupted) and dropped.
-- [ ] Code the mismatches (about 40 over 15 maps; Grime's are done).
-- [ ] A cloud batch that scores every play again at a new commit (the AWS Spot setup from the acceptance batch).
-- [ ] Tuning rounds until gates B, C and D pass.
-- [ ] At readiness: `metrics_explore.csv` for the id maps and the community reference set, then the doom-test, doom-design and builder.md changes.
+- [x] Code the mismatches (every mismatch at `584992a`; 37 new at `054ea70` left uncoded, v5).
+- [x] A cloud batch that scores every play again at a new commit (`scripts/tools/cloud.py`).
+- [x] Tuning rounds until gates B, C and D pass: stopped after round 6 (v5), B at 58% (48% with untuned seeds).
+- [x] doom-test compares the explorer with the user's own play of each map (v5), in place of the readiness changes below.
+- [ ] At readiness: `metrics_explore.csv` for the id maps and the community reference set, then the doom-test, doom-design and builder.md changes. (Not reached; dropped in v5.)
 
 ## 7. Risks and open questions
 

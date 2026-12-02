@@ -50,6 +50,10 @@ SAME_EXPLORER = [
                  # 6b (face switches noticed only from within 128 units)
     "506cb1e",   # the merge into main: plan status, SAME_EXPLORER, and main's level work (monster
                  # positions and a SOLIDS table in levels/; nothing the explorer reads)
+    "70df63b",   # SAME_EXPLORER only
+    "218de8e",   # compare.py --seeds 4,5,6 folders
+    "783797d",   # doom-test and compare.py's report: the spots person and seeds share
+    "9c7b026",   # --play --buddha; monster plays in compare.py; a replay's end-of-demo death
 ]
 TIC = 35
 CAP = 15 * 60 * TIC   # runs are cut off at 15 minutes
