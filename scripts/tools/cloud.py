@@ -176,6 +176,13 @@ def remote(d, state, cmd, timeout=600, check=True):
     return sh("ssh", *ssh_args(d, state), f"ubuntu@{state['host']}", cmd, check=check, timeout=timeout)
 
 
+def allow_ssh(state, check=True):
+    """Let this machine's address in by ssh (it may have changed since launch)."""
+    ip = urllib.request.urlopen("https://checkip.amazonaws.com", timeout=10).read().decode().strip()
+    aws("ec2", "authorize-security-group-ingress", "--group-id", state["sg"], "--protocol", "tcp", "--port", "22",
+        "--cidr", f"{ip}/32", check=check)
+
+
 def launch(d, state, hours):
     name = f"explorer-{state['name']}"
     with open(os.path.join(d, "key.pem"), "w") as f:
@@ -187,9 +194,7 @@ def launch(d, state, hours):
     state["sg"] = aws("ec2", "create-security-group", "--group-name", name, "--vpc-id", vpc, "--query", "GroupId",
                       "--description", "temporary explorer batch - ssh from one IP")
     save(d, state)
-    ip = urllib.request.urlopen("https://checkip.amazonaws.com", timeout=10).read().decode().strip()
-    aws("ec2", "authorize-security-group-ingress", "--group-id", state["sg"], "--protocol", "tcp", "--port", "22",
-        "--cidr", f"{ip}/32")
+    allow_ssh(state)
     ami = aws("ssm", "get-parameter", "--name",
               "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id",
               "--query", "Parameter.Value")
@@ -255,12 +260,27 @@ def wait_and_fetch(d, state):
     total = len(state["jobs"])
     last = -1
     while True:
-        r = subprocess.run(["ssh", *ssh_args(d, state), f"ubuntu@{state['host']}",
-                            "test -f ~/batch/DONE && echo DONE; ls ~/batch/results/*.txt 2>/dev/null | wc -l"],
-                           capture_output=True, text=True, check=False, timeout=60)
-        if r.returncode == 255:
-            print("instance unreachable (gone?)", flush=True)
-            break
+        try:
+            r = subprocess.run(["ssh", *ssh_args(d, state), f"ubuntu@{state['host']}",
+                                "test -f ~/batch/DONE && echo DONE; ls ~/batch/results/*.txt 2>/dev/null | wc -l"],
+                               capture_output=True, text=True, check=False, timeout=60)
+        except subprocess.TimeoutExpired:
+            r = None
+        if r is None or r.returncode == 255:
+            # ssh fails now and then on an instance that is still at work (this
+            # machine's address changed, a busy sshd): only EC2 says it's gone
+            st = aws("ec2", "describe-instances", "--instance-ids", state["id"],
+                     "--query", "Reservations[0].Instances[0].State.Name", check=False)
+            if st != "running":
+                print(f"instance {st or 'not found'}", flush=True)
+                return
+            try:
+                allow_ssh(state, check=False)
+            except OSError:   # no address to give it now; try again next time
+                pass
+            print(f"  {time.strftime('%H:%M')} no ssh; the instance is still running", flush=True)
+            time.sleep(30)
+            continue
         lines = r.stdout.split()
         if "DONE" in lines:
             break
@@ -269,10 +289,6 @@ def wait_and_fetch(d, state):
             print(f"  {time.strftime('%H:%M')} {n}/{total} jobs done", flush=True)
             last = n
         time.sleep(30)
-    else:
-        return
-    if "DONE" not in r.stdout:
-        return
     sh("scp", "-q", *ssh_args(d, state), f"ubuntu@{state['host']}:batch/out.tgz", os.path.join(d, "out.tgz"),
        timeout=1800)
     res = os.path.join(d, "results")   # the archive holds results/ and plays/
