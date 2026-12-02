@@ -16,7 +16,10 @@ by walking distance over floor it has seen:
   - a switch it hasn't pressed (two thirds), including a switch on a lift's
     edge when the lift is up against its ceiling, shut like a door; one that
     works when shot (a gun-activated line with a switch texture) it shoots
-    ("shot" in the report)
+    ("shot" in the report). A switch that is a face (a gargoyle, a lion, a
+    satyr: FACES) reads as decoration from afar: it's a switch to it only
+    once it has seen it from within NOTICE, or used it searching the walls
+    ("found searching")
   - a door it hasn't opened, if it has the key (a locked one a third: having
     the key, that door is what it's after); one that didn't open when it used
     it (bars in front of it) it tries again a minute later
@@ -184,6 +187,8 @@ RECENT = 6 * 35       # a sector that moved this recently before it used a wall 
 PICK = 48             # a key on a ledge is in reach from a cell this close: it walks on to touch it
 SWITCH_GAP = 16       # switch lines with the same action and tag this close are one switch
 BARS = 32             # a shut place no wider than this one way looks like bars
+FACES = ("SW1GARG", "SW2GARG", "SW1LION", "SW2LION", "SW1SATYR", "SW2SATYR")   # switches that look like decoration
+NOTICE = 128          # a face switch is seen as a switch from this close
 
 
 class Teleported(Exception):
@@ -302,6 +307,10 @@ class Explorer(pt.Run):
                 for k in group:
                     self.switch_of[k] = tuple(sorted(group))
         self.searched = set()     # (line, side) of walls it used and shot at
+        # Face switches (FACES on either side), and those it has seen from within NOTICE.
+        self.faces = {i for i, tex in enumerate(textures)
+                      if any(t.startswith(FACES) for side in tex if side for t in side)}
+        self.noticed = set()
         self.searching = False    # searching the walls since the last progress
         self.crossed = set()      # {sector, sector} pairs of floors it has walked between
         self.tried = set()        # the same it went out of its way to walk between, searching
@@ -440,8 +449,10 @@ class Explorer(pt.Run):
                         if t is not None:
                             hits.append((t, i))
                 stop = not inside   # (but a wall on the map's very edge is seen first)
-                for _t, i in sorted(hits):
+                for t, i in sorted(hits):
                     self.seen_lines.add(i)
+                    if i in self.faces and (s - 1 + t) * RAY_STEP <= NOTICE:
+                        self.noticed.add(i)
                     seen.update(g.lines[i][5:7])
                     if self.blocks(i, closed):
                         stop = True
@@ -745,7 +756,8 @@ class Explorer(pt.Run):
         for i in self.seen_lines:
             a, b, flags, sp, _tag, fs, bs = self.geo.lines[i]
             spec = SPECIALS.get(sp)
-            if not spec or ("line", i) in self.done or ("line", i) in self.failed:
+            if not spec or ("line", i) in self.done or ("line", i) in self.failed or (
+                    i in self.faces and i not in self.noticed):
                 continue
             if spec.key and spec.key not in have:
                 continue
@@ -1279,7 +1291,7 @@ class Explorer(pt.Run):
             _a, _b, _f, sp, t, _fs, _bs = self.geo.lines[i]
             spec = SPECIALS.get(sp)
             if tag and t == tag and spec and spec.kind == "lift" and spec.trigger in ("S1", "SR") \
-                    and is_switch(self.textures[i][0] or ()) \
+                    and is_switch(self.textures[i][0] or ()) and (i not in self.faces or i in self.noticed) \
                     and ("line", i) not in self.failed and not (spec.trigger == "S1" and ("line", i) in self.done):
                 out.append(i)
         return out
@@ -1609,6 +1621,16 @@ class Explorer(pt.Run):
         how = "using"
         self.press()
         self.tic(n=20)
+        spec = SPECIALS.get(sp)
+        if spec and spec.trigger in ("S1", "SR"):
+            # A switch it took for a wall (a face): using it, it clicks and
+            # changes, so now it knows it used a switch.
+            self.done.update(("line", j) for j in self.switch_of.get(i, (i,)))
+            self.noticed.add(i)
+            self.event("switch", f"{spec.trigger} {spec.kind} by {self.name(fs)}, found searching",
+                       False if spec.kind == "lift" else None)
+            self.look_round()
+            return
         moved = self.heard(i, before, moving)
         if not moved:
             how = "shooting"
@@ -1617,7 +1639,6 @@ class Explorer(pt.Run):
             moved = self.heard(i, before, moving)
         if not moved:
             return
-        spec = SPECIALS.get(sp)
         if spec and spec.trigger == "D" and bs is not None:
             self.door_lines[i] = (bs, spec.key)   # a door: now it knows, it can open it again
         self.found_secs |= set(moved)
