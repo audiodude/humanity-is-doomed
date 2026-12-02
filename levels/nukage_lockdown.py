@@ -422,8 +422,8 @@ THINGS = [Thing(*t) for t in [
     # decon hall: the arch-vile (1, 1; easy: a hell knight) on the dais; fodder for it to raise:
     # 4 imps (3, 2), 3 zombiemen (2, 1), 2 shotgun guys (1, 1); a hell knight (1, 1), a revenant (1, 0)
     (ARCHVILE, 2064, -96, 90, "mha"), (KNIGHT, 2064, -96, 90, "ea"),
-    (IMP, 1824, 192, 90, "emha"), (IMP, 2320, 192, 90, "emha"), (IMP, 2320, -64, 90, "mha"),
-    (IMP, 1824, -64, 90, "ha"),
+    (IMP, 1824, 192, 90, "emha"), (IMP, 2320, 192, 90, "emha"), (IMP, 2320, -56, 90, "mha"),
+    (IMP, 1824, -56, 90, "ha"),
     (ZOMBIE, 2048, 432, 90, "emha"), (ZOMBIE, 2240, 464, 90, "mha"), (ZOMBIE, 1984, 64, 90, "ha"),
     (SARGE, 2320, 448, 90, "emha"), (SARGE, 1808, 64, 90, "ha"),
     (KNIGHT, 2112, 32, 90, "emha"), (REVENANT, 2000, -24, 90, "mha"),

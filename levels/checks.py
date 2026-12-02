@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 
 from .doom2 import (ACTORS, AMMO_PICKUPS, ARMOR_PICKUPS, BOSSBRAIN, DAMAGE_PER_AMMO, DAMAGING, DROPS,
                     HEALTH_PICKUPS, KEEN, LABELS, LINE_SPECIALS, MAX_STEP, MONSTERS, PLAYER1, PLAYERS, SECRET_AREA,
-                    START_AMMO, THING_GAMES, THING_NAMES, is_decal)
+                    SOLIDS, START_AMMO, THING_GAMES, THING_NAMES, is_decal)
 from .measure import check_sector_overlaps
 from .model import ALL, DOOR, NO_TEX, THING_BITS, crossings, floor_movers, floor_range, seg_dist
 from .reach import BOSS, EXITS, solve, umapinfo_boss
@@ -126,17 +126,21 @@ def check_things(m, names):
 
 
 def check_overlaps(m):
-    """Actors that appear on a common skill don't overlap. Doom blocks
-    actors as squares (|dx| and |dy| both under the summed radii), and
-    overlapping ones start stuck."""
-    actors = [t for t in m.things if t.type in ACTORS]
+    """Actors that appear on a common skill don't overlap each other or a
+    solid decoration. Doom blocks things as squares (|dx| and |dy| both
+    under the summed radii), and overlapping ones start stuck."""
+    radius = {**SOLIDS, **{t: a.radius for t, a in ACTORS.items()}}
+    blockers = [t for t in m.things if t.type in radius]
     errors = []
-    for i, a in enumerate(actors):
-        for b in actors[i + 1:]:
+    for i, a in enumerate(blockers):
+        for b in blockers[i + 1:]:
+            if a.type not in ACTORS and b.type not in ACTORS:
+                continue
+            actor, other = (a, b) if a.type in ACTORS else (b, a)
             shared = "".join(sk for sk in _skills(a) if sk in _skills(b))
-            reach = ACTORS[a.type].radius + ACTORS[b.type].radius
+            reach = radius[a.type] + radius[b.type]
             if shared and abs(a.x - b.x) < reach and abs(a.y - b.y) < reach:
-                errors.append(f"{_thing(a)} overlaps {_thing(b)} on skills {shared}")
+                errors.append(f"{_thing(actor)} overlaps {_thing(other)} on skills {shared}")
     return errors
 
 

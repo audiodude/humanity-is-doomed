@@ -314,7 +314,7 @@ THINGS = [Thing(*t) for t in [
     (IMP, -128, 1520, 90, "emha"), (IMP, 32, 1520, 90, "mha"),
     (SARGE, -32, 1840, 180, "emha"), (SARGE, 96, 1760, 135, "mha"),
     (DEMON, 896, 1600, 90),
-    (ZOMBIE, 1440, 1760, 0, "emha"), (ZOMBIE, 1600, 2000, 0, "mha"),
+    (ZOMBIE, 1440, 1760, 0, "emha"), (ZOMBIE, 1608, 2000, 0, "mha"),
     (IMP, 1664, 1600, 90, "h"), (SARGE, 1696, 1760, 90, "ha"),
     (SHELLS, -256, 1504), (CLIP, -256, 1840), (MEDI, 160, 1600), (STIM, 1088, 1600), (MEDI, 960, 1520),
     (SHELLS, 1376, 1600), (ABONUS, 960, 1744), (ABONUS, 1024, 1744), (ABONUS, 1088, 1744),

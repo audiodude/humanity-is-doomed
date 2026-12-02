@@ -70,6 +70,16 @@ ACTORS = {
 MONSTERS = set(ACTORS) - PLAYERS
 MAX_STEP = 24   # highest step up an actor can walk
 HITSCANNERS = {ZOMBIE, SARGE, CHAINGUY, SS, SPIDER}
+# Solid decorations (MF_SOLID in info.c), by radius. They never move, but an
+# actor placed over one starts stuck; vanilla collision ignores height, so
+# the hanging ones block too.
+SOLIDS = {BARREL: 10, BIG_TREE: 32, **{t: 16 for t in (
+    BURNING_BARREL, COLUMN, TECHLAMP, SHORT_TECHLAMP, CANDELABRA, TORCH, GREENTORCH, REDTORCH, SHORT_BLUE_TORCH,
+    SHORT_GREEN_TORCH, SHORT_RED_TORCH, TALL_GREEN_COLUMN, SHORT_GREEN_COLUMN, TALL_RED_COLUMN, SHORT_RED_COLUMN,
+    HEART_COLUMN, SKULL_COLUMN, TECHPILLAR, EVIL_EYE, FLOATING_SKULL, BURNT_TREE, STALAGMITE, IMPALED,
+    IMPALED_TWITCH, SKULL_POLE, SKULL_KEBAB, SKULL_PILE, HANGING_TWITCH, HANGING_ARMS, HANGING_ONELEG,
+    HANGING_LEGS, HANGING_LEG, HANGING_GUTS, HANGING_GUTS_NOBRAIN, HANGING_TORSO_DOWN, HANGING_TORSO_OPEN,
+    HANGING_TORSO_UP, HANGING_TORSO_NOBRAIN)}}
 # Research names (scripts/metrics CSVs) of monsters, weapons and power-ups.
 LABELS = {
     ZOMBIE: "zombieman", SARGE: "shotgunguy", CHAINGUY: "chaingunner", SS: "wolfss", IMP: "imp",

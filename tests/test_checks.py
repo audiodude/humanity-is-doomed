@@ -3,7 +3,7 @@ import pytest
 from conftest import module, needs_iwad
 
 from levels import build, checks
-from levels.doom2 import BLUEKEY, DAMAGE_5, DEMON, DR_BLUE, DR_DOOR, PLAYER1, S1_DOOR_OPEN, S1_EXIT, W1_EXIT
+from levels.doom2 import BIG_TREE, BLUEKEY, DAMAGE_5, DEMON, DR_BLUE, DR_DOOR, PLAYER1, S1_DOOR_OPEN, S1_EXIT, W1_EXIT
 from levels.mapgen import compile_level
 from levels.model import Line, LevelError, Sector, Special, Thing, door, load, pedestal, rect
 
@@ -112,3 +112,13 @@ def pedestal_map(box, flat):
 def test_a_light_floor_shows_its_lights_whole_and_centred(box, flat, problem):
     found = [s for s in findings(pedestal_map(box, flat)).style if "lights are" in s]
     assert (not found) if problem is None else (len(found) == 1 and problem in found[0])
+
+
+@pytest.mark.parametrize("x, stuck", [(150, True), (139, True), (138, False)])
+def test_monster_placed_against_a_solid_decoration_starts_stuck(x, stuck):
+    # A big tree's radius is 32 and a demon's 30: closer than 62 on both axes, the demon can't move.
+    mod = module(SECTORS=[Sector("room", [rect(0, 0, 512, 512)], 0, 128, "FLOOR4_8", "CEIL3_5", 160, "STARTAN3")],
+                 FREE_LINES={((256, 400), (320, 400)): Special(W1_EXIT)},
+                 THINGS=[Thing(PLAYER1, 64, 64), Thing(BIG_TREE, 200, 200), Thing(DEMON, x, 210)])
+    found = [s for s in findings(mod).playability if "overlaps BIG_TREE" in s]
+    assert bool(found) == stuck
