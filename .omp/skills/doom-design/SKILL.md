@@ -45,6 +45,8 @@ Pick one per map and say why it beats the others. If the user is present and the
 
 Done when each chosen concept passes: it isn't the template (a central room with one key per wing), a player could describe the map in one sentence that isn't a list of rooms, and its shape depends on at least two moves that aren't boxes.
 
+Optional: for each concept, name its parts (the districts a player would name) and give each a parti in a phrase, as `doom-geometry` describes. A concept whose parts are a room, a corridor and a room is weaker than one whose parts each have a shape; say so in the comparison.
+
 ## 3. Write the doc
 
 Save to `levels/designs/<module>.md` (`<module>` is the level module name the build will use, e.g. `quarry_descent`). Sections:
@@ -67,6 +69,7 @@ Save to `levels/designs/<module>.md` (`<module>` is the level module name the bu
   A door beside the route with one room and a pickup behind it does none of these, and the build doesn't count it: it measures only optional floor 512+ walking units off the critical path. For E2M4's strong ones, see its walkthrough: the blue-key platform's switch lowers a wall onto a walkway through two crushers to a bridge over nukage, with a drop back to the start; a curved stair from the ring hall down to a lava room with five doors, each its own trap or prize; a gap in the ring hall's floor hiding the plasma gun and a teleporter onto a platform the route only reaches after three rising staircases.
 
   Say which choice the map makes and why it fits the concept. For each excursion: which of the jobs above it does; where it leaves the route and what the player sees of it first; what opens it; what happens inside; the reward; and the way back (the way in, a drop to an earlier space, or a door or teleporter onto a later part of the route). Across a set, vary the choice: an episode whose every map has three wings off the route reads as one map.
+- **Parts** (optional, when the shape matters more than usual or the plan keeps coming out as boxes): run `doom-geometry` after the Route and before the Sketch. It groups the spaces into parts, gives each a parti, a typology per space, a connections list, floor planes and sightlines, and grades each part on Yang's whiteboard ladder; draw the Sketch from it.
 - **Sketch**: a ```` ```sketch ```` block with every space in the route as a polygon in map units (64 = one grid square), and marks for the start, keys, doors, lifts, switches, triggers and secrets. One space per line, `name floor/ceil [tags] : outline`; the outline is `x,y` pairs or a call to the builder's loop helpers (`rect`, `regular`, `chamfer`, `arc`, `inset`); later spaces draw over earlier ones, so an island follows the room it stands in. Marks are `* x,y text`:
 
   ```sketch
