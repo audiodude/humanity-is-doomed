@@ -191,27 +191,27 @@ A DOOM II episode in progress, `wads/CATHEDRAL.WAD` (set `levels/sets/cathedral.
 
 ## The Moated Close (`moated_close`)
 
-MAP01: 83 sectors, 14/26/37 monsters on easy/medium/hard, three secrets, no keys, one hell knight at the doors to preview MAP02. Its design doc is `levels/designs/moated_close.md`, with its exemplar maps and the playtest results; the route script is `levels/playtests/moated_close.playtest`.
+MAP01: 89 sectors, 14/26/37 monsters on easy/medium/hard, three secrets, no keys, one hell knight at the doors to preview MAP02. Its design doc is `levels/designs/moated_close.md`, with its exemplar maps and the playtest results; the route script is `levels/playtests/moated_close.playtest`.
 
-The cathedral's close is an island in a wide moat, and the cathedral rises over its curtain wall from the town bank where you start. You take the barbican's tower flight by flight to the winch at the top, the drawbridge comes down across the moat, and a gap in the tower wall drops you beside it. Inside, the outer ward is walled off from the forecourt by a low screen you can see the great doors over; the way round is through the almshouse, whose cells open behind you as you cross it, and out of its far door onto the terraces across from the hell knight. The bishop's palace beside it is optional. It was shortened after a first play found it long next to Entryway: the palace was on the route and you walked back down the tower. Walking down the terraces sinks the screen's sill behind you. The moat is the map's walk round the outside: a breach in the garden's wall drops you in, the apse rises out of the water at the back, and water stairs lead back up to the quay.
+The cathedral's close is an island in a wide moat, and the cathedral rises over its curtain wall from the town bank where you start. You take the barbican's tower flight by flight to the winch at the top, the drawbridge comes down across the moat, and a gap in the tower wall drops you beside it. Inside, the outer ward is walled off from the forecourt by a low screen you can see the great doors over; the way round is through the almshouse, whose cells open beside you as you cross it, and out of its far door onto the forecourt across from the hell knight. The bishop's palace, its lit door across the forecourt, and the canons' garden up a stair from the almshouse are optional. It was shortened after a first play found it long next to Entryway: the palace was on the route and you walked back down the tower. Going up the terraces sinks the screen's sill behind you, and the great doors open on a small vestibule with the exit switch. The moat is the map's walk round the outside: a breach in the garden's wall drops you in, the apse rises out of the water at the back, and water stairs lead back up to the quay.
 
 | Measure | The Moated Close | DOOM II median |
 |---|---|---|
-| Off-axis share of line length | 0.21 | 0.23 |
+| Off-axis share of line length | 0.20 | 0.23 |
 | Axis-aligned share of rooms ≥ 128×128 | 0.48 | 0.39 |
 | Distinct floor heights | 28 | 23 |
 | Light SD / light-effect sectors | 22 / 4 | 23 / 9 |
-| Most-used wall texture | 35% | 30% |
-| Wall material changes with a border texture | 47% | 31% |
-| Excursion share of the floor | 48% | 21% |
+| Most-used wall texture | 32% | 30% |
+| Wall material changes with a border texture | 57% | 31% |
+| Excursion share of the floor | 51% | 21% |
 | UV ammo per monster HP (pistol start) | 3.12 | 1.81 |
 | Lowest ammo ratio near the route (UV) | 1.86 | 0.65 |
-| Health per 1000 monster HP | 67 | 40 |
+| Health per 1000 monster HP | 74 | 40 |
 | Easy/UV and HMP/UV monster ratios | 0.38 / 0.70 | 0.33 / 0.70 |
 | Deaf monsters | 43% | 42% |
-| Whole-map symmetry | 0.93 | 0.54 |
+| Whole-map symmetry | 0.87 | 0.54 |
 
-Symmetry is high because the island and its moat are mirrored on the cathedral's axis; the tower and the stores, the palace and the garden, and the town's corners differ.
+Symmetry is high because the island and its moat are mirrored on the cathedral's axis; the tower and the stores, the almshouse and garden against the palace, and the town's corners differ.
 
 ## Cursed Altar (`cursed_altar`)
 

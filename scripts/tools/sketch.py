@@ -6,6 +6,12 @@ geometry. Polygons, not a character grid, so angled, polygonal and curved
 spaces are as easy to sketch as boxes, and the build copies the outlines.
 
     python3 scripts/tools/sketch.py levels/designs/<module>.md
+    python3 scripts/tools/sketch.py --from-module levels/designs/<module>.md   # the map as built
+
+--from-module first rewrites the doc's sketch block from levels/<module>.py:
+one row per outer loop of every sector, in SECTORS order, tagged from its
+flats, kind and special; the block's `*` marks are kept as they are. Run it
+after every edit to a built map, so the doc's drawing stays the map as built.
 
 The block holds one space per line, then marks:
 
@@ -216,7 +222,36 @@ def svg(spaces, marks, title):
     return "\n".join(out)
 
 
+def from_module(path):
+    """Rewrite the ```sketch block of the doc at path from its level module's
+    SECTORS, keeping the block's marks."""
+    import importlib
+    from levels.model import DOOR, LIFT, SKY, nesting
+    module = importlib.import_module("levels." + os.path.splitext(os.path.basename(path))[0])
+    text = open(path).read()
+    m = re.search(r"```sketch\n(.*?)```", text, re.S)
+    if not m:
+        sys.exit("no ```sketch block")
+    marks = [ln for ln in m.group(1).splitlines() if ln.lstrip().startswith("*")]
+    rows = [f"# name        floor/ceil  tags        : outline (map units), generated from levels/{module.__name__[7:]}.py"]
+    for s in module.SECTORS:
+        outer = [lp for lp, d in zip(s.loops, nesting(s.loops, s.pillars)) if d % 2 == 0]
+        tags = " ".join(t for t, on in (("liquid", s.ftex.startswith(("FWATER", "NUKAGE", "BLOOD", "LAVA", "SLIME"))),
+                                         ("sky", s.ctex == SKY), ("door", s.kind == DOOR), ("lift", s.kind == LIFT),
+                                         ("secret", s.special == 9)) if on)
+        for k, lp in enumerate(outer):
+            name = s.name if len(outer) == 1 else f"{s.name}_{k + 1}"
+            rows.append(f"{name:<13} {s.floor}/{s.ceil:<9} {tags:<11} : " + " ".join(f"{x},{y}" for x, y in lp))
+    block = "```sketch\n" + "\n".join(rows + marks) + "\n```"
+    with open(path, "w") as f:
+        f.write(text[:m.start()] + block + text[m.end():])
+
+
 def main(argv):
+    if argv[:1] == ["--from-module"]:
+        argv = argv[1:]
+        if len(argv) == 1:
+            from_module(argv[0])
     if len(argv) != 1:
         sys.exit(__doc__)
     path = argv[0]

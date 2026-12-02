@@ -44,63 +44,74 @@ look 90
 shot ward
 killall
 
-# Canons' garden (optional): the berserk, then the breach into the moat.
-walk 900 0 960 600 992 1056
-expect has Berserk
-walk 1180 704 1312 704
-walk 1400 1500 600 2200 0 2400
-expect has Soulsphere
+# The almshouse; crossing the hall toward its east door opens the cells behind you.
+walk -1088 0
+open -1088 112
+walk -1088 200 -1000 224
+expect ceil -936 312 == 16          # still shut inside the door
+walk -900 224
+wait 105
+expect ceil -936 312 > 16
+expect ceil -1024 312 > 16
+expect ceil -1112 312 > 16
+killall
+# The cell nobody locked (secret 2).
+open -1200 304
+walk -1200 360
+expect has Chainsaw
 expect secrets == 2
+
+# Canons' garden (optional), up the stair at the almshouse's west end: the berserk, then the breach into the moat.
+open -824 320
+walk -824 400 -824 560
+look 45
+shot garden
+walk -992 1000 -992 1056
+expect has Berserk
+walk -1200 704 -1320 704
+walk -1480 1100 -600 2200 0 2400
+expect has Soulsphere
+expect secrets == 3
 look 270
 shot apse
-walk -600 2200 -1450 900 -1450 -400 -1024 -800 -1024 -1150
+walk -600 2200 -1480 900 -1480 -400 -1024 -800 -1024 -1150
 expect floor -1024 -1150 == 0          # back up the west water stair onto the quay
 
-# Back over the bridge to the almshouse; crossing the east lamp opens the cells behind you.
-walk -700 -1200 0 -1200 0 -700 0 -300 -832 0
-open -832 112
-walk -832 200
-expect ceil -1032 312 == 16
-walk -720 224
-wait 105
-expect ceil -1032 312 > 16
-expect ceil -928 312 > 16
-expect ceil -824 312 > 16
-killall
-# The cell nobody locked (secret 3).
-open -720 304
-walk -720 360
-expect has Chainsaw
-expect secrets == 3
-
-# Out of the almshouse's east end onto the forecourt: the hell knight by the porch.
-open -656 224
-walk -600 224 -570 224
-expect floor -570 224 == 40         # out onto the apron, level
-expect floor 0 112 == 72
+# Back over the bridge and through the almshouse to its east door, onto the forecourt: the hell knight by the porch,
+# the palace door lit across the terraces.
+walk -700 -1200 0 -1200 0 -700 0 -300 -1088 0
+open -1088 112
+walk -1088 200 -800 224
+open -720 224
+walk -660 224 -600 224
+expect floor -600 224 == 40         # out onto the apron, level
 look 0
 shot parvis
 killall
 
-# Bishop's palace (optional), in by its east door off the parvis.
-walk -450 230 -450 300 -450 400 -560 512
-open -640 512
-walk -900 700
-look 0
+# Bishop's palace (optional), by its door off the parvis's east side.
+walk -450 230 -450 300 -300 400 300 400 640 464
+expect floor 640 464 == 104         # the palace door is level with the parvis
+open 704 464
+walk 900 700
+look 180
 shot palace
 killall
-walk -560 512
+walk 640 464
 
 # Crossing between the first and second terraces sinks the gate sill.
-walk -300 400 -300 160
+walk 300 400 300 160
 wait 140
 expect floor 0 112 == 16
 look 270
 shot gate
 
-# Exit: the great doors.
+# Exit: the great doors open on the vestibule and its exit switch.
 walk 0 160 0 520
 look 90 -8
 shot doors
-walk 0 680
-exit 0 720
+open 0 720
+walk 0 850
+look 90
+shot exit_room
+exit 0 944

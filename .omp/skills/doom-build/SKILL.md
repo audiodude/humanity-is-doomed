@@ -28,6 +28,14 @@ It writes the set's WAD (`wads/<WAD>`), replacing only this map's slot, and its 
 
 Fix until there are no `ERROR` lines. Warnings are allowed when the reason is understood (a vanilla texture that can't tile a short wall, say).
 
+Regenerate the design doc's SVG after every edit to the map, in the same turn as the build, so the doc's drawing is always the map as built:
+
+```sh
+python3 scripts/tools/sketch.py --from-module levels/designs/<module>.md
+```
+
+It rewrites the doc's ```` ```sketch ```` block from the module's sectors (keeping its `*` marks), then redraws `levels/designs/<module>.svg`. Move or add marks by hand when a key, switch, secret or the exit moves. Once the build has run, the drawing is no longer the plan as approved: say so beside the sketch, and point at the commit that has the plan.
+
 ## 3. Compare with the doc
 
 - Read the preview SVG (`read` with `:img`) next to the doc's sketch drawing. Every space in the route is there, in the sketch's outline, with the heights the doc gives, and the shape reads as the doc's concept rather than boxes off a corridor. The plan-geometry rows of the measurement table (off-axis share of line length, axis-aligned share of rooms) meet the doc's targets.

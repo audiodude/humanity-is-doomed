@@ -11,7 +11,7 @@ Sky heights rise toward the cathedral (town, moat, curtain and ward 256;
 screen, forecourt, porch and the cathedral's walls 640), because a sky
 sector seen past one with a higher sky ceiling is drawn over by the nearer
 sky. Walls between two open-sky areas are low raised floors with sky above
-(curtain, screen, divider); roofed buildings seen from the forecourt are
+(curtain, screen); roofed buildings seen from the forecourt are
 closed blocks with a sky ceiling (westwall), so they read as a wall of that
 height with sky above it.
 """
@@ -37,7 +37,7 @@ MOAT_OUTER = [(-64, -864), (-112, -864), (-576, -864), (-672, -864), (-960, -864
               (1632, -448), (1216, -864), (1088, -864), (960, -864), (672, -864), (96, -864), (64, -864)]
 ISLAND = ([(64, -576), (192, -576), (1088, -576), (1344, -320), (1344, 640), (1344, 768), (1344, 1024),
            (1088, 1280), (384, 1280)] + APSE
-          + [(-384, 1280), (-1088, 1280), (-1344, 1024), (-1344, -320), (-1088, -576), (-192, -576), (-64, -576)])
+          + [(-384, 1280), (-1088, 1280), (-1344, 1024), (-1344, 768), (-1344, 640), (-1344, -320), (-1088, -576), (-192, -576), (-64, -576)])
 
 # --- the town bank -----------------------------------------------------------
 town = [(-1632, -448), (-1632, -512), (-1632, -1600), (1152, -1600), (1632, -1088), (1632, -512), (1632, -448), (1216, -864), (1088, -864), (1088, -928),
@@ -58,59 +58,79 @@ TOWER_F = dict(ceil=384, ftex=PAVE, ctex=SKY, wall=WALL, riser=WALL)
 stores = [(80, -1344), (576, -1344), (640, -1280), (640, -960), (576, -896), (80, -896), (80, -1056), (80, -1184)]
 
 # --- the island ----------------------------------------------------------------
-# Curtain: a raised walk, 160, open to the sky, in three pieces broken by the gate, the cathedral and the breach.
-CURTAIN_W = [(-192, -576), (-1088, -576), (-1344, -320), (-1344, 1024), (-1088, 1280), (-384, 1280), (-384, 1216),
-             (-1056, 1216), (-1280, 992), (-1280, 96), (-1280, -288), (-1056, -512), (-192, -512)]
-CURTAIN_E = [(192, -576), (192, -512), (1056, -512), (1280, -288), (1280, 96), (1280, 640), (1344, 640),
+# Curtain: a raised walk, 160, open to the sky, in three pieces broken by the gate, the cathedral and the breach
+# behind the garden on the west side.
+CURTAIN_W = [(-192, -576), (-1088, -576), (-1344, -320), (-1344, 640), (-1280, 640), (-1280, 96), (-1280, -288),
+             (-1056, -512), (-192, -512)]
+CURTAIN_NW = [(-1344, 768), (-1344, 1024), (-1088, 1280), (-384, 1280), (-384, 1216), (-1056, 1216), (-1280, 992),
+              (-1280, 768)]
+CURTAIN_E = [(192, -576), (192, -512), (1056, -512), (1280, -288), (1280, 96), (1280, 400), (1280, 640), (1280, 768),
+             (1280, 992), (1056, 1216), (384, 1216), (384, 1280), (1088, 1280), (1344, 1024), (1344, 768), (1344, 640),
              (1344, -320), (1088, -576)]
-CURTAIN_NE = [(1344, 768), (1280, 768), (1280, 992), (1056, 1216), (384, 1216), (384, 1280), (1088, 1280),
-              (1344, 1024)]
 ward = [(-1056, -512), (-192, -512), (-192, -448), (-64, -448), (64, -448), (192, -448), (192, -512), (1056, -512),
-        (1280, -288), (1280, 96), (640, 96), (608, 96), (448, 96), (320, 96), (64, 96), (-64, 96), (-320, 96),
-        (-448, 96), (-608, 96), (-640, 96), (-672, 96), (-768, 96), (-896, 96), (-1280, 96), (-1280, -288)]
-garden = [(640, 96), (1280, 96), (1280, 640), (1280, 768), (1280, 992), (1056, 1216), (384, 1216), (384, 608),
-          (640, 608)]
-TREES = [(896, 384), (1152, 544), (768, 1024)]
-divider = [(608, 96), (640, 96), (640, 608), (384, 608), (384, 576), (608, 576), (608, 320), (608, 256), (608, 192),
-           (608, 128)]
-SCREEN = [rect(-608, 96, -448, 128), rect(-320, 96, -64, 128), rect(64, 96, 320, 128), rect(448, 96, 608, 128)]
+        (1280, -288), (1280, 96), (704, 96), (672, 96), (448, 96), (320, 96), (64, 96), (-64, 96), (-320, 96),
+        (-448, 96), (-672, 96), (-704, 96), (-736, 96), (-1024, 96), (-1152, 96), (-1280, 96), (-1280, -288)]
+SCREEN = [rect(-672, 96, -448, 128), rect(-320, 96, -64, 128), rect(64, 96, 320, 128), rect(448, 96, 672, 128)]
 
-# Almshouse: a brick hall with four cell doors in its north wall, a door out onto the forecourt at its east
-# end, and the stair up to the palace at its west end.
-almshouse = [(-1248, 144), (-896, 144), (-768, 144), (-672, 144), (-672, 160), (-672, 288), (-672, 304), (-688, 304),
-             (-752, 304), (-792, 304), (-856, 304), (-896, 304), (-960, 304), (-1000, 304), (-1064, 304), (-1088, 304),
-             (-1216, 304), (-1248, 304)]
-ALMS_LAMPS = [rect(-1056, 160, -1024, 288), rect(-736, 160, -704, 288)]
-CELLS = [(-1032, "cell1"), (-928, "cell2"), (-824, "cell3")]
-palace = [(-1248, 496), (-1216, 496), (-1088, 496), (-1088, 448), (-672, 448), (-672, 576), (-672, 608), (-640, 608),
-          (-384, 608), (-384, 1184), (-1024, 1184), (-1248, 960)]
-PALACE_PILLARS = [regular(x, y, 40, 8) for x in (-1008, -816, -624) for y in (800, 992)]
-# The palace's front onto the forecourt: a closed block 256 high with sky above, round the two doors' recesses.
-WESTWALL = [[(-640, 96), (-608, 96), (-608, 128), (-608, 160), (-640, 160)],
-            [(-640, 288), (-608, 288), (-608, 320), (-608, 448), (-640, 448)],
-            [(-640, 576), (-608, 576), (-384, 576), (-384, 608), (-640, 608)]]
+# Almshouse: a brick hall entered from the ward at its west end. Along its north wall, west to east: the secret
+# cell, three monster cells, and the stair up to the garden; the door out onto the forecourt is in its east end.
+# Walking east past the cells opens them, beside you on your left.
+almshouse = [(-1248, 144), (-1152, 144), (-1024, 144), (-736, 144), (-736, 160), (-736, 288), (-736, 304), (-760, 304),
+             (-888, 304), (-904, 304), (-968, 304), (-992, 304), (-1056, 304), (-1080, 304), (-1144, 304), (-1168, 304),
+             (-1232, 304), (-1248, 304)]
+ALMS_LAMPS = [rect(-1200, 160, -1168, 288), rect(-880, 160, -848, 288)]
+CELLS = [(-936, "cell1"), (-1024, "cell2"), (-1112, "cell3")]
+# The cells open halfway down the hall, as you walk east past them toward the way out (tmoney): a walk-over
+# line across the hall between the middle and east cells' doors, so it isn't in front of anything you use.
+FREE_LINES = {((-980, 144), (-980, 304)): Special(W1_DOOR_OPEN, TAG_CELLS)}
+# The canons' garden: the walled plot north-west of the almshouse, up its stair, against the cathedral's west
+# flank; a breach in the curtain behind it drops into the moat.
+garden = [(-1248, 448), (-888, 448), (-888, 496), (-760, 496), (-760, 448), (-704, 448), (-704, 608), (-384, 608),
+          (-384, 1184), (-1024, 1184), (-1248, 960), (-1248, 768), (-1248, 640)]
+TREES = [(-896, 704), (-560, 1024), (-1120, 912)]
+# The bishop's palace: the east plot, against the cathedral's east flank, its door off the parvis in front of you
+# as you walk from the almshouse to the great doors.
+palace = [(736, 400), (1248, 400), (1248, 960), (1024, 1184), (384, 1184), (384, 608), (736, 608), (736, 544), (736, 528)]
+PALACE_PILLARS = [regular(x, y, 40, 8) for x in (1008, 816, 624) for y in (800, 992)]
+# The buildings' fronts onto the forecourt: closed blocks 256 high with sky above. West: the almshouse's and the
+# garden's walls round the almshouse door's porch. East: the palace's south wing and front, round its door's recess.
+WESTWALL = [[(-704, 96), (-672, 96), (-672, 128), (-672, 160), (-704, 160)],
+            [(-704, 288), (-672, 288), (-672, 332), (-672, 576), (-384, 576), (-384, 608), (-704, 608), (-704, 448)]]
+# A 16-wide gap of solid wall either side of the door and its inner recess keeps the blocks off the door's
+# side edges; the outer recess meets the blocks, so the parvis has no one-sided wall rising into its sky.
+EASTWALL = [[(672, 96), (704, 96), (1280, 96), (1280, 400), (1248, 400), (736, 400), (736, 384), (704, 384), (704, 400),
+             (672, 400), (672, 384), (672, 332), (672, 128)],
+            [(672, 528), (704, 528), (704, 544), (736, 544), (736, 608), (384, 608), (384, 576), (672, 576), (672, 544)]]
 
 # Forecourt: three chevron terraces rising to the parvis, the porch on it, the cathedral behind. The first
-# terrace also runs on as a flat apron along the west side (x -608..-532), level with the almshouse's way
-# out, so the door opens onto flat floor and the other two terraces start beside it as an ordinary stair.
-terrace1 = [(-608, 128), (-448, 128), (-320, 128), (-64, 128), (64, 128), (320, 128), (448, 128), (608, 128),
-            (608, 192), (0, 288), (-532, 204), (-532, 268), (-532, 332), (-608, 320), (-608, 288), (-608, 160)]
-terrace2 = [(-532, 204), (0, 288), (608, 192), (608, 256), (0, 352), (-532, 268)]
-terrace3 = [(-532, 268), (0, 352), (608, 256), (608, 320), (0, 416), (-532, 332)]
-parvis = [(-608, 320), (-532, 332), (0, 416), (608, 320), (608, 576), (384, 576), (352, 576), (192, 576), (96, 448),
-          (-96, 448), (-192, 576), (-352, 576), (-384, 576), (-608, 576), (-608, 448)]
+# terrace runs on as a flat apron 140 wide along each side (x 532..672), level with the almshouse's way out,
+# so its door opens onto flat floor; the other two terraces start beside the aprons as an ordinary stair.
+terrace1 = [(-672, 128), (-448, 128), (-320, 128), (-64, 128), (64, 128), (320, 128), (448, 128), (672, 128),
+            (672, 332), (532, 332), (532, 268), (532, 204), (0, 288), (-532, 204), (-532, 268), (-532, 332),
+            (-672, 332), (-672, 288), (-672, 160)]
+terrace2 = [(-532, 204), (0, 288), (532, 204), (532, 268), (0, 352), (-532, 268)]
+terrace3 = [(-532, 268), (0, 352), (532, 268), (532, 332), (0, 416), (-532, 332)]
+parvis = [(-672, 332), (-532, 332), (0, 416), (532, 332), (672, 332), (672, 384), (672, 400), (672, 528), (672, 544),
+          (672, 576), (384, 576), (352, 576), (192, 576), (96, 448), (-96, 448), (-192, 576), (-352, 576), (-384, 576),
+          (-672, 576)]
 porch = [(-192, 576), (-96, 448), (96, 448), (192, 576), (192, 704), (64, 704), (64, 688), (-64, 688), (-64, 704),
          (-192, 704)]
-exit_niche, sw_exit = switch_niche("d_exit", (0, 704), "n", Special(S1_EXIT, 0, "BIGDOOR6"), floor=128, flat=PAVE,
-                                   wall="MARBLE1", ctex=PAVE, light=176, width=128, height=112)
-# The EXIT sign is inlaid over the doors: a 64-wide, 8-deep notch cut into the top of the doors' recess (nothing
-# is behind the doors), its back wall the sign. EXITSIGN's letters fill its left 32 columns and the rest is blank
-# plate, so offset 48 wraps 16 columns of plate to each side and centres the word.
-exit_niche.loops = [[(-64, 704), (-32, 704), (-32, 712), (32, 712), (32, 704), (64, 704), (64, 720), (-64, 720)]]
+# The great doors open on a small wood-panelled vestibule (MAP02's narthex in miniature) with the exit switch in
+# its far wall, where players expect an exit to be. The recess in front of the doors keeps the EXIT sign inlaid
+# over them: a 64-wide, 8-deep notch cut into the top of the recess, its back wall the sign. EXITSIGN's letters
+# fill its left 32 columns and the rest is blank plate, so offset 48 wraps 16 columns of plate to each side and
+# centres the word.
+exit_recess = Sector("exit_recess", [[(-64, 704), (-32, 704), (-32, 712), (32, 712), (32, 704), (64, 704), (64, 720),
+                                      (-64, 720)]], 128, 240, PAVE, PAVE, 176, "MARBLE1")
+exit_sw_niche, sw_exit = switch_niche("exit_switch", (0, 944), "n", Special(S1_EXIT, 0, "SW1EXIT"), floor=128,
+                                      flat="FLAT5_2", wall=TRIM, ctex="CEIL1_1", light=208, width=32, height=72,
+                                      depth=8)
 hood = [(-64, 688), (64, 688), (64, 704), (32, 704), (-32, 704), (-64, 704)]
 sign_inlay = rect(-32, 704, 32, 712)
-cathedral = ([(-384, 576), (-352, 576), (-192, 576), (-192, 704), (-64, 704), (-64, 720), (-64, 736), (64, 736),
-              (64, 720), (64, 704), (192, 704), (192, 576), (352, 576), (384, 576), (384, 608), (384, 1216), (384, 1280)] + APSE
+# The cathedral block has a void cut out behind the doors, round the vestibule, so the room's walls are one-sided.
+cathedral = ([(-384, 576), (-352, 576), (-192, 576), (-192, 704), (-64, 704), (-64, 720), (-160, 720),
+              (-160, 976), (160, 976), (160, 720), (64, 720), (64, 704), (192, 704), (192, 576), (352, 576), (384, 576), (384, 608),
+              (384, 1184), (384, 1216), (384, 1280)] + APSE
              + [(-384, 1280), (-384, 1216), (-384, 1184), (-384, 608)])
 
 SECTORS = [
@@ -147,16 +167,14 @@ SECTORS = [
     # Drawbridge: a timber block standing in the moat until the winch lowers it to the gate's floor.
     Sector("bridge", [rect(-64, -864, 64, -576)], 256, LOW, "FLOOR7_1", SKY, 160, "WOODMET1", tag=TAG_BRIDGE),
 
-    # The island: curtain, gate between its two towers, outer ward, the canons' garden and the breach.
-    Sector("curtain", [CURTAIN_W, CURTAIN_E, CURTAIN_NE], 160, LOW, PAVE, SKY, 176, WALL),
+    # The island: curtain, gate between its two towers, outer ward.
+    Sector("curtain", [CURTAIN_W, CURTAIN_NW, CURTAIN_E], 160, LOW, PAVE, SKY, 176, WALL),
     Sector("gtw_w", [[(-192, -576), (-64, -576), (-64, -448), (-192, -448), (-192, -512)]], 224, LOW, PAVE, SKY,
            176, WALL),
     Sector("gtw_e", [[(64, -576), (192, -576), (192, -512), (192, -448), (64, -448)]], 224, LOW, PAVE, SKY, 176,
            WALL),
     Sector("gate", [rect(-64, -576, 64, -448)], 24, LOW, PAVE, SKY, 128, WALL),
     Sector("ward", [ward], 16, LOW, "GRASS2", SKY, 176, "BIGBRIK1"),
-    Sector("garden", [garden], 0, LOW, "GRASS1", SKY, 176, WALL),
-    Sector("breach", [rect(1280, 640, 1344, 768)], 0, LOW, "GRASS1", SKY, 176, WALL),
 
     # Screen between the ward and the forecourt: a low wall with two barred windows and a sill
     # in the middle that sinks when you come down the terraces from the far side.
@@ -164,10 +182,9 @@ SECTORS = [
     Sector("win_w", [rect(-448, 96, -320, 128)], 16, HIGH, "GRASS2", SKY, 176, WALL),
     Sector("win_e", [rect(320, 96, 448, 128)], 16, HIGH, "GRASS2", SKY, 176, WALL),
     Sector("sill", [rect(-64, 96, 64, 128)], 72, HIGH, PAVE, SKY, 176, WALL, tag=TAG_GATE),
-    Sector("divider", [divider], 160, HIGH, PAVE, SKY, 176, WALL),
 
-    # Almshouse, its cells, and the stair up to the bishop's palace.
-    *doorway("d_alms", (-832, 96), "n", alcove=16, far_alcove=16, floor=16, face="BIGDOOR5", track=TRIM,
+    # Almshouse, its cells, and the stair up to the garden.
+    *doorway("d_alms", (-1088, 96), "n", alcove=16, far_alcove=16, floor=16, face="BIGDOOR5", track=TRIM,
              alcove_wall=TRIM, alcove_flat="GRASS2", far_flat="FLAT5_2", alcove_ctex="CEIL1_1", flat="FLAT5_2"),
     Sector("almshouse", [almshouse] + ALMS_LAMPS, 16, 144, "FLAT5_2", "CEIL1_1", 96, "BIGBRIK1"),
     *[Sector(f"alms_lamp{i + 1}", [r], 16, 144, "FLAT5_2", "CEIL1_1", 176, "BIGBRIK1", special=LIGHT_FLICKER)
@@ -175,25 +192,33 @@ SECTORS = [
     *[s for x, name in CELLS for s in closet(name, (x, 304), "n", TAG_CELLS, face="BIGBRIK2", flat="FLAT5_2",
                                              wall="BIGBRIK1", floor=16, width=80, depth=96, door_width=64,
                                              ctex="CEIL1_1")],
-    *doorway("d_scell", (-720, 304), "n", 64, floor=16, face="BIGBRIK2", track="BIGBRIK1", flat="FLAT5_2"),
-    Sector("scell", [rect(-760, 320, -680, 416)], 16, 144, "FLAT5_2", "CEIL1_1", 144, "BIGBRIK1",
+    *doorway("d_scell", (-1200, 304), "n", 64, floor=16, face="BIGBRIK2", track="BIGBRIK1", flat="FLAT5_2"),
+    Sector("scell", [rect(-1240, 320, -1160, 416)], 16, 144, "FLAT5_2", "CEIL1_1", 144, "BIGBRIK1",
            special=SECRET_AREA),
-    *doorway("d_stair", (-1152, 304), "n", alcove=16, far_alcove=16, floor=16, face="BIGDOOR5", track=TRIM,
+    *doorway("d_stair", (-824, 304), "n", alcove=16, far_alcove=16, floor=16, face="BIGDOOR5", track=TRIM,
              alcove_wall=TRIM, alcove_flat="FLAT5_2", alcove_ctex="CEIL1_1", flat="FLAT5_2"),
-    *stairs("ps", (-1216, 352, -1088, 496), "n", 3, 38, 22, 256, "FLOOR7_2", "CEIL5_2", 128, "GSTONE1", "GSTONE1"),
+    *stairs("ps", (-888, 352, -760, 496), "n", 3, 38, 22, 256, "FLOOR7_2", "CEIL5_2", 128, "GSTONE1", "GSTONE1"),
     # The way on: out of the almshouse's east end onto the forecourt (use-once, so the cells' monsters
     # can't open it), a step up onto the apron.
-    *doorway("d_forecourt", (-672, 224), "e", alcove=16, floor=16, face="BIGDOOR5", track=TRIM, action=D1_DOOR,
+    *doorway("d_forecourt", (-736, 224), "e", alcove=16, floor=16, face="BIGDOOR5", track=TRIM, action=D1_DOOR,
              alcove_wall=TRIM, alcove_flat="FLAT5_2", alcove_ctex="CEIL1_1", flat="FLAT5_2"),
-    # A porch over the door, level with the apron, 128 above the door's floor so its face fits on this side too.
-    Sector("fc_landing", [rect(-640, 160, -608, 288)], 40, 144, PAVE, "CEIL3_5", 176, "GSTONE1"),
-    Sector("palace", [palace], 104, 256, "FLOOR7_2", "CEIL5_2", 136, "GSTONE1", pillars=PALACE_PILLARS),
-    Sector("d_palace_in", [rect(-672, 448, -656, 576)], 128, 256, "FLOOR7_2", "CEIL5_2", 176, TRIM),
-    door("d_palace", rect(-656, 448, -640, 576), face="BIGDOOR5", track=TRIM, floor=128, flat="FLOOR7_2",
-         action=D1_DOOR),   # monsters can't open it: the palace fight stays in the palace
-    Sector("d_palace_out", [rect(-640, 448, -608, 576)], 128, 256, "FLOOR7_2", SKY, 192, "GSTONE1",
-           special=LIGHT_FLICKER),
+    # A notch in the wall for the door, level with the apron, open to the sky at 144 (128 above the door's floor,
+    # so its face fits on this side too; sky, so nothing is drawn over the forecourt above it).
+    Sector("fc_landing", [rect(-704, 160, -672, 288)], 40, 144, PAVE, SKY, 176, "GSTONE1"),
+    # The canons' garden (optional), up the stair, and the breach behind it into the moat.
+    Sector("garden", [garden], 104, LOW, "GRASS1", SKY, 176, "GSTONE1"),
+    Sector("breach", [rect(-1344, 640, -1248, 768)], 104, LOW, "GRASS1", SKY, 176, WALL),
     Sector("westwall", WESTWALL, 256, 256, PAVE, SKY, 176, "GSTONE1"),
+    # The bishop's palace (optional), its door off the parvis: a lit recess with green torches either side,
+    # in view as you come out of the almshouse.
+    Sector("palace", [palace], 104, 256, "FLOOR7_2", "CEIL5_2", 136, "GSTONE1", pillars=PALACE_PILLARS),
+    # Door level with the parvis; its recesses are 128 high so the face fits on both sides.
+    Sector("d_palace_in", [rect(720, 400, 736, 528)], 104, 232, "FLOOR7_2", "CEIL5_2", 176, TRIM),
+    door("d_palace", rect(704, 400, 720, 528), face="BIGDOOR5", track=TRIM, floor=104, flat="FLOOR7_2",
+         action=D1_DOOR),   # monsters can't open it: the palace fight stays in the palace
+    Sector("d_palace_out", [rect(672, 400, 704, 528)], 104, 232, PAVE, SKY, 224, "GSTONE1",
+           special=LIGHT_FLICKER),
+    Sector("eastwall", EASTWALL, 256, 256, PAVE, SKY, 176, "GSTONE1"),
 
     # Forecourt, porch and the cathedral (a closed block whose walls are its marble front and apse).
     Sector("terrace1", [terrace1], 40, HIGH, PAVE, SKY, 192, WALL),
@@ -201,7 +226,11 @@ SECTORS = [
     Sector("terrace3", [terrace3], 88, HIGH, PAVE, SKY, 200, WALL),
     Sector("parvis", [parvis], 104, HIGH, PAVE, SKY, 200, WALL),
     Sector("porch", [porch], 120, HIGH, PAVE, SKY, 192, "MARBLE1", special=LIGHT_FLICKER),
-    exit_niche,
+    exit_recess,
+    *doorway("d_exit", (0, 720), "n", far_alcove=16, alcove_height=112, floor=128, face="BIGDOOR6", track=TRIM,
+             far_wall=TRIM, far_flat="FLAT5_2", far_ctex="CEIL1_1", flat=PAVE),
+    Sector("vestibule", [rect(-128, 752, 128, 944)], 128, 256, "FLAT5_2", "CEIL1_1", 160, "WOOD5"),
+    exit_sw_niche,
     Sector("hood", [hood], 128, 256, PAVE, PAVE, 176, TRIM),
     Sector("sign_inlay", [sign_inlay], 128, 256, PAVE, PAVE, 192, TRIM),
     Sector("cathedral", [cathedral], HIGH, HIGH, PAVE, SKY, 192, "MARBLE1"),
@@ -213,9 +242,6 @@ SPECIAL_BETWEEN = {
     ("terrace2", "terrace1"): Special(W1_FLOOR_LOWEST, TAG_GATE),
 }
 SPECIAL_WALLS = {**sw_winch, **sw_exit}
-# The cells open when you cross the hall toward its east door: a walk-over line across the hall west of
-# the secret cell's door, so using that door isn't stopped by the trigger in front of it.
-FREE_LINES = {((-760, 144), (-760, 304)): Special(W1_DOOR_OPEN, TAG_CELLS)}
 # Trim where two materials meet in one wall plane: beside the drawbridge on the barbican's moat face, at the
 # almshouse's corner by the palace front, and at the cathedral front's corners. The barbican's faces on the
 # town side are fortification stone, not the quay's.
@@ -223,11 +249,16 @@ OVERRIDES = {
     ((-1632, -512), (-1632, -448)): Line(front=Side(mid=TRIM)),
     ((1632, -448), (1632, -512)): Line(front=Side(mid=TRIM)),
     ((96, -864), (64, -864)): Line(front=Side(mid=TRIM)),
-    ((-672, 96), (-640, 96)): Line(front=Side(mid=TRIM)),
-    ((-640, 96), (-608, 96)): Line(front=Side(lower=TRIM)),
+    ((-736, 96), (-704, 96)): Line(front=Side(mid=TRIM)),
+    ((672, 96), (704, 96)): Line(front=Side(lower=TRIM)),   # where the screen meets the palace's wing
+    # A SUPPORT3 frame either side of the palace door's recess, and the palace wing in the curtain's stone
+    # where it rises behind the east walk.
+    ((672, 400), (672, 384)): Line(front=Side(lower=TRIM)),
+    ((672, 544), (672, 528)): Line(front=Side(lower=TRIM)),
+    ((1280, 96), (1280, 400)): Line(front=Side(lower=WALL), back=Side(lower=WALL)),
+    ((-704, 96), (-672, 96)): Line(front=Side(lower=TRIM)),
     # The porch over the almshouse's east door: its lintel, seen from the forecourt, in the palace front's
     # green stone rather than the terraces' grey.
-    ((-608, 160), (-608, 288)): Line(front=Side(upper="GSTONE1"), back=Side(upper="GSTONE1")),
     ((-384, 576), (-352, 576)): Line(front=Side(lower=TRIM)),
     ((352, 576), (384, 576)): Line(front=Side(lower=TRIM)),
     ((-32, 712), (32, 712)): Line(front=Side(upper="EXITSIGN", x=48)),   # EXIT, inlaid and centred over the doors
@@ -240,13 +271,11 @@ OVERRIDES = {
 SECRET_DOORS = {"d_stores", "d_scell"}
 # Shots on the town bank stay out of the tower and off the island until the bridge is down, and
 # the ward's fights stay out of the forecourt, where the hell knight waits.
-SOUND_BETWEEN = [("moat", "curtain"), ("curtain", "ward"), ("curtain", "garden"), ("moat", "gtw_w"),
+SOUND_BETWEEN = [("moat", "curtain"), ("curtain", "ward"), ("moat", "gtw_w"),
                  ("gtw_w", "ward"), ("moat", "gtw_e"), ("gtw_e", "ward"), ("gate", "gtw_w"), ("gate", "gtw_e"),
                  ("moat", "breach"), ("breach", "garden"),
                  ("ward", "screen"), ("screen", "terrace1"), ("ward", "win_w"), ("win_w", "terrace1"),
                  ("ward", "win_e"), ("win_e", "terrace1"), ("ward", "sill"), ("sill", "terrace1"),
-                 ("garden", "divider"), ("divider", "terrace1"), ("divider", "terrace2"), ("divider", "terrace3"),
-                 ("divider", "parvis"),
                  ("moat", "parapet"), ("parapet", "w_nw"), ("parapet", "wf31"), ("parapet", "wf32"),
                  ("parapet", "wf33"), ("parapet", "w_top"),
                  ("mouth", "spout"), ("spout", "w_top"), ("mouth", "parapet")]
@@ -268,27 +297,35 @@ THINGS = [Thing(*t) for t in [
     (CHAINGUY, -160, -944, 180), (CLIP, -528, -1328), (CHAINGUN, -240, -960),
     # Stores (secret).
     (GREENARMOR, 400, -1120), (SHELLBOX, 480, -1040),
+    # Health before the bridge: the quay and passage fights, then the tower's hitscanners.
+    (STIM, -640, -1456), (MEDI, -496, -1232), (STIM, -496, -1024), (MEDI, -224, -1024),
     # Inner gate and the outer ward.
     (ZOMBIE, -24, -544, 270, "emh"), (ZOMBIE, 24, -480, 270, "mh"), (SHELLS, 0, -400), (IMP, -640, -400, 0, "mh"), (IMP, 640, -400, 180, "h"),
     (DEMON, -400, -160, 270, "emh"), (DEMON, 400, -160, 270, "emh"), (DEMON, 0, -32, 270, "mh"),
-    (IMP, -800, -224, 0, "h"), (IMP, 800, -224, 180, "mh"), (MEDI, -960, -352),
-    # Canons' garden (optional): demons and an imp among the trees; the berserk.
-    (DEMON, 960, 704, 270, "mh"), (DEMON, 1088, 896, 270, "h"), (IMP, 512, 1024, 270, "emh"),
-    (BERSERK, 992, 1056), (MEDI, 512, 800), *[(BIG_TREE, x, y) for x, y in TREES],
-    # Almshouse: shells by the door and by the way out; crossing the east lamp opens the cells behind you.
-    (SHELLS, -800, 192), (SHELLBOX, -768, 256),
-    (IMP, -1048, 344, 270, "emh"), (ZOMBIE, -1016, 392, 270, "h"),
-    (DEMON, -928, 368, 270, "mh"), (IMP, -928, 368, 270, "e"),
-    (IMP, -840, 344, 270, "mh"), (SARGE, -808, 392, 270, "h"),
+    (IMP, -800, -224, 0, "h"), (IMP, 800, -224, 180, "mh"),
+    # Almshouse: shells inside the entrance, more and a stimpack by the way out.
+    (SHELLS, -1088, 200), (SHELLBOX, -800, 256), (STIM, -776, 176),   # the route's only health after the bridge
+    (IMP, -952, 344, 270, "emh"), (ZOMBIE, -920, 392, 270, "h"),
+    (DEMON, -1024, 368, 270, "mh"), (IMP, -1024, 368, 270, "e"),
+    (IMP, -1128, 344, 270, "mh"), (SARGE, -1096, 392, 270, "h"),
     # The cell nobody locked (secret).
-    (CHAINSAW, -720, 384), (MEDI, -720, 344),
+    (CHAINSAW, -1200, 384), (MEDI, -1200, 344),
+    # Canons' garden (optional): demons and an imp among the trees; the berserk.
+    (DEMON, -960, 704, 270, "mh"), (DEMON, -1024, 880, 270, "h"), (IMP, -464, 1024, 270, "emh"),
+    (BERSERK, -992, 1056), *[(BIG_TREE, x, y) for x, y in TREES],
     # Bishop's palace: deaf, among the pillars.
-    (CHAINGUY, -560, 1104, 180, "mha"), (SARGE, -1120, 880, 0, "emha"), (SARGE, -720, 704, 90, "ha"),
-    (IMP, -912, 1120, 270, "emha"), (DEMON, -480, 720, 180, "ha"),
-    (CLIP, -816, 896), (GREENARMOR, -1120, 1040), (SHELLBOX, -720, 512),
-    # Parvis: the hell knight by the porch, facing west toward the almshouse and palace doors; imps on the terraces.
-    (KNIGHT, 320, 448, 180, "emha"), (IMP, 480, 512, 180, "mha"), (IMP, -200, 352, 90, "ha"),
-    (STIM, -520, 400), (REDTORCH, -160, 672), (REDTORCH, 160, 672),
+    (CHAINGUY, 560, 1104, 0, "mha"), (SARGE, 1120, 880, 180, "emha"), (SARGE, 720, 704, 90, "ha"),
+    (IMP, 912, 1120, 270, "emha"), (DEMON, 480, 720, 0, "ha"),
+    (CLIP, 816, 896), (GREENARMOR, 1120, 1040), (SHELLBOX, 784, 464),
+    (GREENTORCH, 652, 376), (GREENTORCH, 652, 552),
+    # Parvis: the hell knight by the porch, facing the great doors, so he can't see the ward through the screen
+    # (vanilla monsters see only the half in front of them). Not deaf: the screen keeps the ward's noise from
+    # him and the almshouse's closed east door keeps its fight out, so the first shot he hears is once you open
+    # that door. Imps on the terraces.
+    (KNIGHT, 320, 448, 90, "emh"), (IMP, 480, 512, 180, "mha"), (IMP, -200, 352, 90, "ha"),
+    (REDTORCH, -160, 672), (REDTORCH, 160, 672),
+    # The exit vestibule.
+    (CANDELABRA, -96, 912), (CANDELABRA, 96, 912),
     # Postern (secret, in the moat behind the apse).
     (SOUL, 0, 2400),
 ]]

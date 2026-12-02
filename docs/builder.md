@@ -112,6 +112,7 @@ python3 scripts/metrics/atlas.py find --move ring            # maps that make a 
 python3 scripts/metrics/atlas.py find --plan descent -n 5    # maps with a plan
 python3 scripts/metrics/atlas.py stats                       # how often each move and plan occurs, id vs community
 python3 scripts/tools/sketch.py levels/designs/<module>.md   # -> levels/designs/<module>.svg, plus crossings and plan geometry
+python3 scripts/tools/sketch.py --from-module levels/designs/<module>.md   # rewrite the sketch from the built module first
 ```
 
 Rebuilding the atlas: `atlas.py prep` writes each map's image and sector summary to `research/atlas/maps/` (after `map_svgs.py`), and agents prompted with `scripts/metrics/atlas_prompt.md` write one entry per map to `research/atlas/entries/`.

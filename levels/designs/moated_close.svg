@@ -139,112 +139,215 @@
 <line x1="0" y1="31.1" x2="1140.7" y2="31.1" stroke="#e8e8e0" stroke-width="0.5"/>
 <line x1="0" y1="10.4" x2="1140.7" y2="10.4" stroke="#c8c8c0" stroke-width="1"/>
 <text x="2" y="8.4" font-size="9" fill="#999">2560</text>
-<polygon points="41.5,985.2 176.3,1120.0 217.8,1120.0 259.3,1120.0 352.6,1120.0 363.0,1120.0 518.5,1120.0 539.3,1120.0 549.6,1120.0 591.1,1120.0 601.5,1120.0 788.1,1120.0 881.5,1120.0 923.0,1120.0 964.4,1120.0 1099.3,985.2 1099.3,466.7 860.7,83.0 591.1,83.0 549.6,83.0 280.0,83.0 41.5,466.7" fill="#7ccf4a" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>moat</title></polygon>
-<polygon points="549.6,83.0 591.1,83.0 591.1,41.5 549.6,41.5" fill="#c9a0f0" stroke="#111" stroke-width="1.4"><title>postern</title></polygon>
-<polygon points="41.5,985.2 176.3,1120.0 217.8,1120.0 259.3,1120.0 352.6,1120.0 352.6,1285.9 539.3,1285.9 601.5,1285.9 788.1,1285.9 788.1,1120.0 881.5,1120.0 923.0,1120.0 964.4,1120.0 1099.3,985.2 1099.3,1358.5 41.5,1358.5" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>town</title></polygon>
-<polygon points="41.5,1358.5 176.3,1358.5 155.6,1275.6 41.5,1244.4" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4"><title>house_w</title></polygon>
-<polygon points="238.5,1358.5 331.9,1358.5 311.1,1306.7 228.1,1327.4" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4"><title>house_sw</title></polygon>
-<polygon points="808.9,1358.5 902.2,1358.5 912.6,1327.4 829.6,1306.7" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4"><title>house_se</title></polygon>
-<polygon points="964.4,1358.5 1099.3,1358.5 1099.3,1244.4 985.2,1275.6" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4"><title>house_e</title></polygon>
-<polygon points="217.8,1182.2 259.3,1182.2 259.3,1120.0 217.8,1120.0" fill="rgb(152,152,152)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wstair_w</title></polygon>
-<polygon points="881.5,1182.2 923.0,1182.2 923.0,1120.0 881.5,1120.0" fill="rgb(152,152,152)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wstair_e</title></polygon>
-<polygon points="539.3,1285.9 601.5,1285.9 601.5,1265.2 601.5,1234.1 601.5,1120.0 591.1,1120.0 549.6,1120.0 539.3,1120.0 539.3,1234.1 539.3,1265.2" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4"><title>passage</title></polygon>
-<polygon points="518.5,1265.2 539.3,1265.2 539.3,1234.1 518.5,1234.1" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_tower</title></polygon>
-<polygon points="601.5,1265.2 622.2,1265.2 622.2,1234.1 601.5,1234.1" fill="#c9a0f0" stroke="#111" stroke-width="1.4"><title>d_stores</title></polygon>
-<polygon points="622.2,1275.6 757.0,1275.6 777.8,1254.8 777.8,1151.1 757.0,1130.4 622.2,1130.4" fill="#c9a0f0" stroke="#111" stroke-width="1.4"><title>stores</title></polygon>
-<polygon points="466.7,1275.6 518.5,1275.6 518.5,1265.2 518.5,1234.1 518.5,1223.7 466.7,1223.7" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_landing</title></polygon>
-<polygon points="414.8,1275.6 466.7,1275.6 466.7,1223.7 414.8,1223.7" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_flight1</title></polygon>
-<polygon points="363.0,1275.6 414.8,1275.6 414.8,1223.7 363.0,1223.7" fill="rgb(169,169,169)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_sw</title></polygon>
-<polygon points="363.0,1223.7 414.8,1223.7 414.8,1171.9 363.0,1171.9" fill="rgb(171,171,171)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_flight2</title></polygon>
-<polygon points="363.0,1171.9 414.8,1171.9 414.8,1130.4 363.0,1130.4" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_nw</title></polygon>
-<polygon points="414.8,1171.9 466.7,1171.9 466.7,1130.4 414.8,1130.4" fill="rgb(179,179,179)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_flight3</title></polygon>
-<polygon points="466.7,1171.9 518.5,1171.9 518.5,1130.4 466.7,1130.4" fill="rgb(185,185,185)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_top</title></polygon>
-<polygon points="414.8,1223.7 518.5,1223.7 518.5,1171.9 414.8,1171.9" fill="rgb(200,200,200)" stroke="#111" stroke-width="1.4"><title>winch</title></polygon>
-<polygon points="363.0,1130.4 518.5,1130.4 518.5,1120.0 363.0,1120.0" fill="rgb(189,189,189)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>parapet</title></polygon>
+<polygon points="41.5,985.2 41.5,1005.9 41.5,1358.5 943.7,1358.5 1099.3,1192.6 1099.3,1005.9 1099.3,985.2 964.4,1120.0 923.0,1120.0 923.0,1140.7 923.0,1161.5 923.0,1182.2 881.5,1182.2 881.5,1161.5 881.5,1140.7 881.5,1120.0 788.1,1120.0 788.1,1285.9 591.1,1285.9 549.6,1285.9 352.6,1285.9 352.6,1120.0 259.3,1120.0 259.3,1140.7 259.3,1161.5 259.3,1182.2 217.8,1182.2 217.8,1161.5 217.8,1140.7 217.8,1120.0 176.3,1120.0" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>town</title></polygon>
+<polygon points="62.2,1337.8 165.9,1337.8 145.2,1275.6 62.2,1254.8" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>house1</title></polygon>
+<polygon points="238.5,1348.1 321.5,1348.1 300.7,1306.7 228.1,1322.2" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>house2</title></polygon>
+<polygon points="798.5,1348.1 881.5,1348.1 891.9,1322.2 819.3,1306.7" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>house3</title></polygon>
+<polygon points="217.8,1140.7 259.3,1140.7 259.3,1120.0 217.8,1120.0" fill="rgb(152,152,152)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wsw1</title></polygon>
+<polygon points="217.8,1161.5 259.3,1161.5 259.3,1140.7 217.8,1140.7" fill="rgb(155,155,155)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wsw2</title></polygon>
+<polygon points="217.8,1182.2 259.3,1182.2 259.3,1161.5 217.8,1161.5" fill="rgb(158,158,158)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wsw3</title></polygon>
+<polygon points="881.5,1140.7 923.0,1140.7 923.0,1120.0 881.5,1120.0" fill="rgb(152,152,152)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wse1</title></polygon>
+<polygon points="881.5,1161.5 923.0,1161.5 923.0,1140.7 881.5,1140.7" fill="rgb(155,155,155)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wse2</title></polygon>
+<polygon points="881.5,1182.2 923.0,1182.2 923.0,1161.5 881.5,1161.5" fill="rgb(158,158,158)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wse3</title></polygon>
+<polygon points="549.6,1120.0 534.1,1120.0 383.7,1120.0 352.6,1120.0 259.3,1120.0 217.8,1120.0 176.3,1120.0 41.5,985.2 41.5,466.7 280.0,83.0 549.6,83.0 591.1,83.0 860.7,83.0 1099.3,466.7 1099.3,985.2 964.4,1120.0 923.0,1120.0 881.5,1120.0 788.1,1120.0 601.5,1120.0 591.1,1120.0 591.1,1026.7 632.6,1026.7 923.0,1026.7 1005.9,943.7 1005.9,632.6 1005.9,591.1 1005.9,508.1 923.0,425.2 694.8,425.2 694.8,300.7 685.4,253.1 658.5,212.6 618.0,185.7 570.4,176.3 522.7,185.7 482.2,212.6 455.3,253.1 445.9,300.7 445.9,425.2 217.8,425.2 134.8,508.1 134.8,591.1 134.8,632.6 134.8,943.7 217.8,1026.7 508.1,1026.7 549.6,1026.7" fill="#7ccf4a" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>moat</title></polygon>
+<polygon points="549.6,83.0 591.1,83.0 591.1,41.5 549.6,41.5" fill="#c9a0f0" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>postern</title></polygon>
+<polygon points="549.6,1285.9 591.1,1285.9 591.1,1223.7 591.1,1182.2 591.1,1151.1 549.6,1151.1 549.6,1234.1 549.6,1275.6" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4"><title>passage</title></polygon>
+<polygon points="549.6,1151.1 591.1,1151.1 591.1,1120.0 549.6,1120.0 549.6,1130.4" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>mouth</title></polygon>
+<polygon points="544.4,1275.6 549.6,1275.6 549.6,1234.1 544.4,1234.1" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4"><title>d_tower_alcove</title></polygon>
+<polygon points="539.3,1275.6 544.4,1275.6 544.4,1234.1 539.3,1234.1" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_tower</title></polygon>
+<polygon points="534.1,1275.6 539.3,1275.6 539.3,1234.1 534.1,1234.1" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4"><title>d_tower_far</title></polygon>
+<polygon points="482.2,1280.7 534.1,1280.7 534.1,1275.6 534.1,1234.1 534.1,1228.9 482.2,1228.9" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_landing</title></polygon>
+<polygon points="466.7,1280.7 482.2,1280.7 482.2,1228.9 466.7,1228.9" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf11</title></polygon>
+<polygon points="451.1,1280.7 466.7,1280.7 466.7,1228.9 451.1,1228.9" fill="rgb(165,165,165)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf12</title></polygon>
+<polygon points="435.6,1280.7 451.1,1280.7 451.1,1228.9 435.6,1228.9" fill="rgb(167,167,167)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf13</title></polygon>
+<polygon points="383.7,1280.7 435.6,1280.7 435.6,1228.9 383.7,1228.9" fill="rgb(169,169,169)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_sw</title></polygon>
+<polygon points="383.7,1228.9 435.6,1228.9 435.6,1213.3 383.7,1213.3" fill="rgb(171,171,171)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf21</title></polygon>
+<polygon points="383.7,1213.3 435.6,1213.3 435.6,1197.8 383.7,1197.8" fill="rgb(173,173,173)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf22</title></polygon>
+<polygon points="383.7,1197.8 435.6,1197.8 435.6,1182.2 383.7,1182.2" fill="rgb(175,175,175)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf23</title></polygon>
+<polygon points="383.7,1182.2 435.6,1182.2 435.6,1130.4 383.7,1130.4" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_nw</title></polygon>
+<polygon points="435.6,1182.2 451.1,1182.2 451.1,1130.4 435.6,1130.4" fill="rgb(179,179,179)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf31</title></polygon>
+<polygon points="451.1,1182.2 466.7,1182.2 466.7,1130.4 451.1,1130.4" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf32</title></polygon>
+<polygon points="466.7,1182.2 482.2,1182.2 482.2,1130.4 466.7,1130.4" fill="rgb(183,183,183)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>wf33</title></polygon>
+<polygon points="482.2,1182.2 497.8,1182.2 518.5,1182.2 534.1,1182.2 534.1,1151.1 534.1,1130.4 482.2,1130.4" fill="rgb(185,185,185)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>w_top</title></polygon>
+<polygon points="497.8,1187.4 518.5,1187.4 518.5,1182.2 497.8,1182.2" fill="rgb(185,185,185)" stroke="#111" stroke-width="1.4"><title>winch</title></polygon>
+<polygon points="534.1,1151.1 549.6,1151.1 549.6,1130.4 534.1,1130.4" fill="rgb(185,185,185)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>spout</title></polygon>
+<polygon points="383.7,1130.4 435.6,1130.4 451.1,1130.4 466.7,1130.4 482.2,1130.4 534.1,1130.4 549.6,1130.4 549.6,1120.0 534.1,1120.0 383.7,1120.0" fill="rgb(189,189,189)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>parapet</title></polygon>
+<polygon points="591.1,1223.7 596.3,1223.7 596.3,1182.2 591.1,1182.2" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_stores</title></polygon>
+<polygon points="596.3,1275.6 757.0,1275.6 777.8,1254.8 777.8,1151.1 757.0,1130.4 596.3,1130.4 596.3,1182.2 596.3,1223.7" fill="#c9a0f0" stroke="#111" stroke-width="1.4"><title>stores</title></polygon>
 <polygon points="549.6,1120.0 591.1,1120.0 591.1,1026.7 549.6,1026.7" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>bridge</title></polygon>
-<polygon points="445.9,425.2 217.8,425.2 134.8,508.1 134.8,943.7 217.8,1026.7 508.1,1026.7 508.1,1005.9 228.1,1005.9 155.6,933.3 155.6,808.9 155.6,798.5 155.6,715.6 155.6,653.3 155.6,518.5 228.1,445.9 445.9,445.9" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>curtain_w</title></polygon>
-<polygon points="632.6,1026.7 923.0,1026.7 1005.9,943.7 1005.9,632.6 985.2,632.6 985.2,798.5 985.2,933.3 912.6,1005.9 632.6,1005.9" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>curtain_e1</title></polygon>
-<polygon points="985.2,632.6 1005.9,632.6 1005.9,591.1 985.2,591.1" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>breach</title></polygon>
-<polygon points="1005.9,591.1 1005.9,508.1 923.0,425.2 694.8,425.2 694.8,445.9 912.6,445.9 985.2,518.5 985.2,591.1" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>curtain_e2</title></polygon>
-<polygon points="508.1,1026.7 549.6,1026.7 591.1,1026.7 632.6,1026.7 632.6,1005.9 632.6,943.7 508.1,943.7 508.1,1005.9" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>gatehouse</title></polygon>
-<polygon points="228.1,1005.9 508.1,1005.9 508.1,943.7 632.6,943.7 632.6,1005.9 912.6,1005.9 985.2,933.3 985.2,798.5 777.8,798.5 777.8,808.9 715.6,808.9 674.1,808.9 591.1,808.9 549.6,808.9 466.7,808.9 425.2,808.9 321.5,808.9 280.0,808.9 155.6,808.9 155.6,933.3" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>ward</title></polygon>
-<polygon points="549.6,808.9 591.1,808.9 591.1,798.5 549.6,798.5" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>gate</title></polygon>
-<polygon points="425.2,808.9 466.7,808.9 466.7,798.5 425.2,798.5" fill="rgb(169,169,169)" stroke="#111" stroke-width="1.4"><title>win_w</title></polygon>
-<polygon points="674.1,808.9 715.6,808.9 715.6,798.5 674.1,798.5" fill="rgb(169,169,169)" stroke="#111" stroke-width="1.4"><title>win_e</title></polygon>
-<polygon points="280.0,808.9 321.5,808.9 321.5,798.5 280.0,798.5" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_alms</title></polygon>
-<polygon points="155.6,798.5 280.0,798.5 321.5,798.5 352.6,798.5 352.6,715.6 207.4,715.6 165.9,715.6 155.6,715.6" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>almshouse</title></polygon>
-<polygon points="165.9,715.6 207.4,715.6 207.4,705.2 165.9,705.2" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_stair</title></polygon>
-<polygon points="165.9,705.2 207.4,705.2 207.4,653.3 165.9,653.3" fill="rgb(166,166,166)" stroke="#111" stroke-width="1.4"><title>pal_stair</title></polygon>
-<polygon points="207.4,705.2 363.0,705.2 363.0,694.8 363.0,674.1 363.0,653.3 445.9,653.3 445.9,445.9 228.1,445.9 155.6,518.5 155.6,653.3 165.9,653.3 207.4,653.3" fill="rgb(172,172,172)" stroke="#111" stroke-width="1.4"><title>palace</title></polygon>
-<polygon points="363.0,694.8 373.3,694.8 373.3,674.1 363.0,674.1" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_palace</title></polygon>
-<polygon points="373.3,798.5 425.2,798.5 466.7,798.5 549.6,798.5 591.1,798.5 674.1,798.5 715.6,798.5 767.4,798.5 767.4,777.8 570.4,746.7 373.3,777.8" fill="rgb(166,166,166)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>terrace1</title></polygon>
-<polygon points="373.3,777.8 570.4,746.7 767.4,777.8 767.4,757.0 570.4,725.9 373.3,757.0" fill="rgb(169,169,169)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>terrace2</title></polygon>
-<polygon points="373.3,757.0 570.4,725.9 767.4,757.0 767.4,736.3 570.4,705.2 373.3,736.3" fill="rgb(172,172,172)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>terrace3</title></polygon>
-<polygon points="373.3,736.3 570.4,705.2 767.4,736.3 767.4,653.3 694.8,653.3 632.6,653.3 601.5,694.8 539.3,694.8 508.1,653.3 445.9,653.3 373.3,653.3 373.3,674.1 373.3,694.8" fill="rgb(174,174,174)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>parvis</title></polygon>
-<polygon points="508.1,653.3 539.3,694.8 601.5,694.8 632.6,653.3 632.6,611.9 591.1,611.9 549.6,611.9 508.1,611.9" fill="rgb(176,176,176)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>porch</title></polygon>
-<polygon points="549.6,611.9 591.1,611.9 591.1,606.7 549.6,606.7" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4"><title>d_exit</title></polygon>
-<polygon points="445.9,653.3 508.1,653.3 508.1,611.9 549.6,611.9 549.6,606.7 591.1,606.7 591.1,611.9 632.6,611.9 632.6,653.3 694.8,653.3 694.8,643.0 694.8,445.9 694.8,425.2 694.8,300.7 685.4,253.1 658.5,212.6 618.0,185.7 570.4,176.3 522.7,185.7 482.2,212.6 455.3,253.1 445.9,300.7 445.9,425.2 445.9,445.9" fill="rgb(240,240,240)" stroke="#111" stroke-width="1.4"><title>cathedral</title></polygon>
-<polygon points="777.8,798.5 985.2,798.5 985.2,632.6 985.2,591.1 985.2,518.5 912.6,445.9 694.8,445.9 694.8,643.0 777.8,643.0" fill="rgb(161,161,161)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>garden</title></polygon>
-<text x="697.4" y="645.6" font-size="11" text-anchor="middle" fill="#222">moat -96/512</text>
-<text x="570.4" y="62.2" font-size="11" text-anchor="middle" fill="#222">postern -80/32</text>
-<text x="567.8" y="1288.5" font-size="11" text-anchor="middle" fill="#222">town 0/512</text>
-<text x="108.9" y="1301.5" font-size="11" text-anchor="middle" fill="#222">house_w 256/256</text>
-<text x="280.0" y="1332.6" font-size="11" text-anchor="middle" fill="#222">house_sw 256/256</text>
-<text x="860.7" y="1332.6" font-size="11" text-anchor="middle" fill="#222">house_se 256/256</text>
-<text x="1031.9" y="1301.5" font-size="11" text-anchor="middle" fill="#222">house_e 256/256</text>
-<text x="238.5" y="1151.1" font-size="11" text-anchor="middle" fill="#222">wstair_w -72/512</text>
-<text x="902.2" y="1151.1" font-size="11" text-anchor="middle" fill="#222">wstair_e -72/512</text>
-<text x="570.4" y="1203.0" font-size="11" text-anchor="middle" fill="#222">passage 0/192</text>
-<text x="528.9" y="1249.6" font-size="11" text-anchor="middle" fill="#222">d_tower 0/128</text>
-<text x="611.9" y="1249.6" font-size="11" text-anchor="middle" fill="#222">d_stores 0/128</text>
-<text x="700.0" y="1203.0" font-size="11" text-anchor="middle" fill="#222">stores 0/160</text>
-<text x="492.6" y="1249.6" font-size="11" text-anchor="middle" fill="#222">w_landing 0/384</text>
-<text x="440.7" y="1249.6" font-size="11" text-anchor="middle" fill="#222">w_flight1 16/384</text>
-<text x="388.9" y="1249.6" font-size="11" text-anchor="middle" fill="#222">w_sw 64/384</text>
-<text x="388.9" y="1197.8" font-size="11" text-anchor="middle" fill="#222">w_flight2 80/384</text>
-<text x="388.9" y="1151.1" font-size="11" text-anchor="middle" fill="#222">w_nw 128/384</text>
-<text x="440.7" y="1151.1" font-size="11" text-anchor="middle" fill="#222">w_flight3 144/384</text>
-<text x="492.6" y="1151.1" font-size="11" text-anchor="middle" fill="#222">w_top 192/384</text>
-<text x="466.7" y="1197.8" font-size="11" text-anchor="middle" fill="#222">winch 320/320</text>
-<text x="440.7" y="1125.2" font-size="11" text-anchor="middle" fill="#222">parapet 224/384</text>
-<text x="570.4" y="1073.3" font-size="11" text-anchor="middle" fill="#222">bridge 256/512</text>
-<text x="153.0" y="728.5" font-size="11" text-anchor="middle" fill="#222">curtain_w 160/512</text>
-<text x="987.8" y="832.2" font-size="11" text-anchor="middle" fill="#222">curtain_e1 160/512</text>
-<text x="995.6" y="611.9" font-size="11" text-anchor="middle" fill="#222">breach 0/512</text>
-<text x="847.8" y="443.3" font-size="11" text-anchor="middle" fill="#222">curtain_e2 160/512</text>
-<text x="570.4" y="985.2" font-size="11" text-anchor="middle" fill="#222">gatehouse 16/160</text>
-<text x="570.4" y="902.2" font-size="11" text-anchor="middle" fill="#222">ward 16/512</text>
-<text x="570.4" y="803.7" font-size="11" text-anchor="middle" fill="#222">gate 16/144</text>
-<text x="445.9" y="803.7" font-size="11" text-anchor="middle" fill="#222">win_w 64/112</text>
-<text x="694.8" y="803.7" font-size="11" text-anchor="middle" fill="#222">win_e 64/112</text>
-<text x="300.7" y="803.7" font-size="11" text-anchor="middle" fill="#222">d_alms 16/128</text>
-<text x="254.1" y="757.0" font-size="11" text-anchor="middle" fill="#222">almshouse 16/128</text>
-<text x="186.7" y="710.4" font-size="11" text-anchor="middle" fill="#222">d_stair 16/128</text>
-<text x="186.7" y="679.3" font-size="11" text-anchor="middle" fill="#222">pal_stair 40/256</text>
-<text x="300.7" y="575.6" font-size="11" text-anchor="middle" fill="#222">palace 88/256</text>
-<text x="368.1" y="684.4" font-size="11" text-anchor="middle" fill="#222">d_palace 104/192</text>
-<text x="570.4" y="772.6" font-size="11" text-anchor="middle" fill="#222">terrace1 40/640</text>
-<text x="567.8" y="744.1" font-size="11" text-anchor="middle" fill="#222">terrace2 64/640</text>
-<text x="567.8" y="723.3" font-size="11" text-anchor="middle" fill="#222">terrace3 88/640</text>
-<text x="567.8" y="697.4" font-size="11" text-anchor="middle" fill="#222">parvis 104/640</text>
+<polygon points="508.1,1026.7 217.8,1026.7 134.8,943.7 134.8,632.6 155.6,632.6 155.6,808.9 155.6,933.3 228.1,1005.9 508.1,1005.9" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>curtain_1</title></polygon>
+<polygon points="134.8,591.1 134.8,508.1 217.8,425.2 445.9,425.2 445.9,445.9 228.1,445.9 155.6,518.5 155.6,591.1" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>curtain_2</title></polygon>
+<polygon points="632.6,1026.7 632.6,1005.9 912.6,1005.9 985.2,933.3 985.2,808.9 985.2,710.4 985.2,632.6 985.2,591.1 985.2,518.5 912.6,445.9 694.8,445.9 694.8,425.2 923.0,425.2 1005.9,508.1 1005.9,591.1 1005.9,632.6 1005.9,943.7 923.0,1026.7" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>curtain_3</title></polygon>
+<polygon points="508.1,1026.7 549.6,1026.7 549.6,985.2 508.1,985.2 508.1,1005.9" fill="rgb(189,189,189)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>gtw_w</title></polygon>
+<polygon points="591.1,1026.7 632.6,1026.7 632.6,1005.9 632.6,985.2 591.1,985.2" fill="rgb(189,189,189)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>gtw_e</title></polygon>
+<polygon points="549.6,1026.7 591.1,1026.7 591.1,985.2 549.6,985.2" fill="rgb(164,164,164)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>gate</title></polygon>
+<polygon points="228.1,1005.9 508.1,1005.9 508.1,985.2 549.6,985.2 591.1,985.2 632.6,985.2 632.6,1005.9 912.6,1005.9 985.2,933.3 985.2,808.9 798.5,808.9 788.1,808.9 715.6,808.9 674.1,808.9 591.1,808.9 549.6,808.9 466.7,808.9 425.2,808.9 352.6,808.9 342.2,808.9 331.9,808.9 238.5,808.9 197.0,808.9 155.6,808.9 155.6,933.3" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>ward</title></polygon>
+<polygon points="352.6,808.9 425.2,808.9 425.2,798.5 352.6,798.5" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>screen_1</title></polygon>
+<polygon points="466.7,808.9 549.6,808.9 549.6,798.5 466.7,798.5" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>screen_2</title></polygon>
+<polygon points="591.1,808.9 674.1,808.9 674.1,798.5 591.1,798.5" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>screen_3</title></polygon>
+<polygon points="715.6,808.9 788.1,808.9 788.1,798.5 715.6,798.5" fill="rgb(181,181,181)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>screen_4</title></polygon>
+<polygon points="425.2,808.9 466.7,808.9 466.7,798.5 425.2,798.5" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>win_w</title></polygon>
+<polygon points="674.1,808.9 715.6,808.9 715.6,798.5 674.1,798.5" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>win_e</title></polygon>
+<polygon points="549.6,808.9 591.1,808.9 591.1,798.5 549.6,798.5" fill="rgb(170,170,170)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>sill</title></polygon>
+<polygon points="197.0,808.9 238.5,808.9 238.5,803.7 197.0,803.7" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>d_alms_alcove</title></polygon>
+<polygon points="197.0,803.7 238.5,803.7 238.5,798.5 197.0,798.5" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_alms</title></polygon>
+<polygon points="197.0,798.5 238.5,798.5 238.5,793.3 197.0,793.3" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>d_alms_far</title></polygon>
+<polygon points="165.9,793.3 197.0,793.3 238.5,793.3 331.9,793.3 331.9,788.1 331.9,746.7 331.9,741.5 324.1,741.5 282.6,741.5 277.4,741.5 256.7,741.5 248.9,741.5 228.1,741.5 220.4,741.5 199.6,741.5 191.9,741.5 171.1,741.5 165.9,741.5" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>almshouse</title></polygon>
+<polygon points="181.5,788.1 191.9,788.1 191.9,746.7 181.5,746.7" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>alms_lamp1</title></polygon>
+<polygon points="285.2,788.1 295.6,788.1 295.6,746.7 285.2,746.7" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>alms_lamp2</title></polygon>
+<polygon points="256.7,741.5 277.4,741.5 277.4,736.3 256.7,736.3" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_cell1</title></polygon>
+<polygon points="254.1,736.3 280.0,736.3 280.0,705.2 254.1,705.2" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>cell1</title></polygon>
+<polygon points="228.1,741.5 248.9,741.5 248.9,736.3 228.1,736.3" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_cell2</title></polygon>
+<polygon points="225.6,736.3 251.5,736.3 251.5,705.2 225.6,705.2" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>cell2</title></polygon>
+<polygon points="199.6,741.5 220.4,741.5 220.4,736.3 199.6,736.3" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_cell3</title></polygon>
+<polygon points="197.0,736.3 223.0,736.3 223.0,705.2 197.0,705.2" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>cell3</title></polygon>
+<polygon points="171.1,741.5 191.9,741.5 191.9,736.3 171.1,736.3" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_scell</title></polygon>
+<polygon points="168.5,736.3 194.4,736.3 194.4,705.2 168.5,705.2" fill="#c9a0f0" stroke="#111" stroke-width="1.4"><title>scell</title></polygon>
+<polygon points="282.6,741.5 324.1,741.5 324.1,736.3 282.6,736.3" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>d_stair_alcove</title></polygon>
+<polygon points="282.6,736.3 324.1,736.3 324.1,731.1 282.6,731.1" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_stair</title></polygon>
+<polygon points="282.6,731.1 324.1,731.1 324.1,725.9 282.6,725.9" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>d_stair_far</title></polygon>
+<polygon points="282.6,725.9 324.1,725.9 324.1,710.4 282.6,710.4" fill="rgb(166,166,166)" stroke="#111" stroke-width="1.4"><title>ps1</title></polygon>
+<polygon points="282.6,710.4 324.1,710.4 324.1,694.8 282.6,694.8" fill="rgb(169,169,169)" stroke="#111" stroke-width="1.4"><title>ps2</title></polygon>
+<polygon points="282.6,694.8 324.1,694.8 324.1,679.3 282.6,679.3" fill="rgb(171,171,171)" stroke="#111" stroke-width="1.4"><title>ps3</title></polygon>
+<polygon points="331.9,788.1 337.0,788.1 337.0,746.7 331.9,746.7" fill="rgb(163,163,163)" stroke="#111" stroke-width="1.4"><title>d_forecourt_alcove</title></polygon>
+<polygon points="337.0,788.1 342.2,788.1 342.2,746.7 337.0,746.7" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_forecourt</title></polygon>
+<polygon points="342.2,788.1 352.6,788.1 352.6,746.7 342.2,746.7" fill="rgb(166,166,166)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>fc_landing</title></polygon>
+<polygon points="165.9,694.8 282.6,694.8 282.6,679.3 324.1,679.3 324.1,694.8 342.2,694.8 342.2,643.0 445.9,643.0 445.9,456.3 238.5,456.3 165.9,528.9 165.9,591.1 165.9,632.6" fill="rgb(174,174,174)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>garden</title></polygon>
+<polygon points="134.8,632.6 165.9,632.6 165.9,591.1 134.8,591.1" fill="rgb(174,174,174)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>breach</title></polygon>
+<polygon points="342.2,808.9 352.6,808.9 352.6,798.5 352.6,788.1 342.2,788.1" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>westwall_1</title></polygon>
+<polygon points="342.2,746.7 352.6,746.7 352.6,732.4 352.6,653.3 445.9,653.3 445.9,643.0 342.2,643.0 342.2,694.8" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>westwall_2</title></polygon>
+<polygon points="808.9,710.4 974.8,710.4 974.8,528.9 902.2,456.3 694.8,456.3 694.8,643.0 808.9,643.0 808.9,663.7 808.9,668.9" fill="rgb(174,174,174)" stroke="#111" stroke-width="1.4"><title>palace</title></polygon>
+<polygon points="803.7,710.4 808.9,710.4 808.9,668.9 803.7,668.9" fill="rgb(174,174,174)" stroke="#111" stroke-width="1.4"><title>d_palace_in</title></polygon>
+<polygon points="798.5,710.4 803.7,710.4 803.7,668.9 798.5,668.9" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_palace</title></polygon>
+<polygon points="788.1,710.4 798.5,710.4 798.5,668.9 788.1,668.9" fill="rgb(174,174,174)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>d_palace_out</title></polygon>
+<polygon points="788.1,808.9 798.5,808.9 985.2,808.9 985.2,710.4 974.8,710.4 808.9,710.4 808.9,715.6 798.5,715.6 798.5,710.4 788.1,710.4 788.1,715.6 788.1,732.4 788.1,798.5" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>eastwall_1</title></polygon>
+<polygon points="788.1,668.9 798.5,668.9 798.5,663.7 808.9,663.7 808.9,643.0 694.8,643.0 694.8,653.3 788.1,653.3 788.1,663.7" fill="rgb(193,193,193)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>eastwall_2</title></polygon>
+<polygon points="352.6,798.5 425.2,798.5 466.7,798.5 549.6,798.5 591.1,798.5 674.1,798.5 715.6,798.5 788.1,798.5 788.1,732.4 742.8,732.4 742.8,753.1 742.8,773.9 570.4,746.7 398.0,773.9 398.0,753.1 398.0,732.4 352.6,732.4 352.6,746.7 352.6,788.1" fill="rgb(166,166,166)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>terrace1</title></polygon>
+<polygon points="398.0,773.9 570.4,746.7 742.8,773.9 742.8,753.1 570.4,725.9 398.0,753.1" fill="rgb(169,169,169)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>terrace2</title></polygon>
+<polygon points="398.0,753.1 570.4,725.9 742.8,753.1 742.8,732.4 570.4,705.2 398.0,732.4" fill="rgb(172,172,172)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>terrace3</title></polygon>
+<polygon points="352.6,732.4 398.0,732.4 570.4,705.2 742.8,732.4 788.1,732.4 788.1,715.6 788.1,710.4 788.1,668.9 788.1,663.7 788.1,653.3 694.8,653.3 684.4,653.3 632.6,653.3 601.5,694.8 539.3,694.8 508.1,653.3 456.3,653.3 445.9,653.3 352.6,653.3" fill="rgb(174,174,174)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>parvis</title></polygon>
+<polygon points="508.1,653.3 539.3,694.8 601.5,694.8 632.6,653.3 632.6,611.9 591.1,611.9 591.1,617.0 549.6,617.0 549.6,611.9 508.1,611.9" fill="rgb(176,176,176)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>porch</title></polygon>
+<polygon points="549.6,611.9 560.0,611.9 560.0,609.3 580.7,609.3 580.7,611.9 591.1,611.9 591.1,606.7 549.6,606.7" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4"><title>exit_recess</title></polygon>
+<polygon points="549.6,606.7 591.1,606.7 591.1,601.5 549.6,601.5" fill="#a0703c" stroke="#111" stroke-width="1.4"><title>d_exit</title></polygon>
+<polygon points="549.6,601.5 591.1,601.5 591.1,596.3 549.6,596.3" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4"><title>d_exit_far</title></polygon>
+<polygon points="528.9,596.3 611.9,596.3 611.9,534.1 528.9,534.1" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4"><title>vestibule</title></polygon>
+<polygon points="565.2,534.1 575.6,534.1 575.6,531.5 565.2,531.5" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4"><title>exit_switch</title></polygon>
+<polygon points="549.6,617.0 591.1,617.0 591.1,611.9 580.7,611.9 560.0,611.9 549.6,611.9" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4"><title>hood</title></polygon>
+<polygon points="560.0,611.9 580.7,611.9 580.7,609.3 560.0,609.3" fill="rgb(177,177,177)" stroke="#111" stroke-width="1.4"><title>sign_inlay</title></polygon>
+<polygon points="445.9,653.3 456.3,653.3 508.1,653.3 508.1,611.9 549.6,611.9 549.6,606.7 518.5,606.7 518.5,523.7 622.2,523.7 622.2,606.7 591.1,606.7 591.1,611.9 632.6,611.9 632.6,653.3 684.4,653.3 694.8,653.3 694.8,643.0 694.8,456.3 694.8,445.9 694.8,425.2 694.8,300.7 685.4,253.1 658.5,212.6 618.0,185.7 570.4,176.3 522.7,185.7 482.2,212.6 455.3,253.1 445.9,300.7 445.9,425.2 445.9,445.9 445.9,456.3 445.9,643.0" fill="rgb(240,240,240)" stroke="#111" stroke-width="1.4" stroke-dasharray="6 3"><title>cathedral</title></polygon>
+<text x="567.8" y="1288.5" font-size="11" text-anchor="middle" fill="#222">town 0/256</text>
+<text x="114.1" y="1296.3" font-size="11" text-anchor="middle" fill="#222">house1 160/160</text>
+<text x="274.8" y="1327.4" font-size="11" text-anchor="middle" fill="#222">house2 160/160</text>
+<text x="845.2" y="1327.4" font-size="11" text-anchor="middle" fill="#222">house3 160/160</text>
+<text x="238.5" y="1130.4" font-size="11" text-anchor="middle" fill="#222">wsw1 -72/256</text>
+<text x="238.5" y="1151.1" font-size="11" text-anchor="middle" fill="#222">wsw2 -48/256</text>
+<text x="238.5" y="1171.9" font-size="11" text-anchor="middle" fill="#222">wsw3 -24/256</text>
+<text x="902.2" y="1130.4" font-size="11" text-anchor="middle" fill="#222">wse1 -72/256</text>
+<text x="902.2" y="1151.1" font-size="11" text-anchor="middle" fill="#222">wse2 -48/256</text>
+<text x="902.2" y="1171.9" font-size="11" text-anchor="middle" fill="#222">wse3 -24/256</text>
+<text x="443.3" y="422.6" font-size="11" text-anchor="middle" fill="#222">moat -96/256</text>
+<text x="570.4" y="62.2" font-size="11" text-anchor="middle" fill="#222">postern -80/256</text>
+<text x="570.4" y="1218.5" font-size="11" text-anchor="middle" fill="#222">passage 0/128</text>
+<text x="570.4" y="1135.6" font-size="11" text-anchor="middle" fill="#222">mouth 0/256</text>
+<text x="547.0" y="1254.8" font-size="11" text-anchor="middle" fill="#222">d_tower_alcove 0/128</text>
+<text x="541.9" y="1254.8" font-size="11" text-anchor="middle" fill="#222">d_tower 0/0</text>
+<text x="536.7" y="1254.8" font-size="11" text-anchor="middle" fill="#222">d_tower_far 0/128</text>
+<text x="508.1" y="1254.8" font-size="11" text-anchor="middle" fill="#222">w_landing 0/384</text>
+<text x="474.4" y="1254.8" font-size="11" text-anchor="middle" fill="#222">wf11 16/384</text>
+<text x="458.9" y="1254.8" font-size="11" text-anchor="middle" fill="#222">wf12 32/384</text>
+<text x="443.3" y="1254.8" font-size="11" text-anchor="middle" fill="#222">wf13 48/384</text>
+<text x="409.6" y="1254.8" font-size="11" text-anchor="middle" fill="#222">w_sw 64/384</text>
+<text x="409.6" y="1221.1" font-size="11" text-anchor="middle" fill="#222">wf21 80/384</text>
+<text x="409.6" y="1205.6" font-size="11" text-anchor="middle" fill="#222">wf22 96/384</text>
+<text x="409.6" y="1190.0" font-size="11" text-anchor="middle" fill="#222">wf23 112/384</text>
+<text x="409.6" y="1156.3" font-size="11" text-anchor="middle" fill="#222">w_nw 128/384</text>
+<text x="443.3" y="1156.3" font-size="11" text-anchor="middle" fill="#222">wf31 144/384</text>
+<text x="458.9" y="1156.3" font-size="11" text-anchor="middle" fill="#222">wf32 160/384</text>
+<text x="474.4" y="1156.3" font-size="11" text-anchor="middle" fill="#222">wf33 176/384</text>
+<text x="508.1" y="1156.3" font-size="11" text-anchor="middle" fill="#222">w_top 192/384</text>
+<text x="508.1" y="1184.8" font-size="11" text-anchor="middle" fill="#222">winch 192/320</text>
+<text x="541.9" y="1140.7" font-size="11" text-anchor="middle" fill="#222">spout 192/384</text>
+<text x="466.7" y="1125.2" font-size="11" text-anchor="middle" fill="#222">parapet 224/384</text>
+<text x="593.7" y="1203.0" font-size="11" text-anchor="middle" fill="#222">d_stores 0/0</text>
+<text x="687.0" y="1203.0" font-size="11" text-anchor="middle" fill="#222">stores 0/128</text>
+<text x="570.4" y="1073.3" font-size="11" text-anchor="middle" fill="#222">bridge 256/256</text>
+<text x="153.0" y="832.2" font-size="11" text-anchor="middle" fill="#222">curtain_1 160/256</text>
+<text x="287.8" y="443.3" font-size="11" text-anchor="middle" fill="#222">curtain_2 160/256</text>
+<text x="987.8" y="728.5" font-size="11" text-anchor="middle" fill="#222">curtain_3 160/256</text>
+<text x="528.9" y="1005.9" font-size="11" text-anchor="middle" fill="#222">gtw_w 224/256</text>
+<text x="611.9" y="1005.9" font-size="11" text-anchor="middle" fill="#222">gtw_e 224/256</text>
+<text x="570.4" y="1005.9" font-size="11" text-anchor="middle" fill="#222">gate 24/256</text>
+<text x="570.4" y="907.4" font-size="11" text-anchor="middle" fill="#222">ward 16/256</text>
+<text x="388.9" y="803.7" font-size="11" text-anchor="middle" fill="#222">screen_1 160/640</text>
+<text x="508.1" y="803.7" font-size="11" text-anchor="middle" fill="#222">screen_2 160/640</text>
+<text x="632.6" y="803.7" font-size="11" text-anchor="middle" fill="#222">screen_3 160/640</text>
+<text x="751.9" y="803.7" font-size="11" text-anchor="middle" fill="#222">screen_4 160/640</text>
+<text x="445.9" y="803.7" font-size="11" text-anchor="middle" fill="#222">win_w 16/640</text>
+<text x="694.8" y="803.7" font-size="11" text-anchor="middle" fill="#222">win_e 16/640</text>
+<text x="570.4" y="803.7" font-size="11" text-anchor="middle" fill="#222">sill 72/640</text>
+<text x="217.8" y="806.3" font-size="11" text-anchor="middle" fill="#222">d_alms_alcove 16/144</text>
+<text x="217.8" y="801.1" font-size="11" text-anchor="middle" fill="#222">d_alms 16/16</text>
+<text x="217.8" y="795.9" font-size="11" text-anchor="middle" fill="#222">d_alms_far 16/144</text>
+<text x="248.9" y="767.4" font-size="11" text-anchor="middle" fill="#222">almshouse 16/144</text>
+<text x="186.7" y="767.4" font-size="11" text-anchor="middle" fill="#222">alms_lamp1 16/144</text>
+<text x="290.4" y="767.4" font-size="11" text-anchor="middle" fill="#222">alms_lamp2 16/144</text>
+<text x="267.0" y="738.9" font-size="11" text-anchor="middle" fill="#222">d_cell1 16/16</text>
+<text x="267.0" y="720.7" font-size="11" text-anchor="middle" fill="#222">cell1 16/144</text>
+<text x="238.5" y="738.9" font-size="11" text-anchor="middle" fill="#222">d_cell2 16/16</text>
+<text x="238.5" y="720.7" font-size="11" text-anchor="middle" fill="#222">cell2 16/144</text>
+<text x="210.0" y="738.9" font-size="11" text-anchor="middle" fill="#222">d_cell3 16/16</text>
+<text x="210.0" y="720.7" font-size="11" text-anchor="middle" fill="#222">cell3 16/144</text>
+<text x="181.5" y="738.9" font-size="11" text-anchor="middle" fill="#222">d_scell 16/16</text>
+<text x="181.5" y="720.7" font-size="11" text-anchor="middle" fill="#222">scell 16/144</text>
+<text x="303.3" y="738.9" font-size="11" text-anchor="middle" fill="#222">d_stair_alcove 16/144</text>
+<text x="303.3" y="733.7" font-size="11" text-anchor="middle" fill="#222">d_stair 16/16</text>
+<text x="303.3" y="728.5" font-size="11" text-anchor="middle" fill="#222">d_stair_far 16/144</text>
+<text x="303.3" y="718.1" font-size="11" text-anchor="middle" fill="#222">ps1 38/256</text>
+<text x="303.3" y="702.6" font-size="11" text-anchor="middle" fill="#222">ps2 60/256</text>
+<text x="303.3" y="687.0" font-size="11" text-anchor="middle" fill="#222">ps3 82/256</text>
+<text x="334.4" y="767.4" font-size="11" text-anchor="middle" fill="#222">d_forecourt_alcove 16/144</text>
+<text x="339.6" y="767.4" font-size="11" text-anchor="middle" fill="#222">d_forecourt 16/16</text>
+<text x="347.4" y="767.4" font-size="11" text-anchor="middle" fill="#222">fc_landing 40/144</text>
+<text x="305.9" y="575.6" font-size="11" text-anchor="middle" fill="#222">garden 104/256</text>
+<text x="150.4" y="611.9" font-size="11" text-anchor="middle" fill="#222">breach 104/256</text>
+<text x="347.4" y="798.5" font-size="11" text-anchor="middle" fill="#222">westwall_1 256/256</text>
+<text x="350.0" y="697.4" font-size="11" text-anchor="middle" fill="#222">westwall_2 256/256</text>
+<text x="834.8" y="583.3" font-size="11" text-anchor="middle" fill="#222">palace 104/256</text>
+<text x="806.3" y="689.6" font-size="11" text-anchor="middle" fill="#222">d_palace_in 104/232</text>
+<text x="801.1" y="689.6" font-size="11" text-anchor="middle" fill="#222">d_palace 104/104</text>
+<text x="793.3" y="689.6" font-size="11" text-anchor="middle" fill="#222">d_palace_out 104/232</text>
+<text x="886.7" y="759.6" font-size="11" text-anchor="middle" fill="#222">eastwall_1 256/256</text>
+<text x="749.3" y="650.7" font-size="11" text-anchor="middle" fill="#222">eastwall_2 256/256</text>
+<text x="570.4" y="765.5" font-size="11" text-anchor="middle" fill="#222">terrace1 40/640</text>
+<text x="571.7" y="745.4" font-size="11" text-anchor="middle" fill="#222">terrace2 64/640</text>
+<text x="571.7" y="724.6" font-size="11" text-anchor="middle" fill="#222">terrace3 88/640</text>
+<text x="567.8" y="698.7" font-size="11" text-anchor="middle" fill="#222">parvis 104/640</text>
 <text x="570.4" y="653.3" font-size="11" text-anchor="middle" fill="#222">porch 120/640</text>
-<text x="570.4" y="609.3" font-size="11" text-anchor="middle" fill="#222">d_exit 128/240</text>
+<text x="570.4" y="609.3" font-size="11" text-anchor="middle" fill="#222">exit_recess 128/240</text>
+<text x="570.4" y="604.1" font-size="11" text-anchor="middle" fill="#222">d_exit 128/128</text>
+<text x="570.4" y="598.9" font-size="11" text-anchor="middle" fill="#222">d_exit_far 128/240</text>
+<text x="570.4" y="565.2" font-size="11" text-anchor="middle" fill="#222">vestibule 128/256</text>
+<text x="570.4" y="532.8" font-size="11" text-anchor="middle" fill="#222">exit_switch 128/200</text>
+<text x="570.4" y="614.4" font-size="11" text-anchor="middle" fill="#222">hood 128/256</text>
+<text x="570.4" y="610.6" font-size="11" text-anchor="middle" fill="#222">sign_inlay 128/256</text>
 <text x="570.4" y="414.8" font-size="11" text-anchor="middle" fill="#222">cathedral 640/640</text>
-<text x="840.0" y="622.2" font-size="11" text-anchor="middle" fill="#222">garden 0/512</text>
-<circle cx="134.8" cy="1203.0" r="4" fill="#d0201a"/><text x="140.8" y="1207.0" font-size="11" fill="#d0201a">start (facing north-east)</text>
-<circle cx="207.4" cy="1234.1" r="4" fill="#d0201a"/><text x="213.4" y="1238.1" font-size="11" fill="#d0201a">shotgun</text>
-<circle cx="492.6" cy="1169.3" r="4" fill="#d0201a"/><text x="498.6" y="1173.3" font-size="11" fill="#d0201a">winch switch: lowers the drawbridge</text>
+<circle cx="300.7" cy="1234.1" r="4" fill="#d0201a"/><text x="306.7" y="1238.1" font-size="11" fill="#d0201a">start (facing north-east)</text>
+<circle cx="300.7" cy="1192.6" r="4" fill="#d0201a"/><text x="306.7" y="1196.6" font-size="11" fill="#d0201a">shotgun</text>
+<circle cx="508.1" cy="1179.6" r="4" fill="#d0201a"/><text x="514.1" y="1183.6" font-size="11" fill="#d0201a">winch switch: lowers the drawbridge</text>
 <circle cx="492.6" cy="1151.1" r="4" fill="#d0201a"/><text x="498.6" y="1155.1" font-size="11" fill="#d0201a">chaingun</text>
+<circle cx="541.9" cy="1140.7" r="4" fill="#d0201a"/><text x="547.9" y="1144.7" font-size="11" fill="#d0201a">drop off the platform into the passage mouth</text>
 <circle cx="700.0" cy="1203.0" r="4" fill="#d0201a"/><text x="706.0" y="1207.0" font-size="11" fill="#d0201a">stores secret: green armor, shells</text>
-<circle cx="254.1" cy="757.0" r="4" fill="#d0201a"/><text x="260.1" y="761.0" font-size="11" fill="#d0201a">alms cells (W1 trap)</text>
-<circle cx="254.1" cy="720.7" r="4" fill="#d0201a"/><text x="260.1" y="724.7" font-size="11" fill="#d0201a">cell secret: backpack</text>
-<circle cx="388.9" cy="580.7" r="4" fill="#d0201a"/><text x="394.9" y="584.7" font-size="11" fill="#d0201a">palace pillars</text>
-<circle cx="368.1" cy="684.4" r="4" fill="#d0201a"/><text x="374.1" y="688.4" font-size="11" fill="#d0201a">palace door</text>
-<circle cx="570.4" cy="788.1" r="4" fill="#d0201a"/><text x="576.4" y="792.1" font-size="11" fill="#d0201a">gate switch (forecourt side)</text>
-<circle cx="570.4" cy="684.4" r="4" fill="#d0201a"/><text x="576.4" y="688.4" font-size="11" fill="#d0201a">hell knight</text>
-<circle cx="570.4" cy="609.3" r="4" fill="#d0201a"/><text x="576.4" y="613.3" font-size="11" fill="#d0201a">exit (use the doors)</text>
-<circle cx="881.5" cy="528.9" r="4" fill="#d0201a"/><text x="887.5" y="532.9" font-size="11" fill="#d0201a">berserk</text>
-<circle cx="995.6" cy="611.9" r="4" fill="#d0201a"/><text x="1001.6" y="615.9" font-size="11" fill="#d0201a">breach: drop into the moat</text>
+<circle cx="252.8" cy="767.4" r="4" fill="#d0201a"/><text x="258.8" y="771.4" font-size="11" fill="#d0201a">W1 halfway down the hall: the alms cells open</text>
+<circle cx="181.5" cy="715.6" r="4" fill="#d0201a"/><text x="187.5" y="719.6" font-size="11" fill="#d0201a">cell secret: chainsaw</text>
+<circle cx="337.0" cy="767.4" r="4" fill="#d0201a"/><text x="343.0" y="771.4" font-size="11" fill="#d0201a">almshouse east door onto the apron</text>
+<circle cx="248.9" cy="497.8" r="4" fill="#d0201a"/><text x="254.9" y="501.8" font-size="11" fill="#d0201a">garden: berserk</text>
+<circle cx="150.4" cy="611.9" r="4" fill="#d0201a"/><text x="156.4" y="615.9" font-size="11" fill="#d0201a">breach: drop into the moat</text>
+<circle cx="793.3" cy="689.6" r="4" fill="#d0201a"/><text x="799.3" y="693.6" font-size="11" fill="#d0201a">palace door (lit, green torches)</text>
+<circle cx="933.3" cy="503.0" r="4" fill="#d0201a"/><text x="939.3" y="507.0" font-size="11" fill="#d0201a">palace: green armor</text>
+<circle cx="570.4" cy="764.8" r="4" fill="#d0201a"/><text x="576.4" y="768.8" font-size="11" fill="#d0201a">W1: the gate sill sinks</text>
+<circle cx="674.1" cy="694.8" r="4" fill="#d0201a"/><text x="680.1" y="698.8" font-size="11" fill="#d0201a">hell knight</text>
+<circle cx="570.4" cy="609.3" r="4" fill="#d0201a"/><text x="576.4" y="613.3" font-size="11" fill="#d0201a">the great doors (EXIT sign over them)</text>
+<circle cx="570.4" cy="535.4" r="4" fill="#d0201a"/><text x="576.4" y="539.4" font-size="11" fill="#d0201a">exit switch</text>
 <circle cx="570.4" cy="62.2" r="4" fill="#d0201a"/><text x="576.4" y="66.2" font-size="11" fill="#d0201a">postern secret: soulsphere</text>
 <text x="8" y="1416" font-size="11" fill="#222">moated_close: grid 64, heavier lines every 256, labels every 512; grey = floor (lighter is higher), dashed = sky, green = liquid, brown = door, yellow = lift, purple = secret</text>
 </svg>
