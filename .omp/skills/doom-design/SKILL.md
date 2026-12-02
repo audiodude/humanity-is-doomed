@@ -39,6 +39,8 @@ Make the five structurally different from each other and from the maps in step 1
 
 For a set of maps, pitch for the whole set in one pass so the maps differ from one another; parallel designers working blind converge on the same idea.
 
+The **Menu** at the end has ideas for a concept's hook, fights and look. Take the ones a concept calls for; none is required.
+
 Pick one per map and say why it beats the others. If the user is present and the choice is close, offer the top two or three with the `ask` tool.
 
 Done when each chosen concept passes: it isn't the template (a central room with one key per wing), a player could describe the map in one sentence that isn't a list of rooms, and its shape depends on at least two moves that aren't boxes.
@@ -59,7 +61,8 @@ Save to `levels/designs/<module>.md` (`<module>` is the level module name the bu
   - shows the map's landmark or set piece from a side the route doesn't (an overlook onto the arena before the fight, a catwalk under the dome);
   - carries the theme further than the route can (the reactor's cooling ponds, the cathedral's crypt), with its own material from the palette;
   - changes how the route plays: a shortcut or teleporter onto a later part of the route, a weapon that changes the next fight, a switch that opens a second way into a set piece;
-  - is a set piece of its own, smaller than the main one (a trap room, a hazard crossing, a crusher run).
+  - is a set piece of its own, smaller than the main one (a trap room, a hazard crossing, a crusher run);
+  - opens an optional fight rather than handing over a pickup: "uncovering an extra megasphere just isn't as exciting as unlocking a whole new fight" (Magnolia). A secret fun to find can be its own reward.
 
   A door beside the route with one room and a pickup behind it does none of these, and the build doesn't count it: it measures only optional floor 512+ walking units off the critical path. For E2M4's strong ones, see its walkthrough: the blue-key platform's switch lowers a wall onto a walkway through two crushers to a bridge over nukage, with a drop back to the start; a curved stair from the ring hall down to a lava room with five doors, each its own trap or prize; a gap in the ring hall's floor hiding the plasma gun and a teleporter onto a platform the route only reaches after three rising staircases.
 
@@ -90,3 +93,14 @@ Save to `levels/designs/<module>.md` (`<module>` is the level module name the bu
 - **Build risks**: mechanisms the shape depends on that are slow or fragile in this builder (rising floors, lifts, long drops, wide-open sightlines, doors or stairs on angled walls). `doom-build` lists the known gotchas.
 
 Done when every section is filled, the sketch draws with no errors and has every space in the route, the Excursions section names its choice and why it fits the concept, every excursion says which job it does, how it opens, what's in it and the way back, each target names the spaces that meet it, and every space in the route has a row in the materials table.
+
+## Menu
+
+Ideas from maps people remember, for when a concept needs one. Pick what fits; a map that uses them all is a checklist, not a design. Each says where it goes in the doc if you use it.
+
+- **A hook as well as a shape.** How the map plays, in a clause: an ammo-starved chase round a tight loop, a small perch over a canyon with threats above and below, a ring fight with a Cyberdemon and Pinkies blocking your lines (Khorus' Speedy Shit MAP02, MAP05, MAP07). A hook keeps five pitches from being one map with five outlines. In the pitch, beside the shape.
+- **Events that answer the player.** Guess what the player will do in a space (duck for cover, run for the weapon, grab the key) and make that set off the next thing: in Speedy Shit MAP01 a switch lowers bars in front of the red key, and taking it raises a Hell Knight in your face. In the Route, under the space's encounter.
+- **One or two fights to remember.** Not every fight needs an idea. Stardate 20x6 spent most fights on two or three species placed round a well-shaped arena, with little choreography beyond shutting you in, and saved its sophisticated ideas for the highlights; plain fights give the highlights something to stand out from. In the Route: name the highlights, and let the rest be plain on purpose.
+- **A highlight colour.** One bright texture or light level kept for the route's next goal or the landmark, so the eye finds it (Ar Luminae's rainbow highlights). Used anywhere else, it's a material change without a reason. A row in the Materials table.
+- **The landmark from many windows.** Bastion of Chaos shows its fortress "each time you step outside or come to a window". If the map has a landmark, list where the route sees it from, each a new angle. In the Route, under what's visible.
+- **Big framing over fine detail.** Reverie gets "less is more" from tall verticality, long views, ceiling bars, cornices, curved facades, rows of pillars and midtexture cages; 1000 Lines 3 turned curved arches into chunky pillars and heavy flat ceiling bars. One or two framing moves per area read better than trim everywhere (cage and fence midtextures must be single-patch; `doom-build` has the medusa rule). In the Materials table or the Route.
