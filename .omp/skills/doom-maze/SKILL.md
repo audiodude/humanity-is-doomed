@@ -1,0 +1,159 @@
+---
+name: doom-maze
+description: Design a maze for a DOOM II map in this repo, as a section of a map or a whole `maze`-plan map. Use when a pitch, design doc or request calls for a maze, labyrinth, crate or hedge maze, or a stretch the player is meant to get lost in.
+---
+
+A DOOM maze is a **puzzle solved on the automap, under fire**. The automap draws every wall the player has seen, so being lost in first person is half the puzzle and reading the automap is the other half, and the monsters keep the visit short. Doomworld's complaints about mazes come down to one: aimless wandering. "Mazes do not result in backtracking but in aimlessly running around to find the next clue" (Graf Zahl). The praise goes to mazes that reward paying attention and feel like a real place. Adrian Fisher, who has designed hundreds of hedge mazes, describes the job as working out "how to lose, just before my opponent, the maze user, has had enough". That is the target: the player gets out just before they've had enough.
+
+This skill runs inside `doom-design`. It writes the maze's part of the design doc (`levels/designs/<module>.md`): a **Maze** section, plus the maze's spaces in the Route, sketch and materials table. `doom-build` and `doom-test` then run as usual; step 6 says what to look for in the playtest.
+
+## Vocabulary
+
+These are Walter Pullen's terms from Think Labyrinth. The doc uses them.
+
+| term | means | in a DOOM map |
+|---|---|---|
+| perfect | exactly one path between any two points, with no loops | following one wall always works, and a wrong turn always ends in a dead end, so the player soon learns it was wrong |
+| braid | no dead ends, only loops | the player can't tell they're on a wrong path, and fights can circle. Harder than a perfect maze of the same size |
+| partial braid | some loops, some dead ends | the usual choice: loops give fights room, dead ends hold payoffs |
+| unicursal | a single passage with no junctions (a "labyrinth") | not a puzzle, just a long walk. Use it for pace and dread, e.g. a coil toward a centre you can see (`community__nos4dead__NOS4DEAD_E1M4`) |
+| junction | where three or more passages meet | where the player makes a choice, and where a landmark or floor mark goes |
+| dead end | a passage closed at one end | the player walks back the way they came in |
+| river | long passages with few dead ends ("high river"), as opposed to many short stubs | high river reads as corridors; low river reads as a room full of stubs |
+| deviation | how far a false path runs before it ends | players get lost in long false paths. Short "pipe-cleaner" stubs barely slow anyone |
+| solution path | the way from the entrance to the goal | its length is the least time anyone spends in the maze |
+| checkpoint | something that has to be reached before the exit | a key or a switch. Checkpoints that must be visited in order turn one set of passages into several mazes |
+| enticement | a sight that pulls the player toward it | an item or a lit alcove seen down a passage that isn't the way on |
+
+For a perfect maze, terminations (dead ends plus entrances) = branches + 2, where a three-way junction is one branch and a crossroads is two. Each loop takes two away from the terminations. Use this to check the counts in the graph (step 3).
+
+## Difficulty levers
+
+Pullen's "Maze Psychology" lists what makes a maze harder. Each lever has a DOOM equivalent, and the doc picks a setting for each one:
+
+- **Footprint**: a squarish maze is harder than a thin one of the same area, because there's more room to get lost in.
+- **Solutions**: one solution, or loops that sit off the solution path, make it harder. Loops on the solution path make it easier.
+- **Angles**: odd angles and curves throw off the player's sense of direction; a square grid keeps it. E2M6's notched halls with 45-degree cuts blur together (`doom__E2M6` room_100, room_113, room_137).
+- **Wall-following**: a lost player follows one wall. Putting the goal in the middle, with a loop passage running round it, defeats that.
+- **Spirals and roundabout passages**: you can't tell where a passage leads until you have walked it.
+- **Unintuitive choices**: people choose the passage that points toward the goal, avoid hairpin turns, and favour turning right. A solution path that leads away from the goal, doubles back, or keeps left is harder.
+- **Repetition**: parts that look alike but differ slightly turn the player's memory against them. Landmarks do the opposite.
+- **Deviation**: long false paths make a maze hard, and short stubs make it easy.
+
+## What players say
+
+From the three Doomworld threads in Sources.
+
+Hated, most-mentioned first:
+
+- **Not on the automap.** "The worst kind of a maze is the one that you can't see on an automap" was the thread's most-liked post (20 likes). The teleporter mazes in E3M5 and E3M7 get the same complaint: "you can't just look at the automap and see where you've been and where you can go".
+- **Darkness, a hidden automap, damaging floor and kill pits all together** (Hell Revealed MAP29's secret maze).
+- **Hunting switches in dead ends**: switches whose effect happens out of sight, unmarked walls you have to press, "being unsure if you're even intended to be stuck".
+- **Monotony**: "no height variation textured entirely in STARTAN3 with nothing but imps"; "right-angled narrow corridors with no strafing room, all the same wall and floor texture".
+- **Crossing the maze more than once**: "if a map combines mazes with backtracking, the result will inevitably be a turd".
+- **Size**: whole-map mazes ("they made the whole level a maze", about E3M2), and anything bigger than Plutonia's Hunted.
+
+Liked:
+
+- **Dread.** Hunted's arch-viles, and its walk-over door triggers that sound like something opening doors to hunt you. E2M6 has "a real oppressive feeling". In E1M5 "you're quite powerful by this point ... but this final section completely strips your advantage. The darkness also means you can't lean on the rocket launcher."
+- **A sense of place.** E1M2's computer maze "makes sense for a big pile of computer flotsam to be off to the side of a facility", and it sits off the main route.
+- **Each one different.** Every IWAD maze "showcases a capability of the engine or a visual style that was not seen before, and is never used in the same way again".
+- **Observation over brute force.** A good maze "should require the player to be observant more than anything", and pressing a switch gives an audio or visual cue.
+- **Return trips that change.** "Hitting a switch at that dead end can adjust all sorts of walls ... in effect you've got two paths contained in the space of one."
+
+## 1. Read
+
+- `doom-design` step 1, if it hasn't been done for this map.
+- The atlas mazes: `python3 scripts/metrics/atlas.py find maze -n 100` and `find --plan maze`. Read the images (`research/atlas/maps/<key>.png`) of at least four of them. Take two official ones (`doom__E1M2`, `doom__E2M2`, `doom__E2M6`, `doom__E1M6`) and two community ones of different kinds from the table in step 2.
+
+Done when you can say, for each maze you looked at, its kind, how a player knows where they are inside it, and what sits at its dead ends.
+
+## 2. Choose the job, kind and scale
+
+**Job.** Pick one:
+- dread (Hunted, E2M6, E1M5);
+- the puzzle the map is about (`community__zone300__ZONE300_MAP31`);
+- a different way to fight, cell by cell with monsters on every side (`community__squadron__SQUADRON_MAP18`);
+- a place that belongs off the route (E1M2's computer stacks);
+- contrast, where the tight maze makes the next space feel huge ("leaving it makes the bowl feel even larger", `community__bd__BD_MAP10`).
+
+**Kind.** Pick the one that does the job:
+
+| kind | built as | gives | look at |
+|---|---|---|---|
+| wall maze | corridors with void beyond their walls | no sightlines; the automap fills in as you go | `doom__E1M2` (one 77-vertex sector folded into an E, 128-192 wide), `doom__E2M6` |
+| block maze | one floor sector punched with solid holes: crates, hedges, rock | many loops, cheap to build, read by its walls | `doom__E2M2` (crate stacks on a 64-128 grid, aisles 128-256), `community__hellbnd__HELLBND_MAP19`, `community__zone300__ZONE300_MAP31` |
+| see-over maze | blocks or fences taller than a step (24) and lower than eye height (41) | the goal and the whole tangle are in view but out of reach; monsters see the player too | `community__nhell_d2__NHELL_D2_MAP01` (a lattice of see-through fences) |
+| walkway maze | dry walkways over a pit or liquid, with the gaps as walls | seen whole from on top; a wrong step costs health or a fall | `community__whitemar__WHITEMAR_MAP06`, `doom__E1M6` (cross-shaped walkways in nukage tanks) |
+| hazard maze | the floor is the maze: dry ground between damaging channels, or channels to wade | every wrong turn costs health; radsuits set the budget | `community__pe1_phob__PE1_PHOB_E2M9` (lava ribbons), `community__ttp-rp__TTPBONUS_MAP01`, `doom2__MAP29` |
+| cell maze | rooms opening onto rooms, two to four doors each | fights cell by cell, attacked from any side | `community__btsx_e1__BTSX_E1A_MAP31`, `community__squadron__SQUADRON_MAP18` |
+| gate maze | doors, lowering walls and rising floors change which passages are open | the player learns it twice, and a return trip is a new route | `community__hellbnd__HELLBND_MAP23` (walls that are doors) |
+| teleporter maze | pads whose destinations the automap doesn't show | a test of memory rather than navigation; the least-liked IWAD mazes (E3M5, E3M7) | use only with a visible tell, like E3M5's one blinking pad |
+
+**Scale.** Default to a section of a map. "In other doom levels, when there was a maze, it was usually a small section." The atlas puts E1M2's maze at about 2400x1000 and E2M6's at about 1700x1800. A whole-map maze (ZONE300 MAP31 fills 2944x2560 with 128-wide corridors) suits a secret or bonus slot. Keep it no bigger than Hunted. A maze off the critical path, as in E1M2, lets players who hate mazes skip it. One on the critical path has to meet every rule below with room to spare.
+
+**Structure.** Partial braid is the default: loops on or near the solution path give fights room to circle, and each dead end has a payoff. Choose perfect for a small maze where wall-following is the lost player's way out. Choose braid only when the maze is short and the job is a chase.
+
+Done when the doc names the job, kind, scale, structure, and whether the maze is on the critical path, each with its reason.
+
+## 3. Draw the graph
+
+Before any polygons, draw the maze as a cell grid in a ```` ```text ```` block in the doc. Use 128-192 units per cell and mark the entrances, the goal, checkpoints, landmarks, and each dead end with a letter for its payoff. Count the junctions, dead ends and loops, the solution length in cells and map units, and the longest deviation. Check the counts with the formula under Vocabulary.
+
+- **Every dead end has a payoff**: an item, a secret, an overlook onto the landmark or the next space, a switch whose effect is in view, or an ambush the player can see coming. Stubs of one or two cells may be empty. A dead end the player can see from its mouth costs no walk ("the occasional dead end could be interesting as long as the player can see the dead end beforehand", Dead Man's Trail).
+- **The maze is crossed once.** Put checkpoints and the way out so the route goes through the maze one time. When a later key or door does send the player back, make the return different: a shortcut opens (a door opened from its far side, a wall that lowers), the walls move (a gate maze), or the way back runs through other cells.
+- **Escape hatch**: a way back to known ground that a lost player can find. One option is doors in the maze's edge onto the map around it ("a courtyard you cannot see across ... in a space whose edge you can always touch", `community__whitemar__WHITEMAR_MAP03`). Another is a computer area map (`COMPMAP`) as an optional pickup early in the maze. Pullen's real mazes hand out maps: "people who like a challenge are free to not look at the map".
+- **Enticements and long deviations** go where their payoff is worth the walk, at most two or three per maze.
+
+Done when the graph is drawn, its counts add up, every dead end longer than two cells has a payoff, and the route crosses the maze once or says what changes on the way back.
+
+## 4. Wayfinding
+
+Kevin Lynch found that people map a city by its paths, edges, districts, nodes and landmarks. A maze takes most of these away on purpose. Keep just enough:
+
+- **A landmark visible from inside**: one tall or bright thing seen from many cells, like `community__killadv2__KILLADV2_MAP07`'s stepped pyramid, HELLBND MAP19's walled sanctum, or the towers at the corners of Glacier Maze. In DOOM a landmark only shows over the maze when the maze walls are blocks lower than it, under sky or a tall ceiling. Void walls hide it.
+- **A home base**: one shaped room the player can find again, like ZONE300 MAP31's chamfered start hall at its centre.
+- **Districts**: two or three zones, each with its own material, light and floor, like E2M6's wood maze and the STAR-walled submaze past it. Inside a district, sameness is what makes it a maze. Give each district its own row in the materials table.
+- **Junction marks**: lit floor bars (ZONE300 MAP31's light-shapes, "the only landmarks in the maze") or floor heights that differ between passages (`community__jpcp__JPCP_MAP11`). Rule 1 applies: a flat changes only with a height change.
+- **Light as a tell**: dead ends darker, the way on a little brighter. Pullen's advice to a lost solver is "go to the light". It's fair because the player can learn it. Darkness is fine for dread as long as the automap shows the walls and the floor doesn't hurt. A light-amp visor in or beside a dark maze undoes it (E1M5's "can be broken thanks to the light amplificator"), so decide whether you want that.
+- **The automap**: every maze wall draws. `ML_DONTDRAW` goes only on lines the player never visits (monster closets, teleport pens), and `ML_SECRET` only on secret doors. `ML_MAPPED` (256, set in `OVERRIDES`) pre-draws chosen lines, such as the maze's outer wall or its home base, as a partial map at the entrance.
+- **Sound as a cue**: a required switch moves something the player can see or hear (the build's Switches list says `seen`, `heard` or `NEITHER`). Doors heard opening elsewhere in the maze build dread, as in Hunted.
+- **A look before entering**: show the maze or its landmark from above before the player goes in (an overlook, a window, the edge of a walkway maze). A player who has seen the shape finds their way by memory, which is the fun kind of hard.
+
+## 5. Combat
+
+DOOM monsters don't pathfind. `P_NewChaseDir` steps straight toward the target in one of eight directions. When a wall blocks it, the monster picks another direction for a while and then tries again. In a maze, a monster that can't see the player walks into the wall between them and stays there.
+
+- **Fights are placed, not summoned.** Put monsters in cells and along passages, mostly deaf (`a` in `Thing.skills`), facing the way the player arrives. A horde released into a maze piles up against the nearest wall to the player and never arrives. If monsters have to reach the player, teleport them in, as Hunted's arch-viles do.
+- **Width is a filter.** A monster needs a passage wider than twice its radius (`ACTORS` in `levels/doom2.py`), plus 32 or more spare: 40 for imps, zombies, revenants and arch-viles, 48 for knights and barons, 60-62 for demons, cacodemons and pain elementals, 96 for a mancubus, 128 for an arachnotron. A narrow passage keeps a big monster in its cell. Use that on purpose. The player needs 128 to strafe in a fight; keep 64-96 passages short and quiet.
+- **Sound zones.** One shot wakes every monster in the maze that isn't deaf, because the passages are all connected. Put `SOUND_BETWEEN` at district boundaries, and check with `scripts/tools/wake.py`.
+- **Hitscan range.** Turns cut hitscan lines on their own. A straight passage longer than 768 with a hitscanner at the far end is sniping.
+- **Health.** Hunted has no health until the end, which builds dread over a whole map. In a section, put health in the dead-end payoffs.
+
+## 6. Write it into the doc
+
+Add a **Maze** section to `levels/designs/<module>.md`, beside Route and Excursions, with:
+
+- the job, kind, scale (footprint, cell size, passage widths), structure, and why each fits the concept;
+- the graph block with its counts;
+- each dead end and its payoff, and the checkpoints;
+- the landmark, home base, districts, junction marks and light, and what the player sees of the maze before entering;
+- the escape hatch, and how the route crosses the maze once (or what changes when it comes back);
+- the monsters: placement, which are deaf, sound zones, and the widths against the largest monster;
+- the expected getting lost: where in the maze a player should be lost, and for about how long.
+
+In the sketch, the maze's spaces are real outlines: blocks are holes in the floor sector (doom-design's island rule), and walkways run bank to bank. A square grid maze is all box. It pulls the off-axis share down and the axis-aligned share up. Either angle and notch the maze (Pullen: angles make it harder), or let the rest of the map carry those targets and write the maze's effect into Targets (`doom__E1M2`'s box maze "only works because the rest of the map is open").
+
+For the playtest: `doom-test` step 6, the explore runs and the user's own play, is the maze's real test. Explorer stalls and the user's L presses inside the maze are the maze doing its job. Compare their places and lengths with the doc's expected getting lost. A stall outside the maze, or one far longer than expected, is a spot to fix with a cue.
+
+Done when the Maze section is filled, the graph's counts match the sketch, every dead end longer than two cells has a payoff, each district has a materials row, and the passage widths admit every monster placed in them.
+
+## Sources
+
+- Walter D. Pullen, Think Labyrinth: [Maze Psychology](https://www.astrolog.org/labyrnth/psych.htm), [Maze Algorithms](https://www.astrolog.org/labyrnth/algrithm.htm), [Glossary](https://www.astrolog.org/labyrnth/glossary.htm).
+- Jamis Buck on maze texture and river: [algorithm recap](https://weblog.jamisbuck.org/2011/2/7/maze-generation-algorithm-recap), [Growing Tree](http://blog.jamisbuck.org/2014/06/09/bitter-roots-growing-tree.html).
+- Adrian Fisher: [Frieze interview](https://www.frieze.com/article/adrian-fisher-worlds-leading-mazemaker); islands and bridges at [labyrinthlocator.org](https://labyrinthlocator.org/labyrinth-typology/mazes/).
+- Martin Nerurkar, [Archetypical Spaces: The Maze](https://www.gamedeveloper.com/business/archetypical-spaces-part-3-the-maze); [Dead Man's Trail level design](https://www.gamedeveloper.com/design/architectural-enemies-and-making-the-player-blame-themselves-the-level-design-of-dead-man-s-trail).
+- Kevin Lynch, *The Image of the City* (1960).
+- Doomworld: [people who like maze levels](https://www.doomworld.com/forum/topic/106707-to-the-people-out-there-who-like-maze-levelsmaze-sections/), [most boring Ultimate Doom maze](https://www.doomworld.com/forum/topic/129819-poll-which-is-for-you-the-most-boring-maze-from-ultimate-doom/), [worst official level p6](https://www.doomworld.com/forum/topic/144011-worst-official-level/?page=6).
+- Doom Wiki: [Monster behavior](https://doomwiki.org/wiki/Monster_behavior), [Linedef](https://doomwiki.org/wiki/Linedef) flags, [Romero's design rules](https://doomwiki.org/wiki/John_Romero).

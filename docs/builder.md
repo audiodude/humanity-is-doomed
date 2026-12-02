@@ -99,6 +99,8 @@ Three skills in `.omp/skills/` (linked as `.claude/skills/` for Claude Code) tak
 
 They came out of four timed rounds of agents building maps from scratch, all twelve now in `SPEEDY.WAD`: the six in MAP01–MAP06, built from feature checklists, all came out as the same hub with a wing per key, while the six in MAP07–MAP12, each built around a layout idea, didn't.
 
+`doom-maze` branches off `doom-design` when a map or section is meant to be a maze: it picks the maze's job, kind and scale, draws its cell graph, and plans the landmarks, dead-end payoffs and monster placement that keep a maze from being aimless wandering.
+
 Agents choose textures by name unless they can see them, which is how a map ends up a collage. `scripts/tools/texture_sheets.py` renders the IWAD's wall textures (grouped into families by name, border textures labelled in yellow) and flats onto contact sheets in `/tmp/texture-sheets/<iwad>/`, with an `index.txt` of which sheet holds which family. The design skill has the agent look at them before writing the doc's materials plan:
 
 ```sh
