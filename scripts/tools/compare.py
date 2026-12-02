@@ -38,11 +38,7 @@ RUBRIC = 4
 # docs or engine plumbing changed between them. Plain --pool pools the scores
 # filed under any of them and this checkout's commit. Empty it, and rescore,
 # whenever explore.py, playtest.py's planner or movement, or levels/ change.
-SAME_EXPLORER = [
-    "7b2016d",   # round 5a: after a switch that moved nothing it saw or heard, look again at the shut places it saw;
-                 # a door that didn't open is tried again 1, 2, 4... minutes later
-    "e58a688",   # the merge into main: plan status and SAME_EXPLORER only
-]
+SAME_EXPLORER = []
 TIC = 35
 CAP = 15 * 60 * TIC   # runs are cut off at 15 minutes
 STALL = 30 * TIC      # a stall, and a lure's or a trap's time
