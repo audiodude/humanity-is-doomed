@@ -995,7 +995,10 @@ class Run:
         return float(v[0]), float(v[1])
 
     def heights(self):
-        return [(float(s.floor_height), float(s.ceiling_height)) for s in self.state().sectors]
+        h = [(float(s.floor_height), float(s.ceiling_height)) for s in self.state().sectors]
+        # ViZDoom reports a map's first 2048 sectors only (deathinc has 3115):
+        # the rest are taken as they were when the map started.
+        return h + [(float(f), float(c)) for f, c, *_ in self.geo.sectors[len(h):]]
 
     def watch(self):
         objs = {o.id: o.name for o in self.state().objects}
