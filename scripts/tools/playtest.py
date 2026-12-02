@@ -427,14 +427,40 @@ class Planner:
                 n = (c[0] + di, c[1] + dj)
                 if any(segs_cross(pc, self.centre(n), a, b) for a, b in near):
                     self.cut |= {(c, n), (n, c)}
+        # The box stands on the highest floor and under the lowest ceiling of
+        # every sector it overlaps, as in Doom, not only those its 8-unit
+        # samples fall in: a lip under its edge holds it up all the same (a
+        # 48-wide doorway between two 32-high lips). Lifts keep to the samples
+        # (where it rides one).
+        touch = {}
+        for a, b, _f, _sp, _t, fs, bs in g.lines:
+            if bs is None or bs == fs:
+                continue
+            i0 = max(0, int((min(a[0], b[0]) - RADIUS - SHIFT - g.x0) // GRID))
+            i1 = min(g.nx - 1, int((max(a[0], b[0]) + RADIUS + SHIFT - g.x0) // GRID))
+            j0 = max(0, int((min(a[1], b[1]) - RADIUS - SHIFT - g.y0) // GRID))
+            j1 = min(g.ny - 1, int((max(a[1], b[1]) + RADIUS + SHIFT - g.y0) // GRID))
+            secs = {fs, bs} - g.lifts
+            for jj in range(j0, j1 + 1):
+                for ii in range(i0, i1 + 1):
+                    cx, cy = self.centre((ii, jj))
+                    if box_hits(a, b, cx, cy, RADIUS - 1):
+                        touch.setdefault((ii, jj), set()).update(secs)
         for j in range(g.ny):
             urow, wrow = [], []
             for i in range(g.nx):
                 dx, dy = self.shift.get((i, j), (0, 0))
-                urow.append(self._under(i, j, (dx > 0) - (dx < 0), (dy > 0) - (dy < 0)))
+                ss = self._under(i, j, (dx > 0) - (dx < 0), (dy > 0) - (dy < 0))
+                urow.append(ss | touch[(i, j)] if ss is not None and (i, j) in touch else ss)
                 wrow.append((i, j) in walled and (i, j) not in self.shift)
             self.under.append(urow)
             self.wall.append(wrow)
+
+    def _box_sectors(self, cx, cy):
+        """The sectors (not lifts) of the two-sided lines the box at cx, cy overlaps."""
+        g = self.g
+        return {s for a, b, fs, bs in self._edges.get((int((cx - g.x0) // 128), int((cy - g.y0) // 128)), ())
+                if box_hits(a, b, cx, cy, RADIUS - 1) for s in (fs, bs)} - g.lifts
 
     def _under(self, i, j, si, sj):
         """The sectors under the box in cell (i, j), shifted half a cell by si, sj
@@ -517,6 +543,8 @@ class Planner:
                         or not self._box_clear((i, j), o):
                     continue
                 ss = self._under(i, j, (o[0] > 0) - (o[0] < 0), (o[1] > 0) - (o[1] < 0))
+                if ss is not None:
+                    ss = ss | self._box_sectors(cx + o[0], cy + o[1])
                 lvl = ss and self._level(ss, h, static)
                 if lvl:
                     out[j][i], tshift[(i, j)] = lvl, o

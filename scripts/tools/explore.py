@@ -16,7 +16,10 @@ by walking distance over floor it has seen:
   - a switch it hasn't pressed (two thirds), including a switch on a lift's
     edge when the lift is up against its ceiling, shut like a door; one that
     works when shot (a gun-activated line with a switch texture) it shoots
-    ("shot" in the report)
+    ("shot" in the report). A switch that is a face (a gargoyle, a lion, a
+    satyr: FACES) reads as decoration from afar: it's a switch to it only
+    once it has seen it from within NOTICE, or used it searching the walls
+    ("found searching")
   - a door it hasn't opened, if it has the key (a locked one a third: having
     the key, that door is what it's after); one that didn't open when it used
     it (bars in front of it) it tries again a minute later
@@ -46,8 +49,12 @@ It knows floors and ceilings only as it last saw them, or heard them move
 within HEAR: a door a switch opened out of its sight is shut to it until it
 sees it open, as for a player (lifts excepted: it rides those as they are).
 When a switch it used moved nothing it saw or heard, it goes back to look
-again at the shut places it has seen (doors with no use action, bars),
-nearest first, as a player does: what the switch opened may be one of them.
+again at the shut places it has seen that look like they open (a door's
+texture, or bars: no wider than BARS one way, too low to pass under or too
+high to step onto), nearest first, as a player does: what the switch opened
+may be one of them. A way a repeatable switch opened that it sees or hears
+shut again (a block raised behind it, a door that closed by itself) makes it
+use that switch again straight away ("switch ... again").
 
 With no edge left, it goes and looks round beside walls it has seen the floor
 up to but never the face of (seen from afar at a slant: a switch in a niche),
@@ -55,6 +62,9 @@ once each. When none is left it goes and stands in places it has only seen
 from afar, then uses again, once each, the repeatable switches it has used (a
 door it opened may have shut behind it: logged as "switch ... again", not
 progress). Before giving up it waits for anything it can see moving to stop.
+Stuck on the way through a door it knows of that has shut (a pillar door
+narrower than the way, which using straight ahead misses), it turns to the
+door and uses it.
 
 Drops: a place past a drop it couldn't climb back up (no way back to where it
 stands on foot, by a lift or through a teleporter it has used, as far as it
@@ -176,6 +186,9 @@ HEAR = 1024           # a lift, door or floor moving this close is heard
 RECENT = 6 * 35       # a sector that moved this recently before it used a wall moves by itself
 PICK = 48             # a key on a ledge is in reach from a cell this close: it walks on to touch it
 SWITCH_GAP = 16       # switch lines with the same action and tag this close are one switch
+BARS = 32             # a shut place no wider than this one way looks like bars
+FACES = ("SW1GARG", "SW2GARG", "SW1LION", "SW2LION", "SW1SATYR", "SW2SATYR")   # switches that look like decoration
+NOTICE = 128          # a face switch is seen as a switch from this close
 
 
 class Teleported(Exception):
@@ -252,6 +265,8 @@ class Explorer(pt.Run):
         self._known = None        # sector -> (floor, ceiling) as it last saw or heard it
         self.doubt = set()        # shut sectors it saw before a switch that moved nothing it saw or heard
         self.no_open = {}         # door sector -> (tic, times) it last didn't open when used
+        self.opened_by = {}       # sector -> (line, side) of the repeatable switch it saw open it
+        self._narrow = {}         # sector -> no wider than bars (BARS) one way
         self.visited = set()      # cells within VISITED of where it has been
         # Doors a player can open by hand: line -> (door sector, key). Once
         # it has seen one, it can walk through it, opening it on the way.
@@ -292,6 +307,10 @@ class Explorer(pt.Run):
                 for k in group:
                     self.switch_of[k] = tuple(sorted(group))
         self.searched = set()     # (line, side) of walls it used and shot at
+        # Face switches (FACES on either side), and those it has seen from within NOTICE.
+        self.faces = {i for i, tex in enumerate(textures)
+                      if any(t.startswith(FACES) for side in tex if side for t in side)}
+        self.noticed = set()
         self.searching = False    # searching the walls since the last progress
         self.crossed = set()      # {sector, sector} pairs of floors it has walked between
         self.tried = set()        # the same it went out of its way to walk between, searching
@@ -430,8 +449,10 @@ class Explorer(pt.Run):
                         if t is not None:
                             hits.append((t, i))
                 stop = not inside   # (but a wall on the map's very edge is seen first)
-                for _t, i in sorted(hits):
+                for t, i in sorted(hits):
                     self.seen_lines.add(i)
+                    if i in self.faces and (s - 1 + t) * RAY_STEP <= NOTICE:
+                        self.noticed.add(i)
                     seen.update(g.lines[i][5:7])
                     if self.blocks(i, closed):
                         stop = True
@@ -448,7 +469,7 @@ class Explorer(pt.Run):
             self._known[s] = h[s]
         for s in knew & self.doubt:
             self.doubt.discard(s)
-            if h[s][1] > h[s][0]:
+            if not self.barrier(s, h):
                 self.note("open", f"{self.name(s)}, shut when it last saw it")
 
     def look_round(self):
@@ -505,11 +526,32 @@ class Explorer(pt.Run):
         have = self.keys()
         return {bs for i, (bs, key) in self.door_lines.items() if i in self.seen_lines and (not key or key in have)}
 
+    def barrier(self, s, h):
+        """Sector s is in the way, as heights h have it: no room to stand in
+        it, or its floor more than a step above every floor beside it there is."""
+        f, c = h[s]
+        if c - f < pt.HEIGHT_P:
+            return True
+        rooms = [h[n][0] for n in self.geo.neighbours(s) if h[n][1] - h[n][0] >= pt.HEIGHT_P]
+        return bool(rooms) and f - max(rooms) > pt.STEP
+
+    def looks_shut(self, s):
+        """Sector s looks like something that opens: a door's texture on a
+        face it has seen, or bars (no wider than BARS one way); not a pillar
+        or a block of wall."""
+        if s not in self._narrow:
+            pts = [p for i in self.geo.sector_lines[s] for p in self.geo.lines[i][:2]]
+            self._narrow[s] = min(max(p[0] for p in pts) - min(p[0] for p in pts),
+                                  max(p[1] for p in pts) - min(p[1] for p in pts)) <= BARS
+        return self._narrow[s] or any(
+            self.doorish(i, 0 if self.geo.lines[i][6] == s else 1) for i in self.geo.sector_lines[s]
+            if i in self.seen_lines and self.geo.lines[i][6] is not None)
+
     def shut_seen(self, h):
-        """Shut sectors it has seen beside a floor there's room to stand on
-        (doors with no use action, bars; not the doors it opens by hand)."""
+        """Shut places it has seen beside a floor there's room to stand on:
+        doors with no use action, bars (not the doors it opens by hand)."""
         use = {bs for bs, _key in self.door_lines.values()}
-        return {s for s in self.seen_sectors() - use if h[s][1] <= h[s][0]
+        return {s for s in self.seen_sectors() - use if self.barrier(s, h) and self.looks_shut(s)
                 and any(h[n][1] - h[n][0] >= pt.HEIGHT_P for n in self.geo.neighbours(s))}
 
     def heights_known(self):
@@ -714,7 +756,8 @@ class Explorer(pt.Run):
         for i in self.seen_lines:
             a, b, flags, sp, _tag, fs, bs = self.geo.lines[i]
             spec = SPECIALS.get(sp)
-            if not spec or ("line", i) in self.done or ("line", i) in self.failed:
+            if not spec or ("line", i) in self.done or ("line", i) in self.failed or (
+                    i in self.faces and i not in self.noticed):
                 continue
             if spec.key and spec.key not in have:
                 continue
@@ -797,6 +840,15 @@ class Explorer(pt.Run):
                     best = (c, i)
             if best:
                 out.append((dist[best[0]], "doubt", best[0], ("doubt", s, best[1])))
+        # A way a repeatable switch opened that has shut again (a block raised
+        # behind it, a door that closed by itself): use the switch again now.
+        for s, (i, side) in self.opened_by.items():
+            spec = SPECIALS[g.lines[i][3]]
+            if i in self.again or ("line", i) in self.failed or not self.barrier(s, h):
+                continue
+            c = self.near(self.spot(i, side), dist, lv, line=i, use=i)
+            if c:
+                out.append((dist[c], "again", c, ("line", i, spec, side)))
         for c in dist:
             if c not in self.looked and ("cell", c) not in self.failed and self.lift_of(c) is None \
                     and self.frontier(c, closed):
@@ -923,33 +975,72 @@ class Explorer(pt.Run):
     def walk(self, p, final):
         try:
             self.drive(p, 0, final)
+            return
         except pt.Abort:
-            # Whatever is in the way (a lip, a railing) isn't on its map: mark
-            # the way ahead impassable and think again.
-            x, y = self.pos()
-            d = math.dist((x, y), p) or 1
-            ahead = {self.plan.cell((x + (p[0] - x) / d * r, y + (p[1] - y) / d * r)) for r in (16, 32, 48)}
-            self.blocked |= {(c[0] + i, c[1] + j) for c in ahead for i in (-1, 0, 1) for j in (-1, 0, 1)}
-            # The planner stands the player's box on the highest floor it
-            # touches, so the cells along a stair's side read as steps: block
-            # any nearby cell it thinks is above a step from here.
-            here, z, lv = self.plan.cell((x, y)), self.var("POSITION_Z"), self._lv
-            self.blocked |= {(here[0] + i, here[1] + j) for i in range(-4, 5) for j in range(-4, 5)
-                             if 0 <= here[0] + i < self.geo.nx and 0 <= here[1] + j < self.geo.ny
-                             and lv[here[1] + j][here[0] + i] and lv[here[1] + j][here[0] + i][0] > z + pt.STEP}
-            # A waypoint closer than the cells ahead (a corner it can't round)
-            # is in the way itself.
-            self.blocked.add(self.plan.cell(p))
-            # Stuck on the same spot again since the last progress: the cells
-            # just beyond it toward the waypoint are in the way too.
-            spot = (round(x / 8), round(y / 8))
-            self.stuck[spot] += 1
-            if self.stuck[spot] >= 2:
-                ang = math.atan2(p[1] - y, p[0] - x)
-                self.blocked |= {(here[0] + i, here[1] + j) for i in range(-2, 3) for j in range(-2, 3)
-                                 if (i or j) and math.cos(math.atan2(j, i) - ang) > 0.5}
-            self.blocked.discard(here)
+            if not self.bump_door(p):
+                self.stuck_at(p)
+                raise
+        try:
+            self.drive(p, 0, final)
+        except pt.Abort:
+            self.stuck_at(p)
             raise
+
+    def bump_door(self, p):
+        """Stuck on the way to p: a door it knows of in reach ahead is shut,
+        and using straight ahead missed it (a door narrower than the way, a
+        pillar that is a door). As a player does, face it and use it. True
+        if it did."""
+        x, y = self.pos()
+        h = self.heights()
+        have = self.keys()
+        ang = math.atan2(p[1] - y, p[0] - x)
+        best = None
+        for i, (bs, key) in self.door_lines.items():
+            if i not in self.seen_lines or (key and key not in have) or h[bs][1] - h[bs][0] >= pt.HEIGHT_P:
+                continue
+            a, b = self.geo.lines[i][:2]
+            d = pt.seg_dist((x, y), a, b)
+            if d > pt.USE_RANGE - 8 or self.geo.lines[i][6 - self.side_of(i, (x, y))] != bs:
+                continue
+            mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            if math.cos(math.atan2(mid[1] - y, mid[0] - x) - ang) < 0:
+                continue
+            if best is None or d < best[0]:
+                best = (d, mid)
+        if best is None:
+            return False
+        self.face(best[1])
+        self.press()
+        self.tic(n=35)
+        return True
+
+    def stuck_at(self, p):
+        """Whatever is in the way to p (a lip, a railing) isn't on its map:
+        mark the way ahead impassable, so it thinks again."""
+        x, y = self.pos()
+        d = math.dist((x, y), p) or 1
+        ahead = {self.plan.cell((x + (p[0] - x) / d * r, y + (p[1] - y) / d * r)) for r in (16, 32, 48)}
+        self.blocked |= {(c[0] + i, c[1] + j) for c in ahead for i in (-1, 0, 1) for j in (-1, 0, 1)}
+        # The planner stands the player's box on the highest floor it
+        # touches, so the cells along a stair's side read as steps: block
+        # any nearby cell it thinks is above a step from here.
+        here, z, lv = self.plan.cell((x, y)), self.var("POSITION_Z"), self._lv
+        self.blocked |= {(here[0] + i, here[1] + j) for i in range(-4, 5) for j in range(-4, 5)
+                         if 0 <= here[0] + i < self.geo.nx and 0 <= here[1] + j < self.geo.ny
+                         and lv[here[1] + j][here[0] + i] and lv[here[1] + j][here[0] + i][0] > z + pt.STEP}
+        # A waypoint closer than the cells ahead (a corner it can't round)
+        # is in the way itself.
+        self.blocked.add(self.plan.cell(p))
+        # Stuck on the same spot again since the last progress: the cells
+        # just beyond it toward the waypoint are in the way too.
+        spot = (round(x / 8), round(y / 8))
+        self.stuck[spot] += 1
+        if self.stuck[spot] >= 2:
+            ang = math.atan2(p[1] - y, p[0] - x)
+            self.blocked |= {(here[0] + i, here[1] + j) for i in range(-2, 3) for j in range(-2, 3)
+                             if (i or j) and math.cos(math.atan2(j, i) - ang) > 0.5}
+        self.blocked.discard(here)
 
     def ride(self, cells, after):
         """Ride a lift as a player does, from beside it: if it's up, use it to
@@ -1172,7 +1263,12 @@ class Explorer(pt.Run):
             self.no_open[bs] = (self.tics, self.no_open.get(bs, (0, 0))[1] + 1)
         if kind in ("switch", "again"):
             now = self.heights_known()
-            if lowered or heard or any(now[s] != known[s] for s in range(len(now)) if s not in self.geo.lifts):
+            moved = [s for s in range(len(now)) if s not in self.geo.lifts and now[s] != known[s]]
+            if spec.trigger == "SR":
+                # What it saw this switch open, it can open again with it.
+                self.opened_by.update((s, (i, side)) for s in moved
+                                      if self.barrier(s, known) and not self.barrier(s, now))
+            if lowered or heard or moved:
                 self.doubt = set()
             else:
                 self.doubt = self.shut_seen(now)
@@ -1195,7 +1291,7 @@ class Explorer(pt.Run):
             _a, _b, _f, sp, t, _fs, _bs = self.geo.lines[i]
             spec = SPECIALS.get(sp)
             if tag and t == tag and spec and spec.kind == "lift" and spec.trigger in ("S1", "SR") \
-                    and is_switch(self.textures[i][0] or ()) \
+                    and is_switch(self.textures[i][0] or ()) and (i not in self.faces or i in self.noticed) \
                     and ("line", i) not in self.failed and not (spec.trigger == "S1" and ("line", i) in self.done):
                 out.append(i)
         return out
@@ -1525,6 +1621,16 @@ class Explorer(pt.Run):
         how = "using"
         self.press()
         self.tic(n=20)
+        spec = SPECIALS.get(sp)
+        if spec and spec.trigger in ("S1", "SR"):
+            # A switch it took for a wall (a face): using it, it clicks and
+            # changes, so now it knows it used a switch.
+            self.done.update(("line", j) for j in self.switch_of.get(i, (i,)))
+            self.noticed.add(i)
+            self.event("switch", f"{spec.trigger} {spec.kind} by {self.name(fs)}, found searching",
+                       False if spec.kind == "lift" else None)
+            self.look_round()
+            return
         moved = self.heard(i, before, moving)
         if not moved:
             how = "shooting"
@@ -1533,7 +1639,6 @@ class Explorer(pt.Run):
             moved = self.heard(i, before, moving)
         if not moved:
             return
-        spec = SPECIALS.get(sp)
         if spec and spec.trigger == "D" and bs is not None:
             self.door_lines[i] = (bs, spec.key)   # a door: now it knows, it can open it again
         self.found_secs |= set(moved)
