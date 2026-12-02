@@ -41,6 +41,7 @@ RUBRIC = 4
 SAME_EXPLORER = [
     "7b2016d",   # round 5a: after a switch that moved nothing it saw or heard, look again at the shut places it saw;
                  # a door that didn't open is tried again 1, 2, 4... minutes later
+    "e58a688",   # the merge into main: plan status and SAME_EXPLORER only
 ]
 TIC = 35
 CAP = 15 * 60 * TIC   # runs are cut off at 15 minutes
