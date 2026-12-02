@@ -42,6 +42,8 @@ SAME_EXPLORER = [
     "054ea70",   # rounds 6a (planner box on every sector it overlaps; shut places that look like they open;
                  # a switch used again when what it opened shuts; a shut door bumped into is used) and
                  # 6b (face switches noticed only from within 128 units)
+    "506cb1e",   # the merge into main: plan status, SAME_EXPLORER, and main's level work (monster
+                 # positions and a SOLIDS table in levels/; nothing the explorer reads)
 ]
 TIC = 35
 CAP = 15 * 60 * TIC   # runs are cut off at 15 minutes
