@@ -1,4 +1,4 @@
-"""Cursed Altar: MAP01 of Cathedral of Pain (CATHEDRAL.WAD, levels/sets/cathedral.py).
+"""Cursed Altar: MAP02 of Cathedral of Pain (CATHEDRAL.WAD, levels/sets/cathedral.py).
 You walk the length of a corrupted cathedral, from its doors to the altar at
 the far end of the choir, and taking the skull from the altar drops every
 pillar in the nave behind you. Design doc: levels/designs/cursed_altar.md.

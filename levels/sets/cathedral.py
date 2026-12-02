@@ -2,5 +2,6 @@
 maps designed with the geometry atlas (.omp/skills/doom-design/geometry.md)."""
 WAD = "CATHEDRAL.WAD"
 MAPS = {
-    "MAP01": "cursed_altar",
+    "MAP01": "moated_close",
+    "MAP02": "cursed_altar",
 }

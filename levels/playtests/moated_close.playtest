@@ -1,0 +1,106 @@
+# The Moated Close wiring test: the quay and the view over the curtain, the
+# barbican passage and the stores secret, the west tower and the winch that
+# lowers the drawbridge, the outer ward, the garden, the breach and the moat
+# (postern secret), back over the bridge, the almshouse and its cells (cell
+# secret), the palace, the parvis, the gate sill, the exit at the great doors.
+#   uv run --with vizdoom scripts/tools/playtest.py moated_close
+
+# Quay: the facade over the curtain, the drawbridge standing up.
+look 45
+shot start
+look 90
+shot facade
+walk -832 -1088
+expect has Shotgun
+expect floor 0 -720 == 256           # the bridge stands up
+
+# Barbican: round the south side to the gate passage; the stores behind its east wall (secret 1).
+walk -640 -1480 0 -1480 0 -1300
+killall
+open 64 -1120
+walk 300 -1120 400 -1120 480 -1040
+expect has GreenArmor
+expect secrets == 1
+walk 0 -1120
+
+# West tower: three flights round the winch house to the platform.
+open -80 -1280
+walk -192 -1280 -344 -1280 -496 -1280 -496 -1120 -496 -976 -344 -976 -192 -976
+killall
+expect has Chaingun
+look 70
+shot tower_view
+use -192 -1072
+wait 280
+expect floor 0 -720 == 24             # the bridge is down
+look 80
+shot bridge_down
+
+# The drop off the platform into the passage mouth, then the drawbridge and the outer ward.
+walk -144 -928 -88 -928 0 -912
+expect floor 0 -912 == 0
+walk 0 -700 0 -500 0 -300
+look 90
+shot ward
+killall
+
+# Canons' garden (optional): the berserk, then the breach into the moat.
+walk 900 0 960 600 992 1056
+expect has Berserk
+walk 1180 704 1312 704
+walk 1400 1500 600 2200 0 2400
+expect has Soulsphere
+expect secrets == 2
+look 270
+shot apse
+walk -600 2200 -1450 900 -1450 -400 -1024 -800 -1024 -1150
+expect floor -1024 -1150 == 0          # back up the west water stair onto the quay
+
+# Back over the bridge to the almshouse; crossing the east lamp opens the cells behind you.
+walk -700 -1200 0 -1200 0 -700 0 -300 -832 0
+open -832 112
+walk -832 200
+expect ceil -1032 312 == 16
+walk -720 224
+wait 105
+expect ceil -1032 312 > 16
+expect ceil -928 312 > 16
+expect ceil -824 312 > 16
+killall
+# The cell nobody locked (secret 3).
+open -720 304
+walk -720 360
+expect has Chainsaw
+expect secrets == 3
+
+# Out of the almshouse's east end onto the forecourt: the hell knight by the porch.
+open -656 224
+walk -600 224 -570 224
+expect floor -570 224 == 40         # out onto the apron, level
+expect floor 0 112 == 72
+look 0
+shot parvis
+killall
+
+# Bishop's palace (optional), in by its east door off the parvis.
+walk -450 230 -450 300 -450 400 -560 512
+open -640 512
+walk -900 700
+look 0
+shot palace
+killall
+walk -560 512
+
+# Crossing between the first and second terraces sinks the gate sill.
+walk -300 400 -300 160
+wait 140
+expect floor 0 112 == 16
+look 270
+shot gate
+
+# Exit: the great doors.
+walk 0 160 0 520
+look 90 -8
+shot doors
+walk 0 680
+exit 0 720

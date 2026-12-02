@@ -7,7 +7,7 @@
 - Plan: `linear`. One axis from the narthex (south) to the apse (north). The way to the choir is a horseshoe off the nave's west side, through the cloister and down into the crypt, coming up into the choir behind the rood screen. The way back is straight down the nave (the recessional) to the exit door, which is in the narthex where the map starts.
 - Theme: gothic cathedral turned hellish. The nave is green marble, the cloister overgrown stone, the crypt dark block, and the choir and apse riveted flesh. Over the garth, the graveyard and the porch, the red hell sky (`SKY3`, set in UMAPINFO).
 - Difficulty: medium-hard. Roster up to hell knights and cacodemons, with a baron on the altar (a hell knight on easy). Pistol start.
-- Slot: MAP01 of Cathedral of Pain (`wads/CATHEDRAL.WAD`, set `levels/sets/cathedral.py`). Pitched and first built as The Procession.
+- Slot: MAP02 of Cathedral of Pain (`wads/CATHEDRAL.WAD`, set `levels/sets/cathedral.py`); it was MAP01 until the episode got an approach map from outside. Pitched and first built as The Procession.
 
 ## Exemplars
 

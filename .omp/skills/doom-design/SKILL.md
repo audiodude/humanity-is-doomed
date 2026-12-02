@@ -31,7 +31,7 @@ Write **five concepts**, each one paragraph:
 - the shape in a phrase, and its plan (one of the atlas plans: `linear`, `loop`, `multi-loop`, `hub`, `ring-around-core`, `ascent`, `descent`, `crossing`, `tree`, `maze`, `arena`, `open`);
 - the two or three geometry moves from `geometry.md` that make the shape, and the atlas map (key) you saw each in;
 - how the route moves through it, and what the player sees before reaching it (the reveal);
-- how progress is gated: keys, but also floors lowering, bridges rising, lifts, a door opened from its far side, a drop that can't be climbed back;
+- how progress is gated: keys, but also floors lowering, bridges rising, lifts, a door opened from its far side, a drop that can't be climbed back. Not every map needs three keys, or any keys at all: use as many as the shape calls for, and none when the other gates carry the route;
 - the set piece;
 - what the optional space is for, if anything (see **Excursions** in step 3): none, a few that belong to the shape, or a map that is mostly excursions.
 

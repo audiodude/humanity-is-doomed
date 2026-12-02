@@ -28,6 +28,12 @@ gzdoom -iwad doom2.wad -file wads/NUKAGE.WAD           # add +map MAP02 and so o
 dsda-doom -iwad doom2 -file wads/NUKAGE.WAD            # add -warp 2 and so on for the later maps
 ```
 
+**DOOM + DOOM II** (the 2024 re-release, on Steam): from a checkout on Linux, `scripts/tools/rerelease.py` starts it through Steam with a WAD loaded, straight into a map. Quit the game first: Steam ignores the arguments when it's already running.
+
+```sh
+scripts/tools/rerelease.py wads/NUKAGE.WAD 2           # MAP02 on Ultra-Violence; --skill 3 for Hurt Me Plenty, --dry-run to print the command
+```
+
 | Slot | Map | What happens | New monster | Monsters (easy / medium / hard) |
 |---|---|---|---|---|
 | MAP01 | [Nukage Outskirts](docs/maps.md#nukage-outskirts-nukage_outskirts) | Up a hillside to the plant's monitoring station, with the spill hidden over the ridge. The easiest map. | | 12 / 22 / 31 |
@@ -58,7 +64,7 @@ Every map is checked against vanilla rules (see [Playtests](docs/builder.md#play
 
 *A corrupted cathedral, walked from its doors to its altar and back.*
 
-`wads/CATHEDRAL.WAD` is a DOOM II episode in progress, the first maps designed from the [geometry atlas](docs/builder.md#agent-skills) instead of on a grid. It has one map so far. Its `UMAPINFO` sets only the level name and the red hell sky (`SKY3`); a port without UMAPINFO plays it fine with DOOM II's MAP01 name and brown sky.
+`wads/CATHEDRAL.WAD` is a DOOM II episode in progress, the first maps designed from the [geometry atlas](docs/builder.md#agent-skills) instead of on a grid. It has two maps so far, MAP01 and MAP02. Its `UMAPINFO` sets only the level names and the red hell sky (`SKY3`); a port without UMAPINFO plays it fine with DOOM II's names and brown sky.
 
 ```sh
 dsda-doom -iwad doom2 -file wads/CATHEDRAL.WAD
@@ -67,7 +73,8 @@ gzdoom -iwad doom2.wad -file wads/CATHEDRAL.WAD
 
 | Slot | Map | What happens | Monsters (easy / medium / hard) |
 |---|---|---|---|
-| MAP01 | [Cursed Altar](docs/maps.md#cursed-altar-cursed_altar) | Up a cathedral's axis to a baron on the altar; taking the skull sinks every pillar in the nave, and what was sealed in them comes for you. | 23 / 41 / 56 |
+| MAP01 | [The Moated Close](docs/maps.md#the-moated-close-moated_close) | The cathedral's close is an island in a moat: take the barbican's tower to lower the drawbridge, then go through the almshouse to the great doors. | 14 / 26 / 37 |
+| MAP02 | [Cursed Altar](docs/maps.md#cursed-altar-cursed_altar) | Up a cathedral's axis to a baron on the altar; taking the skull sinks every pillar in the nave, and what was sealed in them comes for you. | 23 / 41 / 56 |
 
 ## The level builder
 
