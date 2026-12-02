@@ -1,0 +1,132 @@
+# The Archive wiring test: the porter's lodge (the window, the shotgun, the
+# carved-face secret, the hall door), the old stacks by the north loop and the
+# bay with each false path's payoff (the catalogue, the chaingun, the lit
+# demon, the missing window's secret), the crossing and the tower stair to its
+# railed top, the wing by the bottom row, the pillar loop and the hairpin with
+# its west false path (the wing's secret) and the dead end beside the arch,
+# the arch (the grille shuts, the closets open), the reading room, the exit.
+#   uv run --with vizdoom scripts/tools/playtest.py archive_stacks
+
+# The lodge: the window over the stacks ahead; the shotgun by the desk.
+look 0 -12
+shot start
+look 0
+walk -304 592
+expect has Shotgun
+# The carved face behind the desk (secret 1).
+open -352 896
+walk -352 976
+expect has GreenArmor
+expect secrets == 1
+# The hall door.
+walk -160 448
+open -40 448
+walk 64 448
+look 0 -8
+shot old_entry
+
+# The catalogue (a): east from the entrance, the long south-west path to (2, 0).
+killall
+walk 256 448 256 256 64 256 64 64 256 64 448 64
+expect has Allmap
+
+# The north loop: up to (0, 3), the stimpack at (0, 4), east along y3.
+walk 64 448 64 640 64 832
+walk 64 640 640 640
+look 0 -8
+shot north_loop
+# The chaingun (b): north to (3, 4), east along y4 and down to (4, 3).
+walk 640 832 1024 832 1024 640 832 640
+expect has Chaingun
+# The missing window (secret 2) over (2, 4).
+walk 1024 640 1024 832 448 832
+open 448 896
+walk 448 976
+expect has Soulsphere
+expect secrets == 2
+
+# The bay: back to (3, 3) and south through the reading bay.
+walk 448 832 640 832 640 640 640 448
+look 270
+shot bay
+walk 640 256 640 64
+# The east run, and the lit demon's dead end (c) north of (4, 0).
+walk 832 64 832 256 832 448 1024 448
+expect pos 1024 448 24
+walk 832 448 832 256 832 64 1024 64 1024 256
+look 0 -8
+shot gap
+
+# The crossing: through the gap, down 16 into the court, south round the tower.
+walk 1120 256 1200 256
+expect floor 1200 256 == -16
+walk 1300 120 1700 120 1786 400
+look 90
+shot tower_foot
+# The tower stair: ten steps clockwise round the core to the railed top.
+walk 1677 459
+expect floor 1677 459 == -8
+walk 1677 381 1637 313 1569 273 1491 273 1423 313 1383 381 1383 459 1423 527 1491 567
+expect floor 1491 567 == 136
+walk 1606 552
+expect floor 1606 552 == 152
+expect has SuperShotgun
+look 0 15
+shot tower_view_wing
+look 330 10
+shot tower_view_south
+# Back down the stair.
+walk 1491 567 1423 527 1383 459 1383 381 1423 313 1491 273 1569 273 1637 313 1677 381 1786 400
+
+# The wing: up 16 through its screen's gap into (0, 1).
+walk 1980 274 2100 334
+expect floor 2100 334 == 0
+look 45 -8
+shot wing_entry
+killall
+# The west false path (d): north up a0 to (0, 4) and the wing's carved face (secret 3).
+walk 2010 514 1920 694 1830 874
+open 1800 934
+walk 1755 1024
+expect has Backpack
+expect secrets == 3
+# Back to (0, 1), east to (1, 1), south to (1, 0), east along the bottom row.
+walk 1830 874 2100 334 2280 424 2370 244 2550 334
+# The pillar loop round wstack5, and on east to the dead end beside the arch (e).
+walk 2730 424 2910 514 2820 694 2730 874
+look 45 -10
+shot beside_arch
+walk 2820 694 2910 514 2730 424 2640 604
+killall
+# The hairpin: north to (3, 2), back west along b2, s2's stimpack at (3, 3) on the way.
+walk 2550 784 2460 964
+walk 2550 784 2370 694 2190 604
+# Up a1 and east along the top row to the goal cell under the arch.
+walk 2100 784 2010 964 2190 1054 2370 1144 2550 1234 2640 1054
+killall
+look 45
+shot goal_cell
+
+# The arch: walking off it into the reading room shuts the grille behind
+# you and opens the four bookcases.
+walk 2760 1114
+look 26 0
+shot reveal
+walk 2960 1240
+wait 140
+expect ceil 2715 1091 == 0
+expect ceil 3241 1817 > -24
+expect ceil 2935 1664 > -24
+expect ceil 3304 925 > -24
+expect ceil 3611 1078 > -24
+look 180
+shot grille_shut
+killall
+look 26
+shot reading_room
+
+# The exit door straight across the room, and the switch under its sign.
+open 3694 1581
+walk 3800 1634
+shot exit_room
+exit 3895 1681

@@ -1,0 +1,662 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="894" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fbfbf7"/>
+<path d="M38.4,617.2 L89.6,617.2 L89.6,540.4 L38.4,540.4 Z" fill="rgb(150,150,150)" fill-rule="evenodd"><title>cistern_below: floor -96 ceil 96 FLOOR0_1/CEIL5_1 light 64</title></path>
+<path d="M89.6,617.2 L140.8,617.2 L140.8,540.4 L89.6,540.4 Z" fill="rgb(161,161,161)" fill-rule="evenodd"><title>cistern_foot: floor -64 ceil 96 FLOOR0_1/CEIL5_1 light 96</title></path>
+<path d="M140.8,604.4 L166.4,604.4 L166.4,553.2 L140.8,553.2 Z" fill="rgb(166,166,166)" fill-rule="evenodd"><title>cstair1: floor -48 ceil 160 FLAT5_1/CEIL5_1 light 128</title></path>
+<path d="M166.4,604.4 L192.0,604.4 L192.0,553.2 L166.4,553.2 Z" fill="rgb(172,172,172)" fill-rule="evenodd"><title>cstair2: floor -32 ceil 160 FLAT5_1/CEIL5_1 light 128</title></path>
+<path d="M192.0,604.4 L217.6,604.4 L217.6,553.2 L192.0,553.2 Z" fill="rgb(178,178,178)" fill-rule="evenodd"><title>cstair3: floor -16 ceil 160 FLAT5_1/CEIL5_1 light 128</title></path>
+<path d="M256.0,700.4 L409.6,700.4 L448.0,662.0 L448.0,495.6 L409.6,457.2 L371.2,457.2 L294.4,457.2 L256.0,457.2 L217.6,495.6 L217.6,662.0 Z M332.8,559.6 L371.2,559.6 L371.2,508.4 L332.8,508.4 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>lodge: floor 0 ceil 192 FLOOR0_1/CEIL1_1 light 160</title></path>
+<path d="M332.8,559.6 L371.2,559.6 L371.2,508.4 L332.8,508.4 Z" fill="rgb(197,197,197)" fill-rule="evenodd"><title>lodge_desk: floor 40 ceil 192 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M307.2,457.2 L358.4,457.2 L358.4,450.8 L307.2,450.8 Z" fill="#a0703c" fill-rule="evenodd"><title>d_lodge_secret: floor 0 ceil 0 FLOOR0_1/FLAT20 light 160</title></path>
+<path d="M294.4,450.8 L371.2,450.8 L371.2,399.6 L294.4,399.6 Z" fill="#c9a0f0" fill-rule="evenodd"><title>lodge_secret: floor 0 ceil 128 FLOOR0_1/CEIL1_1 light 160</title></path>
+<path d="M448.0,585.2 L473.6,585.2 L473.6,534.0 L448.0,534.0 Z" fill="rgb(206,206,206)" fill-rule="evenodd"><title>lodge_window: floor 64 ceil 224 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M448.0,662.0 L457.6,662.0 L457.6,610.8 L448.0,610.8 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>d_hall_alcove: floor 0 ceil 128 FLOOR0_1/CEIL1_1 light 176</title></path>
+<path d="M457.6,662.0 L464.0,662.0 L464.0,610.8 L457.6,610.8 Z" fill="#a0703c" fill-rule="evenodd"><title>d_hall: floor 0 ceil 0 FLOOR0_1/FLAT20 light 160</title></path>
+<path d="M464.0,662.0 L473.6,662.0 L473.6,610.8 L464.0,610.8 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>d_hall_far: floor 0 ceil 128 FLAT5_1/CEIL1_1 light 176</title></path>
+<path d="M780.8,764.4 L755.2,764.4 L755.2,508.4 L857.6,508.4 L857.6,534.0 L780.8,534.0 L780.8,585.2 L908.8,585.2 L908.8,457.2 L691.2,457.2 L614.4,457.2 L550.4,457.2 L550.4,534.0 L524.8,534.0 L524.8,457.2 L473.6,457.2 L473.6,662.0 L550.4,662.0 L550.4,687.6 L473.6,687.6 L473.6,815.6 L678.4,815.6 L678.4,764.4 L524.8,764.4 L524.8,738.8 L601.6,738.8 L601.6,610.8 L524.8,610.8 L524.8,585.2 L704.0,585.2 L704.0,610.8 L627.2,610.8 L627.2,738.8 L704.0,738.8 L704.0,815.6 L908.8,815.6 L908.8,687.6 L857.6,687.6 L857.6,764.4 L832.0,764.4 L832.0,662.0 L908.8,662.0 L908.8,610.8 L780.8,610.8 Z M601.6,534.0 L601.6,508.4 L704.0,508.4 L704.0,534.0 Z M480.0,578.8 L518.4,578.8 L518.4,540.4 L480.0,540.4 Z M556.8,578.8 L595.2,578.8 L595.2,540.4 L556.8,540.4 Z M710.4,578.8 L748.8,578.8 L748.8,540.4 L710.4,540.4 Z M710.4,502.0 L748.8,502.0 L748.8,463.6 L710.4,463.6 Z M787.2,809.2 L825.6,809.2 L825.6,770.8 L787.2,770.8 Z M864.0,732.4 L902.4,732.4 L902.4,694.0 L864.0,694.0 Z M864.0,655.6 L902.4,655.6 L902.4,617.2 L864.0,617.2 Z M640.0,726.0 L742.4,726.0 L742.4,623.6 L640.0,623.6 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>old_hall: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 160</title></path>
+<path d="M908.8,738.8 L934.4,738.8 L934.4,687.6 L908.8,687.6 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_gap: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 160</title></path>
+<path d="M908.8,815.6 L934.4,815.6 L934.4,738.8 L908.8,738.8 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>o_screen_s: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M934.4,457.2 L908.8,457.2 L908.8,687.6 L934.4,687.6 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>o_screen_n: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M627.2,610.8 L704.0,610.8 L704.0,585.2 L524.8,585.2 L524.8,610.8 L601.6,610.8 L601.6,738.8 L524.8,738.8 L524.8,764.4 L678.4,764.4 L678.4,815.6 L704.0,815.6 L704.0,738.8 L627.2,738.8 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>ostack1: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M908.8,610.8 L908.8,585.2 L780.8,585.2 L780.8,534.0 L857.6,534.0 L857.6,508.4 L755.2,508.4 L755.2,764.4 L780.8,764.4 L780.8,610.8 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>ostack2: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M857.6,687.6 L908.8,687.6 L908.8,662.0 L832.0,662.0 L832.0,764.4 L857.6,764.4 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>ostack3: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M550.4,687.6 L550.4,662.0 L473.6,662.0 L473.6,687.6 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>ostack4: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M524.8,534.0 L550.4,534.0 L550.4,457.2 L524.8,457.2 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>ostack5: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M704.0,534.0 L704.0,508.4 L601.6,508.4 L601.6,534.0 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>ostack6: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 160</title></path>
+<path d="M1673.6,622.0 L1577.6,430.0 L1529.6,454.0 L1601.6,598.0 L1577.6,610.0 L1505.6,466.0 L1433.6,502.0 L1421.6,478.0 L1493.6,442.0 L1469.6,394.0 L1349.6,454.0 L1385.6,526.0 L1361.6,538.0 L1313.6,442.0 L1481.6,358.0 L1517.6,430.0 L1565.6,406.0 L1535.6,346.0 L1505.6,286.0 L1241.6,418.0 L1337.6,610.0 L1481.6,538.0 L1493.6,562.0 L1421.6,598.0 L1457.6,670.0 L1433.6,682.0 L1397.6,610.0 L1325.6,646.0 L1217.6,430.0 L1169.6,454.0 L1301.6,718.0 L1373.6,682.0 L1385.6,706.0 L1313.6,742.0 L1337.6,790.0 Z M1505.6,646.0 L1493.6,622.0 L1517.6,610.0 L1529.6,634.0 Z M1307.6,700.0 L1331.6,688.0 L1319.6,664.0 L1295.6,676.0 Z M1415.6,736.0 L1439.6,724.0 L1427.6,700.0 L1403.6,712.0 Z M1523.6,592.0 L1547.6,580.0 L1535.6,556.0 L1511.6,568.0 Z M1415.6,556.0 L1439.6,544.0 L1427.6,520.0 L1403.6,532.0 Z M1523.6,412.0 L1547.6,400.0 L1535.6,376.0 L1511.6,388.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>wing: floor 0 ceil 384 FLAT5_2/CEIL1_1 light 144</title></path>
+<path d="M1277.6,730.0 L1301.6,718.0 L1277.6,670.0 L1253.6,682.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>w_gap: floor 0 ceil 384 FLAT5_2/CEIL1_1 light 144</title></path>
+<path d="M1301.6,718.0 L1277.6,730.0 L1313.6,802.0 L1337.6,790.0 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>w_screen_s: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 144</title></path>
+<path d="M1169.6,454.0 L1145.6,466.0 L1253.6,682.0 L1277.6,670.0 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>w_screen_n: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 144</title></path>
+<path d="M1385.6,706.0 L1373.6,682.0 L1301.6,718.0 L1313.6,742.0 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>wstack1: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 144</title></path>
+<path d="M1505.6,646.0 L1529.6,634.0 L1517.6,610.0 L1493.6,622.0 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>wstack2: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 144</title></path>
+<path d="M1433.6,682.0 L1457.6,670.0 L1421.6,598.0 L1493.6,562.0 L1481.6,538.0 L1337.6,610.0 L1241.6,418.0 L1217.6,430.0 L1325.6,646.0 L1397.6,610.0 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>wstack3: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 144</title></path>
+<path d="M1529.6,454.0 L1577.6,430.0 L1571.6,418.0 L1565.6,406.0 L1517.6,430.0 L1481.6,358.0 L1313.6,442.0 L1361.6,538.0 L1385.6,526.0 L1349.6,454.0 L1469.6,394.0 L1493.6,442.0 L1421.6,478.0 L1433.6,502.0 L1505.6,466.0 L1577.6,610.0 L1601.6,598.0 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>wstack4: floor 72 ceil 384 CEIL1_1/CEIL1_1 light 144</title></path>
+<path d="M480.0,578.8 L518.4,578.8 L518.4,540.4 L480.0,540.4 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_lamp_03: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 208</title></path>
+<path d="M556.8,578.8 L595.2,578.8 L595.2,540.4 L556.8,540.4 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_lamp_13: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 208</title></path>
+<path d="M710.4,578.8 L748.8,578.8 L748.8,540.4 L710.4,540.4 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_lamp_33: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 208</title></path>
+<path d="M710.4,502.0 L748.8,502.0 L748.8,463.6 L710.4,463.6 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_lamp_34: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 208</title></path>
+<path d="M787.2,809.2 L825.6,809.2 L825.6,770.8 L787.2,770.8 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_lamp_40: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 208</title></path>
+<path d="M864.0,732.4 L902.4,732.4 L902.4,694.0 L864.0,694.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_gap_lamp: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 224</title></path>
+<path d="M864.0,655.6 L902.4,655.6 L902.4,617.2 L864.0,617.2 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_lamp_52: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 224</title></path>
+<path d="M640.0,726.0 L742.4,726.0 L742.4,623.6 L640.0,623.6 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>o_bay_lamp: floor 0 ceil 384 FLAT5_1/CEIL1_1 light 224</title></path>
+<path d="M1307.6,700.0 L1331.6,688.0 L1319.6,664.0 L1295.6,676.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>w_lamp_01: floor 0 ceil 384 FLAT5_2/CEIL1_1 light 184</title></path>
+<path d="M1415.6,736.0 L1439.6,724.0 L1427.6,700.0 L1403.6,712.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>w_lamp_10: floor 0 ceil 384 FLAT5_2/CEIL1_1 light 184</title></path>
+<path d="M1523.6,592.0 L1547.6,580.0 L1535.6,556.0 L1511.6,568.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>w_lamp_31: floor 0 ceil 384 FLAT5_2/CEIL1_1 light 184</title></path>
+<path d="M1415.6,556.0 L1439.6,544.0 L1427.6,520.0 L1403.6,532.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>w_lamp_22: floor 0 ceil 384 FLAT5_2/CEIL1_1 light 184</title></path>
+<path d="M1523.6,412.0 L1547.6,400.0 L1535.6,376.0 L1511.6,388.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>w_goal_lamp: floor 0 ceil 384 FLAT5_2/CEIL1_1 light 224</title></path>
+<path d="M473.6,457.2 L524.8,457.2 L524.8,431.6 L473.6,431.6 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>o_window0: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M550.4,457.2 L601.6,457.2 L601.6,431.6 L550.4,431.6 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>o_window1: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M704.0,457.2 L755.2,457.2 L755.2,431.6 L704.0,431.6 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>o_window3: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M780.8,457.2 L832.0,457.2 L832.0,431.6 L780.8,431.6 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>o_window4: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M857.6,457.2 L908.8,457.2 L908.8,431.6 L857.6,431.6 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>o_window5: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M1241.6,418.0 L1289.6,394.0 L1277.6,370.0 L1229.6,394.0 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>w_window1: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M1313.6,382.0 L1361.6,358.0 L1349.6,334.0 L1301.6,358.0 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>w_window2: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M1385.6,346.0 L1433.6,322.0 L1421.6,298.0 L1373.6,322.0 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>w_window3: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M1457.6,310.0 L1505.6,286.0 L1493.6,262.0 L1445.6,286.0 Z" fill="rgb(240,240,240)" fill-rule="evenodd"><title>w_window4: floor 160 ceil 448 CEIL1_1/F_SKY1 light 224</title></path>
+<path d="M627.2,457.2 L678.4,457.2 L678.4,450.8 L627.2,450.8 Z" fill="#a0703c" fill-rule="evenodd"><title>d_old_secret: floor 0 ceil 0 FLAT5_1/FLAT20 light 160</title></path>
+<path d="M627.2,450.8 L678.4,450.8 L678.4,399.6 L627.2,399.6 Z" fill="#c9a0f0" fill-rule="evenodd"><title>old_secret: floor 0 ceil 128 FLOOR0_1/CEIL1_1 light 160</title></path>
+<path d="M1181.6,448.0 L1205.6,436.0 L1199.6,424.0 L1175.6,436.0 Z" fill="#a0703c" fill-rule="evenodd"><title>d_wing_secret: floor 0 ceil 0 FLAT5_2/FLAT20 light 144</title></path>
+<path d="M1163.6,442.0 L1211.6,418.0 L1187.6,370.0 L1139.6,394.0 Z" fill="#c9a0f0" fill-rule="evenodd"><title>wing_secret: floor 0 ceil 128 FLOOR0_1/CEIL1_1 light 160</title></path>
+<path d="M934.4,815.6 L1313.6,802.0 L1277.6,730.0 L1253.6,682.0 L1145.6,466.0 L934.4,457.2 L934.4,687.6 L934.4,738.8 Z M1168.8,647.6 L1166.0,626.0 L1157.6,606.0 L1144.4,588.8 L1127.2,575.6 L1107.2,567.2 L1085.6,564.4 L1064.0,567.2 L1044.0,575.6 L1026.8,588.8 L1013.6,606.0 L1005.2,626.0 L1002.4,647.6 L1005.2,669.2 L1013.6,689.2 L1026.8,706.4 L1044.0,719.6 L1064.0,728.0 L1085.6,730.8 L1107.2,728.0 L1127.2,719.6 L1144.4,706.4 L1157.6,689.2 L1166.0,669.2 Z" fill="rgb(178,178,178)" fill-rule="evenodd"><title>crossing: floor -16 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1157.6,606.0 L1166.0,626.0 L1168.8,647.6 L1124.0,647.6 L1122.8,637.6 L1118.8,628.4 Z" fill="rgb(180,180,180)" fill-rule="evenodd"><title>step0: floor -8 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1168.8,647.6 L1166.0,669.2 L1157.6,689.2 L1118.8,666.8 L1122.8,657.6 L1124.0,647.6 Z" fill="rgb(186,186,186)" fill-rule="evenodd"><title>step1: floor 8 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1157.6,689.2 L1144.4,706.4 L1127.2,719.6 L1104.8,680.8 L1112.8,674.8 L1118.8,666.8 Z" fill="rgb(192,192,192)" fill-rule="evenodd"><title>step2: floor 24 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1127.2,719.6 L1107.2,728.0 L1085.6,730.8 L1085.6,686.0 L1095.6,684.8 L1104.8,680.8 Z" fill="rgb(197,197,197)" fill-rule="evenodd"><title>step3: floor 40 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1085.6,730.8 L1064.0,728.0 L1044.0,719.6 L1066.4,680.8 L1075.6,684.8 L1085.6,686.0 Z" fill="rgb(203,203,203)" fill-rule="evenodd"><title>step4: floor 56 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1044.0,719.6 L1026.8,706.4 L1013.6,689.2 L1052.4,666.8 L1058.4,674.8 L1066.4,680.8 Z" fill="rgb(209,209,209)" fill-rule="evenodd"><title>step5: floor 72 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1013.6,689.2 L1005.2,669.2 L1002.4,647.6 L1047.2,647.6 L1048.4,657.6 L1052.4,666.8 Z" fill="rgb(214,214,214)" fill-rule="evenodd"><title>step6: floor 88 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1002.4,647.6 L1005.2,626.0 L1013.6,606.0 L1052.4,628.4 L1048.4,637.6 L1047.2,647.6 Z" fill="rgb(220,220,220)" fill-rule="evenodd"><title>step7: floor 104 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1013.6,606.0 L1026.8,588.8 L1044.0,575.6 L1066.4,614.4 L1058.4,620.4 L1052.4,628.4 Z" fill="rgb(225,225,225)" fill-rule="evenodd"><title>step8: floor 120 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1044.0,575.6 L1064.0,567.2 L1085.6,564.4 L1085.6,609.2 L1075.6,610.4 L1066.4,614.4 Z" fill="rgb(231,231,231)" fill-rule="evenodd"><title>step9: floor 136 ceil 512 FLOOR5_2/F_SKY1 light 192</title></path>
+<path d="M1085.6,564.4 L1107.2,567.2 L1127.2,575.6 L1144.4,588.8 L1157.6,606.0 L1118.8,628.4 L1112.8,620.4 L1104.8,614.4 L1095.6,610.4 L1085.6,609.2 Z" fill="rgb(237,237,237)" fill-rule="evenodd"><title>tower_top: floor 152 ceil 512 FLOOR5_2/F_SKY1 light 200</title></path>
+<path d="M1565.6,406.0 L1577.6,400.0 L1553.6,352.0 L1541.6,358.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>d_grille: floor 0 ceil 256 FLAT5_2/CEIL1_1 light 160 tag 1</title></path>
+<path d="M1577.6,400.0 L1641.2,377.2 L1610.0,314.4 L1553.6,352.0 Z" fill="rgb(183,183,183)" fill-rule="evenodd"><title>arch: floor 0 ceil 256 FLAT5_2/CEIL1_1 light 160</title></path>
+<path d="M1641.2,377.2 L1694.0,422.8 L1760.4,444.8 L1830.0,440.0 L1892.8,408.8 L1938.4,356.0 L1960.4,289.6 L1955.6,220.0 L1951.2,211.6 L1928.4,166.0 L1924.4,157.2 L1871.6,111.6 L1805.2,89.6 L1735.6,94.4 L1672.8,125.6 L1627.2,178.4 L1605.2,244.8 L1610.0,314.4 Z M1747.6,294.8 L1760.8,306.0 L1777.2,311.6 L1794.8,310.4 L1810.4,302.4 L1821.6,289.2 L1827.2,272.8 L1826.0,255.2 L1818.0,239.6 L1804.8,228.4 L1788.4,222.8 L1770.8,224.0 L1755.2,232.0 L1744.0,245.2 L1738.4,261.6 L1739.6,279.2 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>rotunda: floor -24 ceil 512 FLOOR0_2/CEIL3_3 light 176</title></path>
+<path d="M1747.6,294.8 L1760.8,306.0 L1777.2,311.6 L1794.8,310.4 L1810.4,302.4 L1821.6,289.2 L1827.2,272.8 L1826.0,255.2 L1818.0,239.6 L1804.8,228.4 L1788.4,222.8 L1770.8,224.0 L1755.2,232.0 L1744.0,245.2 L1738.4,261.6 L1739.6,279.2 Z" fill="rgb(189,189,189)" fill-rule="evenodd"><title>desk: floor 16 ceil 640 CEIL1_1/F_SKY1 light 255</title></path>
+<path d="M1805.2,89.6 L1804.8,83.2 L1735.2,88.0 L1735.6,94.4 Z" fill="#a0703c" fill-rule="evenodd"><title>d_closet_n1: floor -24 ceil -24 FLOOR0_2/FLAT20 light 176 tag 2</title></path>
+<path d="M1804.8,83.2 L1801.6,38.4 L1732.0,43.2 L1735.2,88.0 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>closet_n1: floor -24 ceil 104 FLOOR0_2/CEIL1_1 light 112</title></path>
+<path d="M1672.8,125.6 L1668.0,121.6 L1622.4,174.4 L1627.2,178.4 Z" fill="#a0703c" fill-rule="evenodd"><title>d_closet_n2: floor -24 ceil -24 FLOOR0_2/FLAT20 light 176 tag 2</title></path>
+<path d="M1668.0,121.6 L1634.0,92.0 L1588.4,144.8 L1622.4,174.4 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>closet_n2: floor -24 ceil 104 FLOOR0_2/CEIL1_1 light 112</title></path>
+<path d="M1760.4,444.8 L1760.8,451.2 L1830.4,446.4 L1830.0,440.0 Z" fill="#a0703c" fill-rule="evenodd"><title>d_closet_s1: floor -24 ceil -24 FLOOR0_2/FLAT20 light 176 tag 2</title></path>
+<path d="M1760.8,451.2 L1764.0,496.0 L1833.6,491.2 L1830.4,446.4 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>closet_s1: floor -24 ceil 104 FLOOR0_2/CEIL1_1 light 112</title></path>
+<path d="M1892.8,408.8 L1897.6,412.8 L1943.2,360.0 L1938.4,356.0 Z" fill="#a0703c" fill-rule="evenodd"><title>d_closet_s2: floor -24 ceil -24 FLOOR0_2/FLAT20 light 176 tag 2</title></path>
+<path d="M1897.6,412.8 L1931.6,442.4 L1977.2,389.6 L1943.2,360.0 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>closet_s2: floor -24 ceil 104 FLOOR0_2/CEIL1_1 light 112</title></path>
+<path d="M1951.2,211.6 L1928.4,166.0 L1934.4,163.2 L1940.0,174.4 L1951.2,197.6 L1957.2,208.8 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>ex_lintel: floor -24 ceil 120 FLOOR0_2/CEIL1_1 light 176</title></path>
+<path d="M1957.2,208.8 L1951.2,197.6 L1940.0,174.4 L1934.4,163.2 L1940.0,160.0 L1962.8,206.0 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>ex_alcove: floor -24 ceil 104 FLOOR0_2/CEIL1_1 light 176</title></path>
+<path d="M1962.8,206.0 L1940.0,160.0 L1945.6,157.2 L1968.4,203.2 Z" fill="#a0703c" fill-rule="evenodd"><title>d_exit: floor -24 ceil -24 FLOOR0_2/FLAT20 light 176</title></path>
+<path d="M1968.4,203.2 L1945.6,157.2 L1951.6,154.4 L1974.4,200.4 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>ex_far: floor -24 ceil 104 FLOOR0_2/CEIL1_1 light 192</title></path>
+<path d="M1978.4,208.8 L1974.4,200.4 L1951.6,154.4 L1947.2,146.0 L2010.4,114.4 L2017.2,128.8 L2020.0,134.8 L2031.6,157.6 L2034.4,163.2 L2041.6,177.6 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>exit_room: floor -24 ceil 120 FLOOR0_2/CEIL1_1 light 192</title></path>
+<path d="M2031.6,157.6 L2020.0,134.8 L2026.0,131.6 L2037.2,154.8 Z" fill="rgb(175,175,175)" fill-rule="evenodd"><title>exit_nook: floor -24 ceil 104 FLOOR0_2/CEIL1_1 light 192</title></path>
+<line x1="38.4" y1="540.4" x2="89.6" y2="540.4" stroke="#111" stroke-width="1.6"/>
+<line x1="89.6" y1="617.2" x2="89.6" y2="540.4" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="89.6" y1="617.2" x2="38.4" y2="617.2" stroke="#111" stroke-width="1.6"/>
+<line x1="38.4" y1="617.2" x2="38.4" y2="540.4" stroke="#111" stroke-width="1.6"/>
+<line x1="89.6" y1="540.4" x2="140.8" y2="540.4" stroke="#111" stroke-width="1.6"/>
+<line x1="140.8" y1="540.4" x2="140.8" y2="553.2" stroke="#111" stroke-width="1.6"/>
+<line x1="140.8" y1="553.2" x2="140.8" y2="604.4" stroke="#777" stroke-width="0.6"/>
+<line x1="140.8" y1="604.4" x2="140.8" y2="617.2" stroke="#111" stroke-width="1.6"/>
+<line x1="140.8" y1="617.2" x2="89.6" y2="617.2" stroke="#111" stroke-width="1.6"/>
+<line x1="140.8" y1="553.2" x2="166.4" y2="553.2" stroke="#111" stroke-width="1.6"/>
+<line x1="166.4" y1="553.2" x2="166.4" y2="604.4" stroke="#777" stroke-width="0.6"/>
+<line x1="166.4" y1="604.4" x2="140.8" y2="604.4" stroke="#111" stroke-width="1.6"/>
+<line x1="166.4" y1="553.2" x2="192.0" y2="553.2" stroke="#111" stroke-width="1.6"/>
+<line x1="192.0" y1="553.2" x2="192.0" y2="604.4" stroke="#777" stroke-width="0.6"/>
+<line x1="192.0" y1="604.4" x2="166.4" y2="604.4" stroke="#111" stroke-width="1.6"/>
+<line x1="192.0" y1="553.2" x2="217.6" y2="553.2" stroke="#111" stroke-width="1.6"/>
+<line x1="217.6" y1="553.2" x2="217.6" y2="604.4" stroke="#777" stroke-width="0.6"/>
+<line x1="217.6" y1="604.4" x2="192.0" y2="604.4" stroke="#111" stroke-width="1.6"/>
+<line x1="217.6" y1="662.0" x2="217.6" y2="604.4" stroke="#111" stroke-width="1.6"/>
+<line x1="217.6" y1="553.2" x2="217.6" y2="495.6" stroke="#111" stroke-width="1.6"/>
+<line x1="217.6" y1="495.6" x2="256.0" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="256.0" y1="457.2" x2="294.4" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="294.4" y1="457.2" x2="307.2" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="307.2" y1="457.2" x2="358.4" y2="457.2" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="358.4" y1="457.2" x2="371.2" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="371.2" y1="457.2" x2="409.6" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="409.6" y1="457.2" x2="448.0" y2="495.6" stroke="#111" stroke-width="1.6"/>
+<line x1="448.0" y1="495.6" x2="448.0" y2="534.0" stroke="#111" stroke-width="1.6"/>
+<line x1="448.0" y1="534.0" x2="448.0" y2="585.2" stroke="#777" stroke-width="0.6"/>
+<line x1="448.0" y1="585.2" x2="448.0" y2="610.8" stroke="#111" stroke-width="1.6"/>
+<line x1="448.0" y1="610.8" x2="448.0" y2="662.0" stroke="#777" stroke-width="0.6"/>
+<line x1="448.0" y1="662.0" x2="409.6" y2="700.4" stroke="#111" stroke-width="1.6"/>
+<line x1="409.6" y1="700.4" x2="256.0" y2="700.4" stroke="#111" stroke-width="1.6"/>
+<line x1="256.0" y1="700.4" x2="217.6" y2="662.0" stroke="#111" stroke-width="1.6"/>
+<line x1="332.8" y1="559.6" x2="371.2" y2="559.6" stroke="#777" stroke-width="0.6"/>
+<line x1="371.2" y1="559.6" x2="371.2" y2="508.4" stroke="#777" stroke-width="0.6"/>
+<line x1="371.2" y1="508.4" x2="332.8" y2="508.4" stroke="#777" stroke-width="0.6"/>
+<line x1="332.8" y1="508.4" x2="332.8" y2="559.6" stroke="#777" stroke-width="0.6"/>
+<line x1="358.4" y1="450.8" x2="307.2" y2="450.8" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="358.4" y1="450.8" x2="358.4" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="307.2" y1="457.2" x2="307.2" y2="450.8" stroke="#111" stroke-width="1.6"/>
+<line x1="294.4" y1="399.6" x2="371.2" y2="399.6" stroke="#111" stroke-width="1.6"/>
+<line x1="371.2" y1="399.6" x2="371.2" y2="450.8" stroke="#111" stroke-width="1.6"/>
+<line x1="371.2" y1="450.8" x2="358.4" y2="450.8" stroke="#111" stroke-width="1.6"/>
+<line x1="307.2" y1="450.8" x2="294.4" y2="450.8" stroke="#111" stroke-width="1.6"/>
+<line x1="294.4" y1="450.8" x2="294.4" y2="399.6" stroke="#111" stroke-width="1.6"/>
+<line x1="448.0" y1="534.0" x2="473.6" y2="534.0" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="585.2" x2="473.6" y2="534.0" stroke="#777" stroke-width="0.6"/>
+<line x1="473.6" y1="585.2" x2="448.0" y2="585.2" stroke="#111" stroke-width="1.6"/>
+<line x1="448.0" y1="610.8" x2="457.6" y2="610.8" stroke="#111" stroke-width="1.6"/>
+<line x1="457.6" y1="610.8" x2="457.6" y2="662.0" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="457.6" y1="662.0" x2="448.0" y2="662.0" stroke="#111" stroke-width="1.6"/>
+<line x1="457.6" y1="610.8" x2="464.0" y2="610.8" stroke="#111" stroke-width="1.6"/>
+<line x1="464.0" y1="662.0" x2="464.0" y2="610.8" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="464.0" y1="662.0" x2="457.6" y2="662.0" stroke="#111" stroke-width="1.6"/>
+<line x1="464.0" y1="610.8" x2="473.6" y2="610.8" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="610.8" x2="473.6" y2="662.0" stroke="#777" stroke-width="0.6"/>
+<line x1="473.6" y1="662.0" x2="464.0" y2="662.0" stroke="#111" stroke-width="1.6"/>
+<line x1="780.8" y1="610.8" x2="908.8" y2="610.8" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="610.8" x2="908.8" y2="662.0" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="662.0" x2="832.0" y2="662.0" stroke="#777" stroke-width="0.6"/>
+<line x1="832.0" y1="662.0" x2="832.0" y2="764.4" stroke="#777" stroke-width="0.6"/>
+<line x1="832.0" y1="764.4" x2="857.6" y2="764.4" stroke="#777" stroke-width="0.6"/>
+<line x1="857.6" y1="764.4" x2="857.6" y2="687.6" stroke="#777" stroke-width="0.6"/>
+<line x1="857.6" y1="687.6" x2="908.8" y2="687.6" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="687.6" x2="908.8" y2="738.8" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="738.8" x2="908.8" y2="815.6" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="815.6" x2="704.0" y2="815.6" stroke="#111" stroke-width="1.6"/>
+<line x1="704.0" y1="815.6" x2="704.0" y2="738.8" stroke="#777" stroke-width="0.6"/>
+<line x1="704.0" y1="738.8" x2="627.2" y2="738.8" stroke="#777" stroke-width="0.6"/>
+<line x1="627.2" y1="738.8" x2="627.2" y2="610.8" stroke="#777" stroke-width="0.6"/>
+<line x1="627.2" y1="610.8" x2="704.0" y2="610.8" stroke="#777" stroke-width="0.6"/>
+<line x1="704.0" y1="610.8" x2="704.0" y2="585.2" stroke="#777" stroke-width="0.6"/>
+<line x1="704.0" y1="585.2" x2="524.8" y2="585.2" stroke="#777" stroke-width="0.6"/>
+<line x1="524.8" y1="585.2" x2="524.8" y2="610.8" stroke="#777" stroke-width="0.6"/>
+<line x1="524.8" y1="610.8" x2="601.6" y2="610.8" stroke="#777" stroke-width="0.6"/>
+<line x1="601.6" y1="610.8" x2="601.6" y2="738.8" stroke="#777" stroke-width="0.6"/>
+<line x1="601.6" y1="738.8" x2="524.8" y2="738.8" stroke="#777" stroke-width="0.6"/>
+<line x1="524.8" y1="738.8" x2="524.8" y2="764.4" stroke="#777" stroke-width="0.6"/>
+<line x1="524.8" y1="764.4" x2="678.4" y2="764.4" stroke="#777" stroke-width="0.6"/>
+<line x1="678.4" y1="764.4" x2="678.4" y2="815.6" stroke="#777" stroke-width="0.6"/>
+<line x1="678.4" y1="815.6" x2="473.6" y2="815.6" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="815.6" x2="473.6" y2="687.6" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="687.6" x2="550.4" y2="687.6" stroke="#777" stroke-width="0.6"/>
+<line x1="550.4" y1="687.6" x2="550.4" y2="662.0" stroke="#777" stroke-width="0.6"/>
+<line x1="550.4" y1="662.0" x2="473.6" y2="662.0" stroke="#777" stroke-width="0.6"/>
+<line x1="473.6" y1="610.8" x2="473.6" y2="585.2" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="534.0" x2="473.6" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="457.2" x2="524.8" y2="457.2" stroke="#777" stroke-width="0.6"/>
+<line x1="524.8" y1="457.2" x2="524.8" y2="534.0" stroke="#777" stroke-width="0.6"/>
+<line x1="524.8" y1="534.0" x2="550.4" y2="534.0" stroke="#777" stroke-width="0.6"/>
+<line x1="550.4" y1="534.0" x2="550.4" y2="457.2" stroke="#777" stroke-width="0.6"/>
+<line x1="550.4" y1="457.2" x2="601.6" y2="457.2" stroke="#777" stroke-width="0.6"/>
+<line x1="601.6" y1="457.2" x2="614.4" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="614.4" y1="457.2" x2="627.2" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="627.2" y1="457.2" x2="678.4" y2="457.2" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="678.4" y1="457.2" x2="691.2" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="691.2" y1="457.2" x2="704.0" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="704.0" y1="457.2" x2="755.2" y2="457.2" stroke="#777" stroke-width="0.6"/>
+<line x1="755.2" y1="457.2" x2="780.8" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="780.8" y1="457.2" x2="832.0" y2="457.2" stroke="#777" stroke-width="0.6"/>
+<line x1="832.0" y1="457.2" x2="857.6" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="857.6" y1="457.2" x2="908.8" y2="457.2" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="457.2" x2="908.8" y2="585.2" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="585.2" x2="780.8" y2="585.2" stroke="#777" stroke-width="0.6"/>
+<line x1="780.8" y1="585.2" x2="780.8" y2="534.0" stroke="#777" stroke-width="0.6"/>
+<line x1="780.8" y1="534.0" x2="857.6" y2="534.0" stroke="#777" stroke-width="0.6"/>
+<line x1="857.6" y1="534.0" x2="857.6" y2="508.4" stroke="#777" stroke-width="0.6"/>
+<line x1="857.6" y1="508.4" x2="755.2" y2="508.4" stroke="#777" stroke-width="0.6"/>
+<line x1="755.2" y1="508.4" x2="755.2" y2="764.4" stroke="#777" stroke-width="0.6"/>
+<line x1="755.2" y1="764.4" x2="780.8" y2="764.4" stroke="#777" stroke-width="0.6"/>
+<line x1="780.8" y1="764.4" x2="780.8" y2="610.8" stroke="#777" stroke-width="0.6"/>
+<line x1="704.0" y1="534.0" x2="704.0" y2="508.4" stroke="#777" stroke-width="0.6"/>
+<line x1="704.0" y1="508.4" x2="601.6" y2="508.4" stroke="#777" stroke-width="0.6"/>
+<line x1="601.6" y1="508.4" x2="601.6" y2="534.0" stroke="#777" stroke-width="0.6"/>
+<line x1="601.6" y1="534.0" x2="704.0" y2="534.0" stroke="#777" stroke-width="0.6"/>
+<line x1="480.0" y1="578.8" x2="518.4" y2="578.8" stroke="#777" stroke-width="0.6"/>
+<line x1="518.4" y1="578.8" x2="518.4" y2="540.4" stroke="#777" stroke-width="0.6"/>
+<line x1="518.4" y1="540.4" x2="480.0" y2="540.4" stroke="#777" stroke-width="0.6"/>
+<line x1="480.0" y1="540.4" x2="480.0" y2="578.8" stroke="#777" stroke-width="0.6"/>
+<line x1="556.8" y1="578.8" x2="595.2" y2="578.8" stroke="#777" stroke-width="0.6"/>
+<line x1="595.2" y1="578.8" x2="595.2" y2="540.4" stroke="#777" stroke-width="0.6"/>
+<line x1="595.2" y1="540.4" x2="556.8" y2="540.4" stroke="#777" stroke-width="0.6"/>
+<line x1="556.8" y1="540.4" x2="556.8" y2="578.8" stroke="#777" stroke-width="0.6"/>
+<line x1="710.4" y1="578.8" x2="748.8" y2="578.8" stroke="#777" stroke-width="0.6"/>
+<line x1="748.8" y1="578.8" x2="748.8" y2="540.4" stroke="#777" stroke-width="0.6"/>
+<line x1="748.8" y1="540.4" x2="710.4" y2="540.4" stroke="#777" stroke-width="0.6"/>
+<line x1="710.4" y1="540.4" x2="710.4" y2="578.8" stroke="#777" stroke-width="0.6"/>
+<line x1="710.4" y1="502.0" x2="748.8" y2="502.0" stroke="#777" stroke-width="0.6"/>
+<line x1="748.8" y1="502.0" x2="748.8" y2="463.6" stroke="#777" stroke-width="0.6"/>
+<line x1="748.8" y1="463.6" x2="710.4" y2="463.6" stroke="#777" stroke-width="0.6"/>
+<line x1="710.4" y1="463.6" x2="710.4" y2="502.0" stroke="#777" stroke-width="0.6"/>
+<line x1="787.2" y1="809.2" x2="825.6" y2="809.2" stroke="#777" stroke-width="0.6"/>
+<line x1="825.6" y1="809.2" x2="825.6" y2="770.8" stroke="#777" stroke-width="0.6"/>
+<line x1="825.6" y1="770.8" x2="787.2" y2="770.8" stroke="#777" stroke-width="0.6"/>
+<line x1="787.2" y1="770.8" x2="787.2" y2="809.2" stroke="#777" stroke-width="0.6"/>
+<line x1="864.0" y1="732.4" x2="902.4" y2="732.4" stroke="#777" stroke-width="0.6"/>
+<line x1="902.4" y1="732.4" x2="902.4" y2="694.0" stroke="#777" stroke-width="0.6"/>
+<line x1="902.4" y1="694.0" x2="864.0" y2="694.0" stroke="#777" stroke-width="0.6"/>
+<line x1="864.0" y1="694.0" x2="864.0" y2="732.4" stroke="#777" stroke-width="0.6"/>
+<line x1="864.0" y1="655.6" x2="902.4" y2="655.6" stroke="#777" stroke-width="0.6"/>
+<line x1="902.4" y1="655.6" x2="902.4" y2="617.2" stroke="#777" stroke-width="0.6"/>
+<line x1="902.4" y1="617.2" x2="864.0" y2="617.2" stroke="#777" stroke-width="0.6"/>
+<line x1="864.0" y1="617.2" x2="864.0" y2="655.6" stroke="#777" stroke-width="0.6"/>
+<line x1="640.0" y1="726.0" x2="742.4" y2="726.0" stroke="#777" stroke-width="0.6"/>
+<line x1="742.4" y1="726.0" x2="742.4" y2="623.6" stroke="#777" stroke-width="0.6"/>
+<line x1="742.4" y1="623.6" x2="640.0" y2="623.6" stroke="#777" stroke-width="0.6"/>
+<line x1="640.0" y1="623.6" x2="640.0" y2="726.0" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="687.6" x2="934.4" y2="687.6" stroke="#777" stroke-width="0.6"/>
+<line x1="934.4" y1="687.6" x2="934.4" y2="738.8" stroke="#777" stroke-width="0.6"/>
+<line x1="934.4" y1="738.8" x2="908.8" y2="738.8" stroke="#777" stroke-width="0.6"/>
+<line x1="934.4" y1="738.8" x2="934.4" y2="815.6" stroke="#777" stroke-width="0.6"/>
+<line x1="934.4" y1="815.6" x2="908.8" y2="815.6" stroke="#111" stroke-width="1.6"/>
+<line x1="908.8" y1="687.6" x2="908.8" y2="662.0" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="610.8" x2="908.8" y2="585.2" stroke="#777" stroke-width="0.6"/>
+<line x1="908.8" y1="457.2" x2="934.4" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="934.4" y1="457.2" x2="934.4" y2="687.6" stroke="#777" stroke-width="0.6"/>
+<line x1="704.0" y1="815.6" x2="678.4" y2="815.6" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="687.6" x2="473.6" y2="662.0" stroke="#111" stroke-width="1.6"/>
+<line x1="524.8" y1="457.2" x2="550.4" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1337.6" y1="790.0" x2="1313.6" y2="742.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1313.6" y1="742.0" x2="1385.6" y2="706.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1385.6" y1="706.0" x2="1373.6" y2="682.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1373.6" y1="682.0" x2="1301.6" y2="718.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1301.6" y1="718.0" x2="1277.6" y2="670.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1277.6" y1="670.0" x2="1169.6" y2="454.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1169.6" y1="454.0" x2="1181.6" y2="448.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1181.6" y1="448.0" x2="1205.6" y2="436.0" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="1205.6" y1="436.0" x2="1217.6" y2="430.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1217.6" y1="430.0" x2="1325.6" y2="646.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1325.6" y1="646.0" x2="1397.6" y2="610.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1397.6" y1="610.0" x2="1433.6" y2="682.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1433.6" y1="682.0" x2="1457.6" y2="670.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1457.6" y1="670.0" x2="1421.6" y2="598.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1421.6" y1="598.0" x2="1493.6" y2="562.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1493.6" y1="562.0" x2="1481.6" y2="538.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1481.6" y1="538.0" x2="1337.6" y2="610.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1337.6" y1="610.0" x2="1241.6" y2="418.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1241.6" y1="418.0" x2="1289.6" y2="394.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1289.6" y1="394.0" x2="1313.6" y2="382.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1313.6" y1="382.0" x2="1361.6" y2="358.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1361.6" y1="358.0" x2="1385.6" y2="346.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1385.6" y1="346.0" x2="1433.6" y2="322.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1433.6" y1="322.0" x2="1457.6" y2="310.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1457.6" y1="310.0" x2="1505.6" y2="286.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1505.6" y1="286.0" x2="1535.6" y2="346.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1535.6" y1="346.0" x2="1541.6" y2="358.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1541.6" y1="358.0" x2="1565.6" y2="406.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1565.6" y1="406.0" x2="1517.6" y2="430.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1517.6" y1="430.0" x2="1481.6" y2="358.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1481.6" y1="358.0" x2="1313.6" y2="442.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1313.6" y1="442.0" x2="1361.6" y2="538.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1361.6" y1="538.0" x2="1385.6" y2="526.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1385.6" y1="526.0" x2="1349.6" y2="454.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1349.6" y1="454.0" x2="1469.6" y2="394.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1469.6" y1="394.0" x2="1493.6" y2="442.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1493.6" y1="442.0" x2="1421.6" y2="478.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1421.6" y1="478.0" x2="1433.6" y2="502.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1433.6" y1="502.0" x2="1505.6" y2="466.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1505.6" y1="466.0" x2="1577.6" y2="610.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1577.6" y1="610.0" x2="1601.6" y2="598.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1601.6" y1="598.0" x2="1529.6" y2="454.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1529.6" y1="454.0" x2="1577.6" y2="430.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1577.6" y1="430.0" x2="1673.6" y2="622.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1673.6" y1="622.0" x2="1337.6" y2="790.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1529.6" y1="634.0" x2="1517.6" y2="610.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1517.6" y1="610.0" x2="1493.6" y2="622.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1493.6" y1="622.0" x2="1505.6" y2="646.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1505.6" y1="646.0" x2="1529.6" y2="634.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1307.6" y1="700.0" x2="1331.6" y2="688.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1331.6" y1="688.0" x2="1319.6" y2="664.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1319.6" y1="664.0" x2="1295.6" y2="676.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1295.6" y1="676.0" x2="1307.6" y2="700.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1415.6" y1="736.0" x2="1439.6" y2="724.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1439.6" y1="724.0" x2="1427.6" y2="700.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1427.6" y1="700.0" x2="1403.6" y2="712.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1403.6" y1="712.0" x2="1415.6" y2="736.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1523.6" y1="592.0" x2="1547.6" y2="580.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1547.6" y1="580.0" x2="1535.6" y2="556.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1535.6" y1="556.0" x2="1511.6" y2="568.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1511.6" y1="568.0" x2="1523.6" y2="592.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1415.6" y1="556.0" x2="1439.6" y2="544.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1439.6" y1="544.0" x2="1427.6" y2="520.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1427.6" y1="520.0" x2="1403.6" y2="532.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1403.6" y1="532.0" x2="1415.6" y2="556.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1523.6" y1="412.0" x2="1547.6" y2="400.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1547.6" y1="400.0" x2="1535.6" y2="376.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1535.6" y1="376.0" x2="1511.6" y2="388.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1511.6" y1="388.0" x2="1523.6" y2="412.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1253.6" y1="682.0" x2="1277.6" y2="670.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1301.6" y1="718.0" x2="1277.6" y2="730.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1277.6" y1="730.0" x2="1253.6" y2="682.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1337.6" y1="790.0" x2="1313.6" y2="802.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1313.6" y1="802.0" x2="1277.6" y2="730.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1301.6" y1="718.0" x2="1313.6" y2="742.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1253.6" y1="682.0" x2="1145.6" y2="466.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1145.6" y1="466.0" x2="1169.6" y2="454.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1217.6" y1="430.0" x2="1241.6" y2="418.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1565.6" y1="406.0" x2="1571.6" y2="418.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1571.6" y1="418.0" x2="1577.6" y2="430.0" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="431.6" x2="524.8" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="524.8" y1="431.6" x2="524.8" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="473.6" y1="457.2" x2="473.6" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="550.4" y1="431.6" x2="601.6" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="601.6" y1="431.6" x2="601.6" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="550.4" y1="457.2" x2="550.4" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="704.0" y1="431.6" x2="755.2" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="755.2" y1="431.6" x2="755.2" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="704.0" y1="457.2" x2="704.0" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="780.8" y1="431.6" x2="832.0" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="832.0" y1="431.6" x2="832.0" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="780.8" y1="457.2" x2="780.8" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="857.6" y1="431.6" x2="908.8" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="908.8" y1="431.6" x2="908.8" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="857.6" y1="457.2" x2="857.6" y2="431.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1229.6" y1="394.0" x2="1277.6" y2="370.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1277.6" y1="370.0" x2="1289.6" y2="394.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1241.6" y1="418.0" x2="1229.6" y2="394.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1301.6" y1="358.0" x2="1349.6" y2="334.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1349.6" y1="334.0" x2="1361.6" y2="358.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1313.6" y1="382.0" x2="1301.6" y2="358.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1373.6" y1="322.0" x2="1421.6" y2="298.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1421.6" y1="298.0" x2="1433.6" y2="322.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1385.6" y1="346.0" x2="1373.6" y2="322.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1445.6" y1="286.0" x2="1493.6" y2="262.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1493.6" y1="262.0" x2="1505.6" y2="286.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1457.6" y1="310.0" x2="1445.6" y2="286.0" stroke="#111" stroke-width="1.6"/>
+<line x1="678.4" y1="450.8" x2="627.2" y2="450.8" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="678.4" y1="450.8" x2="678.4" y2="457.2" stroke="#111" stroke-width="1.6"/>
+<line x1="627.2" y1="457.2" x2="627.2" y2="450.8" stroke="#111" stroke-width="1.6"/>
+<line x1="627.2" y1="399.6" x2="678.4" y2="399.6" stroke="#111" stroke-width="1.6"/>
+<line x1="678.4" y1="399.6" x2="678.4" y2="450.8" stroke="#111" stroke-width="1.6"/>
+<line x1="627.2" y1="450.8" x2="627.2" y2="399.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1199.6" y1="424.0" x2="1175.6" y2="436.0" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="1199.6" y1="424.0" x2="1205.6" y2="436.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1181.6" y1="448.0" x2="1175.6" y2="436.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1139.6" y1="394.0" x2="1187.6" y2="370.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1187.6" y1="370.0" x2="1211.6" y2="418.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1211.6" y1="418.0" x2="1199.6" y2="424.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1175.6" y1="436.0" x2="1163.6" y2="442.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1163.6" y1="442.0" x2="1139.6" y2="394.0" stroke="#111" stroke-width="1.6"/>
+<line x1="934.4" y1="457.2" x2="1145.6" y2="466.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1313.6" y1="802.0" x2="934.4" y2="815.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1168.8" y1="647.6" x2="1166.0" y2="626.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1166.0" y1="626.0" x2="1157.6" y2="606.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1144.4" y1="588.8" x2="1157.6" y2="606.0" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1127.2" y1="575.6" x2="1144.4" y2="588.8" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1107.2" y1="567.2" x2="1127.2" y2="575.6" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1085.6" y1="564.4" x2="1107.2" y2="567.2" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1064.0" y1="567.2" x2="1085.6" y2="564.4" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1044.0" y1="575.6" x2="1064.0" y2="567.2" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1026.8" y1="588.8" x2="1044.0" y2="575.6" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1013.6" y1="606.0" x2="1026.8" y2="588.8" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1005.2" y1="626.0" x2="1013.6" y2="606.0" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1002.4" y1="647.6" x2="1005.2" y2="626.0" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1005.2" y1="669.2" x2="1002.4" y2="647.6" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1013.6" y1="689.2" x2="1005.2" y2="669.2" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1026.8" y1="706.4" x2="1013.6" y2="689.2" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1044.0" y1="719.6" x2="1026.8" y2="706.4" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1064.0" y1="728.0" x2="1044.0" y2="719.6" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1085.6" y1="730.8" x2="1064.0" y2="728.0" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1107.2" y1="728.0" x2="1085.6" y2="730.8" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1127.2" y1="719.6" x2="1107.2" y2="728.0" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1144.4" y1="706.4" x2="1127.2" y2="719.6" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1157.6" y1="689.2" x2="1144.4" y2="706.4" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1166.0" y1="669.2" x2="1157.6" y2="689.2" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1168.8" y1="647.6" x2="1166.0" y2="669.2" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1124.0" y1="647.6" x2="1168.8" y2="647.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1124.0" y1="647.6" x2="1122.8" y2="637.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1122.8" y1="637.6" x2="1118.8" y2="628.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1157.6" y1="606.0" x2="1118.8" y2="628.4" stroke="#111" stroke-width="1.6" stroke-dasharray="4 2"><title>MIDBARS3</title></line>
+<line x1="1118.8" y1="666.8" x2="1157.6" y2="689.2" stroke="#777" stroke-width="0.6"/>
+<line x1="1118.8" y1="666.8" x2="1122.8" y2="657.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1122.8" y1="657.6" x2="1124.0" y2="647.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1104.8" y1="680.8" x2="1127.2" y2="719.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1104.8" y1="680.8" x2="1112.8" y2="674.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1112.8" y1="674.8" x2="1118.8" y2="666.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1085.6" y1="686.0" x2="1085.6" y2="730.8" stroke="#777" stroke-width="0.6"/>
+<line x1="1085.6" y1="686.0" x2="1095.6" y2="684.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1095.6" y1="684.8" x2="1104.8" y2="680.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1066.4" y1="680.8" x2="1044.0" y2="719.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1066.4" y1="680.8" x2="1075.6" y2="684.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1075.6" y1="684.8" x2="1085.6" y2="686.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1052.4" y1="666.8" x2="1013.6" y2="689.2" stroke="#777" stroke-width="0.6"/>
+<line x1="1052.4" y1="666.8" x2="1058.4" y2="674.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1058.4" y1="674.8" x2="1066.4" y2="680.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1047.2" y1="647.6" x2="1002.4" y2="647.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1047.2" y1="647.6" x2="1048.4" y2="657.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1048.4" y1="657.6" x2="1052.4" y2="666.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1052.4" y1="628.4" x2="1013.6" y2="606.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1052.4" y1="628.4" x2="1048.4" y2="637.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1048.4" y1="637.6" x2="1047.2" y2="647.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1066.4" y1="614.4" x2="1044.0" y2="575.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1066.4" y1="614.4" x2="1058.4" y2="620.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1058.4" y1="620.4" x2="1052.4" y2="628.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1085.6" y1="609.2" x2="1085.6" y2="564.4" stroke="#777" stroke-width="0.6"/>
+<line x1="1085.6" y1="609.2" x2="1075.6" y2="610.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1075.6" y1="610.4" x2="1066.4" y2="614.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1118.8" y1="628.4" x2="1112.8" y2="620.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1112.8" y1="620.4" x2="1104.8" y2="614.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1104.8" y1="614.4" x2="1095.6" y2="610.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1095.6" y1="610.4" x2="1085.6" y2="609.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1541.6" y1="358.0" x2="1553.6" y2="352.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1577.6" y1="400.0" x2="1553.6" y2="352.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1577.6" y1="400.0" x2="1565.6" y2="406.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1553.6" y1="352.0" x2="1587.2" y2="329.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1587.2" y1="329.6" x2="1610.0" y2="314.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1610.0" y1="314.4" x2="1641.2" y2="377.2" stroke="#d0201a" stroke-width="2.5"><title>action 2 tag 2</title></line>
+<line x1="1641.2" y1="377.2" x2="1620.0" y2="384.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1620.0" y1="384.8" x2="1577.6" y2="400.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1610.0" y1="314.4" x2="1605.2" y2="244.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1605.2" y1="244.8" x2="1627.2" y2="178.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1627.2" y1="178.4" x2="1672.8" y2="125.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1672.8" y1="125.6" x2="1735.6" y2="94.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1735.6" y1="94.4" x2="1805.2" y2="89.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1805.2" y1="89.6" x2="1871.6" y2="111.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1871.6" y1="111.6" x2="1924.4" y2="157.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1924.4" y1="157.2" x2="1928.4" y2="166.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1928.4" y1="166.0" x2="1951.2" y2="211.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1951.2" y1="211.6" x2="1955.6" y2="220.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1955.6" y1="220.0" x2="1960.4" y2="289.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1960.4" y1="289.6" x2="1938.4" y2="356.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1938.4" y1="356.0" x2="1892.8" y2="408.8" stroke="#777" stroke-width="0.6"/>
+<line x1="1892.8" y1="408.8" x2="1830.0" y2="440.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1830.0" y1="440.0" x2="1760.4" y2="444.8" stroke="#777" stroke-width="0.6"/>
+<line x1="1760.4" y1="444.8" x2="1694.0" y2="422.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1694.0" y1="422.8" x2="1641.2" y2="377.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1747.6" y1="294.8" x2="1760.8" y2="306.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1760.8" y1="306.0" x2="1777.2" y2="311.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1777.2" y1="311.6" x2="1794.8" y2="310.4" stroke="#777" stroke-width="0.6"/>
+<line x1="1794.8" y1="310.4" x2="1810.4" y2="302.4" stroke="#777" stroke-width="0.6"/>
+<line x1="1810.4" y1="302.4" x2="1821.6" y2="289.2" stroke="#777" stroke-width="0.6"/>
+<line x1="1821.6" y1="289.2" x2="1827.2" y2="272.8" stroke="#777" stroke-width="0.6"/>
+<line x1="1827.2" y1="272.8" x2="1826.0" y2="255.2" stroke="#777" stroke-width="0.6"/>
+<line x1="1826.0" y1="255.2" x2="1818.0" y2="239.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1818.0" y1="239.6" x2="1804.8" y2="228.4" stroke="#777" stroke-width="0.6"/>
+<line x1="1804.8" y1="228.4" x2="1788.4" y2="222.8" stroke="#777" stroke-width="0.6"/>
+<line x1="1788.4" y1="222.8" x2="1770.8" y2="224.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1770.8" y1="224.0" x2="1755.2" y2="232.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1755.2" y1="232.0" x2="1744.0" y2="245.2" stroke="#777" stroke-width="0.6"/>
+<line x1="1744.0" y1="245.2" x2="1738.4" y2="261.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1738.4" y1="261.6" x2="1739.6" y2="279.2" stroke="#777" stroke-width="0.6"/>
+<line x1="1739.6" y1="279.2" x2="1747.6" y2="294.8" stroke="#777" stroke-width="0.6"/>
+<line x1="1735.6" y1="94.4" x2="1735.2" y2="88.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1804.8" y1="83.2" x2="1735.2" y2="88.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1804.8" y1="83.2" x2="1805.2" y2="89.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1735.2" y1="88.0" x2="1732.0" y2="43.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1732.0" y1="43.2" x2="1801.6" y2="38.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1801.6" y1="38.4" x2="1804.8" y2="83.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1627.2" y1="178.4" x2="1622.4" y2="174.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1668.0" y1="121.6" x2="1622.4" y2="174.4" stroke="#777" stroke-width="0.6"/>
+<line x1="1668.0" y1="121.6" x2="1672.8" y2="125.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1622.4" y1="174.4" x2="1588.4" y2="144.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1588.4" y1="144.8" x2="1634.0" y2="92.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1634.0" y1="92.0" x2="1668.0" y2="121.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1830.0" y1="440.0" x2="1830.4" y2="446.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1760.8" y1="451.2" x2="1830.4" y2="446.4" stroke="#777" stroke-width="0.6"/>
+<line x1="1760.8" y1="451.2" x2="1760.4" y2="444.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1830.4" y1="446.4" x2="1833.6" y2="491.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1833.6" y1="491.2" x2="1764.0" y2="496.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1764.0" y1="496.0" x2="1760.8" y2="451.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1938.4" y1="356.0" x2="1943.2" y2="360.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1897.6" y1="412.8" x2="1943.2" y2="360.0" stroke="#777" stroke-width="0.6"/>
+<line x1="1897.6" y1="412.8" x2="1892.8" y2="408.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1943.2" y1="360.0" x2="1977.2" y2="389.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1977.2" y1="389.6" x2="1931.6" y2="442.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1931.6" y1="442.4" x2="1897.6" y2="412.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1928.4" y1="166.0" x2="1934.4" y2="163.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1934.4" y1="163.2" x2="1940.0" y2="174.4" stroke="#777" stroke-width="0.6"/>
+<line x1="1940.0" y1="174.4" x2="1951.2" y2="197.6" stroke="#777" stroke-width="0.6"/>
+<line x1="1951.2" y1="197.6" x2="1957.2" y2="208.8" stroke="#777" stroke-width="0.6"/>
+<line x1="1957.2" y1="208.8" x2="1951.2" y2="211.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1934.4" y1="163.2" x2="1940.0" y2="160.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1940.0" y1="160.0" x2="1962.8" y2="206.0" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="1962.8" y1="206.0" x2="1957.2" y2="208.8" stroke="#111" stroke-width="1.6"/>
+<line x1="1940.0" y1="160.0" x2="1945.6" y2="157.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1968.4" y1="203.2" x2="1945.6" y2="157.2" stroke="#d0201a" stroke-width="2.5"><title>action 1 tag 0</title></line>
+<line x1="1968.4" y1="203.2" x2="1962.8" y2="206.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1945.6" y1="157.2" x2="1951.6" y2="154.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1951.6" y1="154.4" x2="1974.4" y2="200.4" stroke="#777" stroke-width="0.6"/>
+<line x1="1974.4" y1="200.4" x2="1968.4" y2="203.2" stroke="#111" stroke-width="1.6"/>
+<line x1="1978.4" y1="208.8" x2="1974.4" y2="200.4" stroke="#111" stroke-width="1.6"/>
+<line x1="1951.6" y1="154.4" x2="1947.2" y2="146.0" stroke="#111" stroke-width="1.6"/>
+<line x1="1947.2" y1="146.0" x2="2010.4" y2="114.4" stroke="#111" stroke-width="1.6"/>
+<line x1="2010.4" y1="114.4" x2="2017.2" y2="128.8" stroke="#111" stroke-width="1.6"/>
+<line x1="2017.2" y1="128.8" x2="2020.0" y2="134.8" stroke="#111" stroke-width="1.6"/>
+<line x1="2020.0" y1="134.8" x2="2031.6" y2="157.6" stroke="#777" stroke-width="0.6"/>
+<line x1="2031.6" y1="157.6" x2="2034.4" y2="163.2" stroke="#111" stroke-width="1.6"/>
+<line x1="2034.4" y1="163.2" x2="2041.6" y2="177.6" stroke="#111" stroke-width="1.6"/>
+<line x1="2041.6" y1="177.6" x2="1978.4" y2="208.8" stroke="#111" stroke-width="1.6"/>
+<line x1="2020.0" y1="134.8" x2="2026.0" y2="131.6" stroke="#111" stroke-width="1.6"/>
+<line x1="2026.0" y1="131.6" x2="2037.2" y2="154.8" stroke="#d0201a" stroke-width="2.5"><title>action 11 tag 0</title></line>
+<line x1="2037.2" y1="154.8" x2="2031.6" y2="157.6" stroke="#111" stroke-width="1.6"/>
+<line x1="1620.0" y1="384.8" x2="1587.2" y2="329.6" stroke="#d0201a" stroke-width="2.5"><title>action 16 tag 1</title></line>
+<text x="64.0" y="578.8" font-size="9" text-anchor="middle" fill="#333">cistern_below -96</text>
+<text x="115.2" y="578.8" font-size="9" text-anchor="middle" fill="#333">cistern_foot -64</text>
+<text x="153.6" y="578.8" font-size="9" text-anchor="middle" fill="#333">cstair1 -48</text>
+<text x="179.2" y="578.8" font-size="9" text-anchor="middle" fill="#333">cstair2 -32</text>
+<text x="204.8" y="578.8" font-size="9" text-anchor="middle" fill="#333">cstair3 -16</text>
+<text x="332.8" y="578.8" font-size="9" text-anchor="middle" fill="#333">lodge 0</text>
+<text x="352.0" y="534.0" font-size="9" text-anchor="middle" fill="#333">lodge_desk 40</text>
+<text x="332.8" y="425.2" font-size="9" text-anchor="middle" fill="#333">lodge_secret 0</text>
+<text x="460.8" y="559.6" font-size="9" text-anchor="middle" fill="#333">lodge_window 64</text>
+<text x="688.0" y="620.4" font-size="9" text-anchor="middle" fill="#333">old_hall 0</text>
+<text x="921.6" y="713.2" font-size="9" text-anchor="middle" fill="#333">o_gap 0</text>
+<text x="921.6" y="777.2" font-size="9" text-anchor="middle" fill="#333">o_screen_s 72</text>
+<text x="921.6" y="572.4" font-size="9" text-anchor="middle" fill="#333">o_screen_n 72</text>
+<text x="614.4" y="700.4" font-size="9" text-anchor="middle" fill="#333">ostack1 72</text>
+<text x="828.8" y="607.6" font-size="9" text-anchor="middle" fill="#333">ostack2 72</text>
+<text x="854.4" y="716.4" font-size="9" text-anchor="middle" fill="#333">ostack3 72</text>
+<text x="512.0" y="674.8" font-size="9" text-anchor="middle" fill="#333">ostack4 72</text>
+<text x="537.6" y="495.6" font-size="9" text-anchor="middle" fill="#333">ostack5 72</text>
+<text x="652.8" y="521.2" font-size="9" text-anchor="middle" fill="#333">ostack6 72</text>
+<text x="1428.8" y="550.0" font-size="9" text-anchor="middle" fill="#333">wing 0</text>
+<text x="1277.6" y="700.0" font-size="9" text-anchor="middle" fill="#333">w_gap 0</text>
+<text x="1307.6" y="760.0" font-size="9" text-anchor="middle" fill="#333">w_screen_s 72</text>
+<text x="1211.6" y="568.0" font-size="9" text-anchor="middle" fill="#333">w_screen_n 72</text>
+<text x="1343.6" y="712.0" font-size="9" text-anchor="middle" fill="#333">wstack1 72</text>
+<text x="1511.6" y="628.0" font-size="9" text-anchor="middle" fill="#333">wstack2 72</text>
+<text x="1316.8" y="570.0" font-size="9" text-anchor="middle" fill="#333">wstack3 72</text>
+<text x="1457.6" y="484.0" font-size="9" text-anchor="middle" fill="#333">wstack4 72</text>
+<text x="499.2" y="559.6" font-size="9" text-anchor="middle" fill="#333">o_lamp_03 0</text>
+<text x="576.0" y="559.6" font-size="9" text-anchor="middle" fill="#333">o_lamp_13 0</text>
+<text x="729.6" y="559.6" font-size="9" text-anchor="middle" fill="#333">o_lamp_33 0</text>
+<text x="729.6" y="482.8" font-size="9" text-anchor="middle" fill="#333">o_lamp_34 0</text>
+<text x="806.4" y="790.0" font-size="9" text-anchor="middle" fill="#333">o_lamp_40 0</text>
+<text x="883.2" y="713.2" font-size="9" text-anchor="middle" fill="#333">o_gap_lamp 0</text>
+<text x="883.2" y="636.4" font-size="9" text-anchor="middle" fill="#333">o_lamp_52 0</text>
+<text x="691.2" y="674.8" font-size="9" text-anchor="middle" fill="#333">o_bay_lamp 0</text>
+<text x="1313.6" y="682.0" font-size="9" text-anchor="middle" fill="#333">w_lamp_01 0</text>
+<text x="1421.6" y="718.0" font-size="9" text-anchor="middle" fill="#333">w_lamp_10 0</text>
+<text x="1529.6" y="574.0" font-size="9" text-anchor="middle" fill="#333">w_lamp_31 0</text>
+<text x="1421.6" y="538.0" font-size="9" text-anchor="middle" fill="#333">w_lamp_22 0</text>
+<text x="1529.6" y="394.0" font-size="9" text-anchor="middle" fill="#333">w_goal_lamp 0</text>
+<text x="499.2" y="444.4" font-size="9" text-anchor="middle" fill="#333">o_window0 160</text>
+<text x="576.0" y="444.4" font-size="9" text-anchor="middle" fill="#333">o_window1 160</text>
+<text x="729.6" y="444.4" font-size="9" text-anchor="middle" fill="#333">o_window3 160</text>
+<text x="806.4" y="444.4" font-size="9" text-anchor="middle" fill="#333">o_window4 160</text>
+<text x="883.2" y="444.4" font-size="9" text-anchor="middle" fill="#333">o_window5 160</text>
+<text x="1259.6" y="394.0" font-size="9" text-anchor="middle" fill="#333">w_window1 160</text>
+<text x="1331.6" y="358.0" font-size="9" text-anchor="middle" fill="#333">w_window2 160</text>
+<text x="1403.6" y="322.0" font-size="9" text-anchor="middle" fill="#333">w_window3 160</text>
+<text x="1475.6" y="286.0" font-size="9" text-anchor="middle" fill="#333">w_window4 160</text>
+<text x="652.8" y="425.2" font-size="9" text-anchor="middle" fill="#333">old_secret 0</text>
+<text x="1175.6" y="406.0" font-size="9" text-anchor="middle" fill="#333">wing_secret 0</text>
+<text x="1161.6" y="614.0" font-size="9" text-anchor="middle" fill="#333">crossing -16</text>
+<text x="1143.8" y="626.8" font-size="9" text-anchor="middle" fill="#333">step0 -8</text>
+<text x="1143.8" y="668.4" font-size="9" text-anchor="middle" fill="#333">step1 8</text>
+<text x="1131.2" y="693.2" font-size="9" text-anchor="middle" fill="#333">step2 24</text>
+<text x="1106.4" y="705.8" font-size="9" text-anchor="middle" fill="#333">step3 40</text>
+<text x="1064.8" y="705.8" font-size="9" text-anchor="middle" fill="#333">step4 56</text>
+<text x="1040.0" y="693.2" font-size="9" text-anchor="middle" fill="#333">step5 72</text>
+<text x="1027.4" y="668.4" font-size="9" text-anchor="middle" fill="#333">step6 88</text>
+<text x="1027.4" y="626.8" font-size="9" text-anchor="middle" fill="#333">step7 104</text>
+<text x="1040.0" y="602.0" font-size="9" text-anchor="middle" fill="#333">step8 120</text>
+<text x="1064.8" y="589.4" font-size="9" text-anchor="middle" fill="#333">step9 136</text>
+<text x="1121.6" y="596.4" font-size="9" text-anchor="middle" fill="#333">tower_top 152</text>
+<text x="1559.6" y="379.0" font-size="9" text-anchor="middle" fill="#333">d_grille 0 t1</text>
+<text x="1597.4" y="357.2" font-size="9" text-anchor="middle" fill="#333">arch 0</text>
+<text x="1794.0" y="224.0" font-size="9" text-anchor="middle" fill="#333">rotunda -24</text>
+<text x="1782.8" y="267.2" font-size="9" text-anchor="middle" fill="#333">desk 16</text>
+<text x="1768.4" y="63.2" font-size="9" text-anchor="middle" fill="#333">closet_n1 -24</text>
+<text x="1628.2" y="133.2" font-size="9" text-anchor="middle" fill="#333">closet_n2 -24</text>
+<text x="1797.2" y="471.2" font-size="9" text-anchor="middle" fill="#333">closet_s1 -24</text>
+<text x="1937.4" y="401.2" font-size="9" text-anchor="middle" fill="#333">closet_s2 -24</text>
+<text x="1942.8" y="187.4" font-size="9" text-anchor="middle" fill="#333">ex_lintel -24</text>
+<text x="1948.6" y="184.4" font-size="9" text-anchor="middle" fill="#333">ex_alcove -24</text>
+<text x="1960.0" y="178.8" font-size="9" text-anchor="middle" fill="#333">ex_far -24</text>
+<text x="1994.4" y="161.6" font-size="9" text-anchor="middle" fill="#333">exit_room -24</text>
+<circle cx="256.0" cy="559.6" r="7.4" fill="#1a9e3a"/>
+<circle cx="256.0" cy="598.0" r="7.4" fill="#1a9e3a"/>
+<circle cx="256.0" cy="521.2" r="7.4" fill="#1a9e3a"/>
+<circle cx="281.6" cy="559.6" r="7.4" fill="#1a9e3a"/>
+<circle cx="352.0" cy="578.8" r="2.5" fill="#1f6fd0"/>
+<circle cx="384.0" cy="578.8" r="2.5" fill="#1f6fd0"/>
+<circle cx="332.8" cy="425.2" r="2.5" fill="#1f6fd0"/>
+<circle cx="499.2" cy="559.6" r="8.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3004 skills emha</title></circle>
+<circle cx="576.0" cy="482.8" r="8.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3001 skills emha</title></circle>
+<circle cx="640.0" cy="489.2" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mha</title></circle>
+<circle cx="729.6" cy="559.6" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 9 skills mha</title></circle>
+<circle cx="499.2" cy="482.8" r="2.5" fill="#1f6fd0"/>
+<circle cx="499.2" cy="713.2" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mha</title></circle>
+<circle cx="652.8" cy="790.0" r="1.8" fill="#888"/>
+<circle cx="652.8" cy="774.0" r="2.5" fill="#1f6fd0"/>
+<circle cx="665.6" cy="649.2" r="12.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3002 skills emha</title></circle>
+<circle cx="643.2" cy="722.8" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mha</title></circle>
+<circle cx="739.2" cy="722.8" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mha</title></circle>
+<circle cx="806.4" cy="559.6" r="2.5" fill="#1f6fd0"/>
+<circle cx="806.4" cy="546.8" r="2.5" fill="#1f6fd0"/>
+<circle cx="883.2" cy="559.6" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3004 skills mha</title></circle>
+<circle cx="806.4" cy="482.8" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mh</title></circle>
+<circle cx="876.8" cy="636.4" r="12.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3002 skills emh</title></circle>
+<circle cx="892.8" cy="626.8" r="2.5" fill="#1f6fd0"/>
+<circle cx="793.6" cy="790.0" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3004 skills mha</title></circle>
+<circle cx="819.2" cy="790.0" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3004 skills mha</title></circle>
+<circle cx="883.2" cy="713.2" r="2.5" fill="#1f6fd0"/>
+<circle cx="883.2" cy="700.4" r="2.5" fill="#1f6fd0"/>
+<circle cx="652.8" cy="425.2" r="2.5" fill="#1f6fd0"/>
+<circle cx="993.6" cy="771.6" r="12.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3002 skills emha</title></circle>
+<circle cx="1177.6" cy="751.6" r="12.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3002 skills mha</title></circle>
+<circle cx="977.6" cy="511.6" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mh</title></circle>
+<circle cx="1193.6" cy="559.6" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills h</title></circle>
+<circle cx="1188.0" cy="629.6" r="2.5" fill="#1f6fd0"/>
+<circle cx="1188.0" cy="655.6" r="2.5" fill="#1f6fd0"/>
+<circle cx="1116.0" cy="594.8" r="2.5" fill="#1f6fd0"/>
+<circle cx="1349.6" cy="754.0" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mh</title></circle>
+<circle cx="1421.6" cy="718.0" r="12.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 58 skills emha</title></circle>
+<circle cx="1457.6" cy="610.0" r="12.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3002 skills emha</title></circle>
+<circle cx="1565.6" cy="646.0" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mh</title></circle>
+<circle cx="1241.6" cy="538.0" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3001 skills mha</title></circle>
+<circle cx="1200.8" cy="480.4" r="2.5" fill="#1f6fd0"/>
+<circle cx="1220.0" cy="470.8" r="2.5" fill="#1f6fd0"/>
+<circle cx="1191.2" cy="461.2" r="2.5" fill="#1f6fd0"/>
+<circle cx="1210.4" cy="451.6" r="2.5" fill="#1f6fd0"/>
+<circle cx="1421.6" cy="538.0" r="12.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 58 skills emha</title></circle>
+<circle cx="1457.6" cy="430.0" r="2.5" fill="#1f6fd0"/>
+<circle cx="1277.6" cy="430.0" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 3004 skills mha</title></circle>
+<circle cx="1570.4" cy="475.6" r="2.5" fill="#1f6fd0"/>
+<circle cx="1560.8" cy="456.4" r="2.5" fill="#1f6fd0"/>
+<circle cx="1529.6" cy="394.0" r="8.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 9 skills mha</title></circle>
+<circle cx="1544.0" cy="398.8" r="2.5" fill="#1f6fd0"/>
+<circle cx="1534.4" cy="379.6" r="2.5" fill="#1f6fd0"/>
+<circle cx="1175.6" cy="406.0" r="2.5" fill="#1f6fd0"/>
+<circle cx="1181.6" cy="388.0" r="2.5" fill="#1f6fd0"/>
+<circle cx="1846.8" cy="235.2" r="9.6" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 69 skills mha</title></circle>
+<circle cx="1846.8" cy="215.6" r="8.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3001 skills ea</title></circle>
+<circle cx="1865.6" cy="247.6" r="8.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3001 skills ea</title></circle>
+<circle cx="1768.4" cy="63.6" r="12.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3002 skills emh</title></circle>
+<circle cx="1626.0" cy="130.8" r="12.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 58 skills mh</title></circle>
+<circle cx="1797.2" cy="470.8" r="12.0" fill="#e03030" fill-opacity="0.75" stroke="#900" stroke-width="0.8"><title>monster 3002 skills emh</title></circle>
+<circle cx="1939.6" cy="403.6" r="12.0" fill="#e03030" fill-opacity="0.25" stroke="#900" stroke-width="0.8" stroke-dasharray="2,1.5"><title>monster 58 skills mh</title></circle>
+<text x="8" y="880" font-size="11" fill="#222">levels.archive_stacks (MAP02): grey = floor height (lighter is higher), brown = door, yellow = lift, purple = secret, green = liquid, red line = special, dashed = bars/fence; red circles = monsters (faint/dashed = not on easy), blue dots = pickups, green = start</text>
+</svg>
