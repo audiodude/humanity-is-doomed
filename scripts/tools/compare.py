@@ -2,7 +2,7 @@
 by the rubric in docs/explore-rubric.md.
 
     uv run --with vizdoom scripts/tools/compare.py PLAY_DIR [--seeds 1,2,3] [--choice M:SS-M:SS ...]
-    uv run --with vizdoom scripts/tools/compare.py --pool [--commit HASH[,HASH...]]
+    uv run --with vizdoom scripts/tools/compare.py --pool [--commit HASH[,HASH...]] [--seeds 1,2,3]
 
 It runs --explore on the play's own copy of the WAD for each seed, then plays
 every demo back (the person's and each seed's) through the --play report's
@@ -10,7 +10,10 @@ bookkeeping, so a milestone means the same thing on both sides, and scores
 them. It writes compare-<commit>/ in the play folder: each seed's explore
 report, report.txt (milestone times, the scores, the verdict, and the
 mismatches to give a cause code) and scores.json; a blind play's first score
-also goes in its meta.json ("first"). --choice takes an H-choice detour's time
+also goes in its meta.json ("first"). Seeds other than 1, 2, 3 go in
+compare-<commit>-seeds-4-5-6/ (for those seeds), and never make a first
+score: a check that the scores don't hang on the seeds tuned with.
+--choice takes an H-choice detour's time
 out of the person's run. --pool reports the gates of docs/explorer-plan.md
 over the blind plays, with 95% ranges, and adds up their cause codes
 (codes.json) by stall time.
@@ -383,7 +386,13 @@ def gate(name, scores, maps, lost, recall, precision):
     return ok
 
 
-def pool(commits):
+def seeds_tail(seeds):
+    """The compare folder's name after the commit, for seeds "1,2,3" or others."""
+    s = [int(x) for x in seeds.split(",")]
+    return "" if s == [1, 2, 3] else "-seeds-" + "-".join(map(str, s))
+
+
+def pool(commits, tail=""):
     """The plan's gates (docs/explorer-plan.md) over the blind plays: each
     play's meta.json has its number in the pool ("pool"), its "source" and
     its "first" score (the scores compare.py gave it the first time, before
@@ -402,12 +411,12 @@ def pool(commits):
         if "pool" not in meta or meta.get("spoiled"):
             continue
         folder = os.path.dirname(path)
-        at = next((c for c in commits if os.path.exists(os.path.join(folder, f"compare-{c}", "scores.json"))), None)
+        at = next((c for c in commits if os.path.exists(os.path.join(folder, f"compare-{c}{tail}", "scores.json"))), None)
         sc = codes = None
         if at:
-            with open(os.path.join(folder, f"compare-{at}", "scores.json")) as f:
+            with open(os.path.join(folder, f"compare-{at}{tail}", "scores.json")) as f:
                 sc = json.load(f)
-            cp = os.path.join(folder, f"compare-{at}", "codes.json")
+            cp = os.path.join(folder, f"compare-{at}{tail}", "codes.json")
             if os.path.exists(cp):
                 with open(cp) as f:
                     codes = json.load(f)
@@ -476,7 +485,7 @@ def main():
     args = p.parse_args()
     at = commit()
     if args.pool:
-        return pool(args.commit.split(",") if args.commit else [at, *SAME_EXPLORER])
+        return pool(args.commit.split(",") if args.commit else [at, *SAME_EXPLORER], seeds_tail(args.seeds))
     if not args.play:
         p.error("give a --play folder, or --pool")
     folder = os.path.abspath(args.play)
@@ -489,7 +498,7 @@ def main():
     args.choice = args.choice or meta.get("choice", [])   # detours timed by play_queue.py
     choice = [tuple(tics(c) for c in span.split("-")) for span in args.choice]
     iwad = meta["iwad"] if os.path.exists(meta["iwad"]) else args.iwad
-    out = os.path.join(folder, f"compare-{at}")
+    out = os.path.join(folder, f"compare-{at}{seeds_tail(args.seeds)}")
     os.makedirs(out, exist_ok=True)
     print(f"exploring seeds {', '.join(map(str, seeds))} and playing the demos back ...", flush=True)
     spawn = multiprocessing.get_context("spawn")
@@ -521,7 +530,7 @@ def main():
                   lures=len(sc["lures"]), traps=len(sc["traps"]))
     with open(os.path.join(out, "scores.json"), "w") as f:
         json.dump(scores, f, indent=1)
-    if "pool" in meta and "first" not in meta:
+    if "pool" in meta and "first" not in meta and seeds == [1, 2, 3]:
         # A blind play's first score is out of sample: nobody has tuned on it yet.
         meta["first"] = {k: scores[k] for k in ("commit", "rubric", "S3", "S5", "verdict")}
         with open(os.path.join(folder, "meta.json"), "w") as f:

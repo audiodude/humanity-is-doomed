@@ -83,7 +83,7 @@ tr '\t' '\n' < jobs.tsv | xargs -d '\n' -n 3 -P PARALLEL bash -c 'job "$@"' _
 # and bringing them back would undo whatever changed locally meanwhile
 tar -czf out.tgz results -C ~/.local/share/playtest \
   $(cd ~/.local/share/playtest && for c in $(cat ~/batch/commits.txt); do
-      find plays -path "*/compare-$c/scores.json" -newer ~/batch/jobs.tsv -printf '%h\n'; done) \
+      find plays \( -path "*/compare-$c/scores.json" -o -path "*/compare-$c-seeds-*/scores.json" \) -newer ~/batch/jobs.tsv -printf '%h\n'; done) \
   $(cd ~/.local/share/playtest && ls plays/*/meta.json 2>/dev/null)
 touch DONE
 """
@@ -240,7 +240,7 @@ def upload(d, state, args):
     doom, doom2 = env_iwads()
     shutil.copy(doom, os.path.join(up, "DOOM.WAD"))
     shutil.copy(doom2, os.path.join(up, "DOOM2.WAD"))
-    if args.rescore or args.plays or args.videos:
+    if args.rescore or args.plays or args.videos or any("$PLAYS" in j[2] for j in state["jobs"]):
         with tarfile.open(os.path.join(up, "plays.tar"), "w") as t:
             t.add(PLAYS, arcname="plays")
     with open(os.path.join(up, "jobs.tsv"), "w") as f:
