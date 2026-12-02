@@ -1,6 +1,6 @@
 """playtest.py --play: you play a map, and get the explorer's report on your play.
 
-    uv run --with vizdoom scripts/tools/playtest.py WAD... MAP --play [--monsters] [--skill N]
+    uv run --with vizdoom scripts/tools/playtest.py WAD... MAP --play [--monsters | --buddha] [--skill N]
     uv run --with vizdoom scripts/tools/playtest.py LEVEL --play
     uv run --with vizdoom scripts/tools/playtest.py --play --recording DIR    # the report again
     uv run --with vizdoom scripts/tools/play_queue.py                        # play a queue of maps back to back
@@ -16,7 +16,9 @@ more keys:
 
 Closing the window instead may lose the recording. By default the monsters
 are removed and god mode is on, as the explorer plays, so the play measures
-finding the way; --monsters keeps them (and drops god mode).
+finding the way; --monsters keeps them (and drops god mode), and --buddha
+keeps them in buddha mode: you can't die, your health stops at 1, and the
+report marks each time it hit 1 ("down": a death without buddha).
 
 Each play gets a folder in ~/.local/share/playtest/plays/ with the demo
 (play.lmp), a copy of every PWAD it loaded (a demo only plays back right on
@@ -68,7 +70,7 @@ def run(args, vzd):
             name = f"{k}-{name}"
         shutil.copy2(w, os.path.join(folder, name))
         wads.append(name)
-    meta = dict(map=args.map.upper(), skill=args.skill, seed=args.seed, monsters=args.monsters,
+    meta = dict(map=args.map.upper(), skill=args.skill, seed=args.seed, monsters=args.monsters, buddha=args.buddha,
                 iwad=os.path.abspath(args.iwad), wads=wads, sources=[os.path.abspath(w) for w in args.wad],
                 module=args.module, wad_hash=pt.wad_hash(args.wad), played=time.strftime("%Y-%m-%d %H:%M:%S"))
     with open(os.path.join(folder, "meta.json"), "w") as f:
@@ -103,8 +105,10 @@ def play(args, vzd, geo, demo):
     g.new_episode(part)
     if not args.monsters:
         g.send_game_command("god")
+    elif args.buddha:
+        g.send_game_command("buddha")   # (a cheat: the demo records it)
     lost, stop = r.buttons.index("RELOAD"), r.buttons.index("ZOOM")
-    print(f"playing {args.map.upper()}{'' if args.monsters else ' (no monsters, god mode)'}: "
+    print(f"playing {args.map.upper()}{' (buddha mode)' if args.buddha else '' if args.monsters else ' (no monsters, god mode)'}: "
           "L = I'm lost, K = stop; it stops itself at 15:00", flush=True)
     marks, held, ended = 0, False, "closed"
     try:
@@ -166,7 +170,7 @@ class Observer(Explorer):
         """Play the demo back to the end; the reason it ended, or None for the exit."""
         g = self.game
         lost, stop = self.buttons.index("RELOAD"), self.buttons.index("ZOOM")
-        held = False
+        held, down = False, False
         self.say(f"PLAY {self.args.map.upper()} skill {self.args.skill}: a person's play, played back")
         while not g.is_episode_finished():
             g.advance_action()
@@ -178,8 +182,14 @@ class Observer(Explorer):
             if a[stop]:
                 self.tics -= 1
                 return "you stopped (K)"
-            if g.is_player_dead():
+            # (a demo plays a tic or two past its end, where a monster play can
+            # show the player dead: only a play that ended in death died)
+            if g.is_player_dead() and self.ended in (None, "died"):
                 return "you died"
+            if getattr(self.args, "buddha", False):
+                if self.var("HEALTH") == 1 and not down:
+                    self.note("down", "your health hit 1: a death without buddha")
+                down = self.var("HEALTH") == 1
             try:
                 self.watch()
             except Teleported:
@@ -231,7 +241,8 @@ def report(vzd, folder, iwad=None):
         meta = json.load(f)
     wads = [os.path.join(folder, w) for w in meta["wads"]]
     args = SimpleNamespace(
-        map=meta["map"], skill=meta["skill"], seed=meta["seed"], monsters=meta["monsters"], wad=wads,
+        map=meta["map"], skill=meta["skill"], seed=meta["seed"], monsters=meta["monsters"],
+        buddha=meta.get("buddha", False), wad=wads,
         iwad=meta["iwad"] if os.path.exists(meta["iwad"]) else iwad, module=meta.get("module"),
         replaying=os.path.join(folder, "play.lmp"), play=False, recording=None, fight=False, explore=False,
         watch=False, shots=os.path.join("/tmp", "playtest-shots", meta["map"]), max_time=10 ** 6)

@@ -14,7 +14,10 @@ also goes in its meta.json ("first"). Seeds other than 1, 2, 3 go in
 compare-<commit>-seeds-4-5-6/ (for those seeds), and never make a first
 score: a check that the scores don't hang on the seeds tuned with.
 --choice takes an H-choice detour's time
-out of the person's run. --pool reports the gates of docs/explorer-plan.md
+out of the person's run. A play with monsters (--monsters or --buddha, as
+doom-test asks for) is compared the same way, for a map review; its stalls
+can be fights as well as searching, and the rubric's blind pool takes plays
+with none. --pool reports the gates of docs/explorer-plan.md
 over the blind plays, with 95% ranges, and adds up their cause codes
 (codes.json) by stall time.
 """
@@ -96,7 +99,8 @@ def trace(folder, demo, seed, bot, ended, iwad):
     wads = [os.path.join(folder, w) for w in meta["wads"]]
     args = SimpleNamespace(
         map=meta["map"], skill=meta["skill"], seed=seed, wad=wads, module=None,
-        monsters=bot,   # a seed's demo kills its own monsters, so it plays back with them, as recorded
+        monsters=bot or meta["monsters"],   # a seed's demo kills its own monsters, so it plays back with them, as recorded
+        buddha=not bot and meta.get("buddha", False),
         iwad=meta["iwad"] if os.path.exists(meta["iwad"]) else iwad, replaying=demo, play=False,
         recording=None, fight=False, explore=False, watch=False,
         shots=os.path.join("/tmp", "playtest-shots", meta["map"]), max_time=10 ** 6)
@@ -497,8 +501,8 @@ def main():
     folder = os.path.abspath(args.play)
     with open(os.path.join(folder, "meta.json")) as f:
         meta = json.load(f)
-    if meta.get("monsters"):
-        print("this play kept the monsters; the rubric scores plays with none (the default --play)")
+    if meta.get("monsters") and "pool" in meta:
+        print("this blind play kept the monsters; the rubric's pool takes plays with none (the default --play)")
         return 2
     seeds = [int(s) for s in args.seeds.split(",")]
     args.choice = args.choice or meta.get("choice", [])   # detours timed by play_queue.py

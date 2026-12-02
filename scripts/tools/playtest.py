@@ -5,7 +5,7 @@
     uv run --with vizdoom scripts/tools/playtest.py LEVEL --fight [--seed N] [--watch]
     uv run --with vizdoom scripts/tools/playtest.py LEVEL --explore [--seed N] [--watch]
     uv run --with vizdoom scripts/tools/playtest.py LEVEL --replay [--explore] [--video FILE.mp4 [--hd]]
-    uv run --with vizdoom scripts/tools/playtest.py LEVEL --play [--monsters]   # you play; then a report
+    uv run --with vizdoom scripts/tools/playtest.py LEVEL --play [--monsters | --buddha]   # you play; then a report
     uv run --with vizdoom scripts/tools/playtest.py --play --recording DIR       # a play's report again
     python3 scripts/tools/playtest.py LEVEL --describe     # start, keys, special lines (no ViZDoom needed)
 
@@ -1768,6 +1768,8 @@ def main():
     p.add_argument("--play", action="store_true", help="you play the map (L: I'm lost, K: stop); then the explorer's "
                    "report on your play (scripts/tools/play.py)")
     p.add_argument("--monsters", action="store_true", help="with --play: keep the monsters (default: none, god mode)")
+    p.add_argument("--buddha", action="store_true", help="with --play: keep the monsters, in buddha mode (you can't "
+                   "die: health stops at 1; the report marks each time)")
     p.add_argument("--no-report", action="store_true", help="with --play: just record the play; make its report later "
                    "with --play --recording DIR")
     p.add_argument("--watch", action="store_true", help="show the game in a window, at normal speed")
@@ -1784,6 +1786,8 @@ def main():
         p.error("no IWAD: set DOOM2_WAD in .env (see .env.example) or pass --iwad")
     pos = args.wad
     args.module = None
+    if args.buddha:
+        args.monsters = True
     if args.play and args.recording:
         sys.exit(run(args))   # everything else is in the play's folder
     if not pos:

@@ -81,13 +81,13 @@ Done when all three seeds have been run and read, every death cluster and skippe
 
 ## 6. Explore runs and the user's play
 
-The explorer (`--explore`) finds its own way knowing only what it has seen, with monsters removed and god mode on, so it measures finding the way, not fighting. Its stalls are **hints**: against the user's blind plays it predicted about half the places they got lost, and about two in three of its recurring stalls were places they stalled too ([docs/explorer-plan.md](../../../docs/explorer-plan.md)). The user plays every map. Their play says where a player gets lost; the seeds say which of their **spots** other players likely share, and where else to look.
+The explorer (`--explore`) finds its own way knowing only what it has seen, with monsters removed and god mode on, so it measures finding the way, not fighting. Its stalls are **hints**: on the user's blind plays (without monsters) it predicted about half the places they got lost, and about two in three of its recurring stalls were places they stalled too ([docs/explorer-plan.md](../../../docs/explorer-plan.md)). The user plays every map, with monsters, for a real feel of it. Their play says where a player got lost; the seeds say which of those **spots** other players likely share, and where else to look.
 
-1. **Their play first,** before they see any explore output, so the bot's stalls don't steer it. Ask for it in a bold block and wait until they say they've played:
+1. **Their play first,** before they see any explore output, so the bot's stalls don't steer it. Ask as soon as the wiring run passes, so they play while the other sections run, in a bold block, and wait until they say they've played:
 
-   **Play the map, pressing L whenever you feel lost and K to stop: `uv run --with vizdoom scripts/tools/playtest.py <module> --play`**
+   **Play the map, pressing L whenever you feel lost and K to stop: `uv run --with vizdoom scripts/tools/playtest.py <module> --play --buddha` (monsters on, and you can't die; `--monsters` instead for real deaths)**
 
-   The play is the newest folder in `~/.local/share/playtest/plays/` whose `meta.json` has `"module": "<module>"`. Only a play with no monsters (the default) is compared.
+   The play is the newest folder in `~/.local/share/playtest/plays/` whose `meta.json` has `"module": "<module>"`. Its `report.txt` is their timeline; with `--buddha`, each `down` line is where their health hit 1, a death in a real play.
 
 2. **Compare.** It runs seeds 1, 2 and 3 on the play's copy of the map and writes `compare-<commit>/` into the play folder: each seed's explore report (`seedN.txt`) and `report.txt`.
 
@@ -97,19 +97,21 @@ The explorer (`--explore`) finds its own way knowing only what it has seen, with
 
    Read each seed's report: the timeline (keys, switches with what they moved, doors, exit; also `teleport`, `lift`, `shot`, `switch ... again`, `search` and `found`, which aren't progress), walked distance against the critical path, how much of the map it saw, and the longest stretches with no key, switch, locked door or exit, with the sectors it spent them in. A stretch in the same sectors on every seed is a recurring stall, and its usual causes are a way on out of sight, a switch whose effect is far off and unseen, or a goal that looks reachable and isn't. A `search` inside it means the bot ran out of ideas and started pressing walls; a `found` there is a secret door or hidden switch the route depends on. A stretch on one seed only is the seed's order. `NO EXIT ... nothing left it knows to try` on a map without a `bossaction` gate means the way on needs something the explorer can't find (a running jump, a gun line or barrel with no switch texture, a timed door or lift it's too slow for) or a bot weakness.
 
-3. **Sort the spots** in `report.txt`:
-   - **Shared** ("where you and the seeds agree"): a lost stretch or stall of theirs that two or more seeds stalled in, in the same phase and place. The strongest sign: most players search there.
-   - **Theirs only**: their lost stretches and stalls the seeds missed, and lures (30 s or more where no seed went). They happened to a player; the seeds' silence says nothing about the map.
+3. **Sort the spots** in `report.txt`. With monsters, a stretch with no progress is often a fight; an L press is the user saying they were lost.
+   - **Shared** ("where you and the seeds agree"): a lost stretch or stall of theirs that two or more seeds stalled in, in the same phase and place. The seeds don't fight, so a shared stall is searching too. The strongest sign: most players search there.
+   - **Theirs only**: their lost stretches the seeds missed, and lures (30 s or more where no seed went). They happened to a player; the seeds' silence says nothing about the map. Their stalls with no L press that the seeds missed are usually fights.
    - **Bot only**: recurring stalls they didn't have, and bot traps. Render the seed's run from the play's copy of the map (its recording is filed under that path: `uv run -q --with vizdoom scripts/tools/playtest.py <folder>/<WAD in meta.json "wads"> <MAP> --replay --explore --seed N --video /tmp/<module>-explore-N.mp4`, then frames with `ffmpeg -ss M:SS`) and call each **map** (another player could stall there) or **bot** (a weak spot in the explorer).
 
-   When `report.txt` and the seeds' timelines don't make a shared or theirs-only spot's cause plain, ask the user what they were looking for there, all such spots in one form.
+   When the report and the seeds' timelines don't make a spot's cause plain (a stall that may be a fight or a search, a lost stretch with no clear way on), ask the user what they were doing there, all such spots in one form.
+
+4. **Their downs** (and deaths, on a `--monsters` play) are a real player's, where the fight bot is a weaker one: set them beside section 5's death clusters and revisit those map/bot calls with them. A down where the fight bot never died is still a place to look at.
 
 A spot is a description, not a defect. Some searching is part of DOOM, and side areas and lures that pull players off the route add fun and dimension; a map with no wrong turns is one strangely shaped corridor. Report each spot with its likely cause and leave the call to the designer. Change the map only when the spot is unintended *and* unfair: the way on gives no cue at all, a switch's effect can't be seen or heard, or a goal looks reachable and isn't. Then the fix is a cue (a window or sightline onto what a switch moves, light or a texture on the way on, the key or exit visible from where the player stalls), not a shorter or more linear map. After a fix, run `--explore` on seeds 1, 2 and 3 on the module again; the user's next play is the real check.
 
 If the user can't play yet, run `--explore` on seeds 1, 2 and 3 in parallel (`uv run -q --with vizdoom scripts/tools/playtest.py <module> --explore --seed N`), read them as in step 2, keep their recurring stalls for after the play, and report the play as the step left.
 
-Done when their play is compared, every shared and theirs-only spot is written into the doc's Targets section as intended (and why) or fixed with a cue, and every bot-only stall has a map or bot call from its rendered run.
+Done when their play is compared, every shared and theirs-only spot is written into the doc's Targets section as intended (and why) or fixed with a cue, every bot-only stall has a map or bot call from its rendered run, and their downs are weighed in section 5's calls.
 
 ## 7. Report
 
-The wiring result (checks, fails), the curve's low points (lowest detour ratio and the leg, any leg short on the thorough curve, health at the exit) and every static warning with its fix or reason, each seed's totals (kills, deaths by label, skipped steps, ammo left), the death clusters with their map/bot call, each explore seed's exit time and walked/critical-path ratio, the spots (shared, theirs only, bot only) each with its call, the doc targets the map misses, and what a human should look at in dsda-doom: vanilla rendering, and whether it's fun, which none of this measures.
+The wiring result (checks, fails), the curve's low points (lowest detour ratio and the leg, any leg short on the thorough curve, health at the exit) and every static warning with its fix or reason, each seed's totals (kills, deaths by label, skipped steps, ammo left), the death clusters with their map/bot call, the user's downs, each explore seed's exit time and walked/critical-path ratio, the spots (shared, theirs only, bot only) each with its call, the doc targets the map misses, and what a human should look at in dsda-doom: vanilla rendering, and whether it's fun, which none of this measures.
