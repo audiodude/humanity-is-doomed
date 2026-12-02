@@ -18,7 +18,8 @@ by walking distance over floor it has seen:
     works when shot (a gun-activated line with a switch texture) it shoots
     ("shot" in the report)
   - a door it hasn't opened, if it has the key (a locked one a third: having
-    the key, that door is what it's after)
+    the key, that door is what it's after); one that didn't open when it used
+    it (bars in front of it) it tries again a minute later
   - a shut door with no use action (it has a door's texture, and a
     walk-over line in front of it opens it): it walks up to it and uses it,
     once for each door and room it's in (the door's or a post's other faces
@@ -44,6 +45,9 @@ through it, using it, as through any door.
 It knows floors and ceilings only as it last saw them, or heard them move
 within HEAR: a door a switch opened out of its sight is shut to it until it
 sees it open, as for a player (lifts excepted: it rides those as they are).
+When a switch it used moved nothing it saw or heard, it goes back to look
+again at the shut places it has seen (doors with no use action, bars),
+nearest first, as a player does: what the switch opened may be one of them.
 
 With no edge left, it goes and looks round beside walls it has seen the floor
 up to but never the face of (seen from afar at a slant: a switch in a niche),
@@ -154,7 +158,7 @@ STALL = 30 * 35        # a stretch this long with no progress is reported
 RETRY = 60 * 35        # tics before a key or switch it gave up on is tried again
 MOVES = 10             # times between progress that something it saw moving makes it look again
 WEIGHT = {"exit": 0.25, "key": 1 / 3, "switch": 2 / 3, "door": 1.0, "doorway": 1.0, "teleport": 1.0,
-          "frontier": 1.0, "unvisited": 1.0, "again": 1.0}
+          "frontier": 1.0, "unvisited": 1.0, "again": 1.0, "doubt": 1.0}
 DOORISH = ("DOOR", "BIGDOOR", "SPCDOOR", "EXITDOOR")   # textures that read as a door (but door tracks don't)
 NOT_DOOR = ("DOORTRAK", "DOORSTOP")
 NEARBY = 512          # a floor or ceiling that moves this close to a wall it searched is what it found
@@ -239,6 +243,8 @@ class Explorer(pt.Run):
         self.movers = set()       # the sectors it has seen move since the last progress
         self._h_last, self._seen_n, self._seen_secs = None, -1, set()
         self._known = None        # sector -> (floor, ceiling) as it last saw or heard it
+        self.doubt = set()        # shut sectors it saw before a switch that moved nothing it saw or heard
+        self.no_open = {}         # door sector -> (tic, times) it last didn't open when used
         self.visited = set()      # cells within VISITED of where it has been
         # Doors a player can open by hand: line -> (door sector, key). Once
         # it has seen one, it can walk through it, opening it on the way.
@@ -430,8 +436,13 @@ class Explorer(pt.Run):
         # What it knows of the heights: what it saw just now, and what it heard move.
         if self._known is None:
             self._known = list(h)
-        for s in (seen | {s for s in moved if math.dist((x, y), self.middle(s)) <= HEAR}) - {None}:
+        knew = (seen | {s for s in moved if math.dist((x, y), self.middle(s)) <= HEAR}) - {None}
+        for s in knew:
             self._known[s] = h[s]
+        for s in knew & self.doubt:
+            self.doubt.discard(s)
+            if h[s][1] > h[s][0]:
+                self.note("open", f"{self.name(s)}, shut when it last saw it")
 
     def look_round(self):
         for _ in range(24):
@@ -486,6 +497,13 @@ class Explorer(pt.Run):
         """Sectors of the doors it has seen and can open."""
         have = self.keys()
         return {bs for i, (bs, key) in self.door_lines.items() if i in self.seen_lines and (not key or key in have)}
+
+    def shut_seen(self, h):
+        """Shut sectors it has seen beside a floor there's room to stand on
+        (doors with no use action, bars; not the doors it opens by hand)."""
+        use = {bs for bs, _key in self.door_lines.values()}
+        return {s for s in self.seen_sectors() - use if h[s][1] <= h[s][0]
+                and any(h[n][1] - h[n][0] >= pt.HEIGHT_P for n in self.geo.neighbours(s))}
 
     def heights_known(self):
         """The heights as it knows them: each sector as it last saw or heard
@@ -694,7 +712,8 @@ class Explorer(pt.Run):
                 continue
             if spec.trigger == "D":
                 if (flags & ML_SECRET and i not in self.door_lines) or bs is None or \
-                        h[bs][1] - h[bs][0] >= pt.HEIGHT_P or ("door", bs) in self.done:
+                        h[bs][1] - h[bs][0] >= pt.HEIGHT_P or ("door", bs) in self.done or (
+                        bs in self.no_open and self.tics - self.no_open[bs][0] < RETRY * 2 ** (self.no_open[bs][1] - 1)):
                     continue
                 kind, sides = "door", (0, 1)
             elif spec.trigger in ("S1", "SR") and not (spec.kind == "lift" and bs is not None and h[bs][1] > h[bs][0]
@@ -752,6 +771,24 @@ class Explorer(pt.Run):
                     c = self.near(self.spot(i, side, 32), dist, use=i)
                     if c:
                         out.append((dist[c], "doorway", c, ("wall", i, side)))
+        # A shut place it saw before a switch that moved nothing it saw or
+        # heard: it goes where it can see it again (the switch may have opened it).
+        for s in self.doubt:
+            if ("doubt", s) in self.failed:
+                continue
+            best = None
+            for i in g.sector_lines[s]:
+                fs, bs = g.lines[i][5:7]
+                if i not in self.seen_lines or bs is None:
+                    continue
+                side = 0 if bs == s else 1   # the side away from s
+                if h[(fs, bs)[side]][1] - h[(fs, bs)[side]][0] < pt.HEIGHT_P:
+                    continue
+                c = self.near(self.spot(i, side, 64), dist)
+                if c and (best is None or dist[c] < dist[best[0]]):
+                    best = (c, i)
+            if best:
+                out.append((dist[best[0]], "doubt", best[0], ("doubt", s, best[1])))
         for c in dist:
             if c not in self.looked and ("cell", c) not in self.failed and self.lift_of(c) is None \
                     and self.frontier(c, closed):
@@ -1017,6 +1054,14 @@ class Explorer(pt.Run):
             self.go_to(c, prev, lv)
             self.look_round()
             return
+        if what[0] == "doubt":
+            _, s, i = what
+            self.go_to(c, prev, lv)
+            a, b = self.geo.lines[i][:2]
+            self.face(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))
+            self.tic(n=LOOK_EVERY)
+            self.doubt.discard(s)   # seen again (look() noted it if open), or not to be seen from here
+            return
         if what[0] == "key":
             self.go_to(c, prev, lv, final=what[3])
             if any(o.id == what[1] for o in self.state().objects):
@@ -1050,6 +1095,7 @@ class Explorer(pt.Run):
             self.quiet(before)
         pressed = self.heights()
         if spec.trigger in ("G1", "GR"):
+            known = self.heights_known()
             self.shoot(i, side)
         else:
             self.face(mid)
@@ -1058,6 +1104,7 @@ class Explorer(pt.Run):
             if spec.trigger in ("S1", "SR") and self.use_blocked(i):
                 raise pt.Abort("a wall is in the way of the switch from here")
             pressed = self.heights()
+            known = self.heights_known()
             self.press()
         a, b, _flags, _sp, tag, fs, bs = self.geo.lines[i]
         if kind == "door":
@@ -1107,6 +1154,24 @@ class Explorer(pt.Run):
                     self.door_lines[j] = (far, spec.key)
         if kind in ("switch", "again") and not heard:
             self.look_round()   # as a player does: what did that do?
+        if kind == "door" and self.heights()[bs][1] <= pressed[bs][1] \
+                and self.heights()[bs][1] - self.heights()[bs][0] < pt.HEIGHT_P:
+            # It didn't open (bars in front, a wall in the way, a key it
+            # doesn't know it needs): not done, worth another go a minute
+            # later, then two, and so on.
+            self.done.discard(("door", bs))
+            self.note("door", f"{self.name(bs)} didn't open")
+            self.no_open[bs] = (self.tics, self.no_open.get(bs, (0, 0))[1] + 1)
+        if kind in ("switch", "again"):
+            now = self.heights_known()
+            if lowered or heard or any(now[s] != known[s] for s in range(len(now)) if s not in self.geo.lifts):
+                self.doubt = set()
+            else:
+                self.doubt = self.shut_seen(now)
+                if self.doubt:
+                    names = sorted(self.name(s) for s in self.doubt)
+                    self.note("doubt", f"nothing it saw moved: {len(names)} shut places to look at again: "
+                              f"{', '.join(names[:8])}{'...' if len(names) > 8 else ''}")
 
     def seen_lifts(self):
         """Lifts it has seen (a side of a line it has seen)."""
