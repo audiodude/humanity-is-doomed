@@ -56,6 +56,13 @@ from afar, then uses again, once each, the repeatable switches it has used (a
 door it opened may have shut behind it: logged as "switch ... again", not
 progress). Before giving up it waits for anything it can see moving to stop.
 
+Drops: a place past a drop it couldn't climb back up (no way back to where it
+stands on foot, by a lift or through a teleporter it has used, as far as it
+knows) with nothing there but floor it has seen all of, no edge to look past
+(a pit), it leaves for last, after searching the walls it can come back from,
+as a player doesn't jump down where they see no way back up. A key, switch,
+door, teleporter or exit down there it goes for as before.
+
 Lifts: it walks over a lift it can step or drop onto and off as it stands;
 otherwise it calls it with a switch that moves it: one it has seen tagged to
 it (on the lift's edge, on the wall of a lift booth, across the room), or one
@@ -548,6 +555,7 @@ class Explorer(pt.Run):
                 for di in range(-2, 3):
                     for dj in range(-2, 3):
                         jumps.setdefault((a[0] + di, a[1] + dj), []).append((t, i))
+        self._jumps = jumps
         # A cell whose box stands on a step its centre is beside (the side of
         # a stair, a ledge's lip) holds the player up only while it doesn't
         # drift off: a way up the middle costs less than one along the edge.
@@ -1607,7 +1615,7 @@ class Explorer(pt.Run):
                 del self.gave_up[t]
                 self.failed.discard(t)
                 self.tries[t] = 0
-            opts = self.options(lv, dist)
+            opts, pits = self.split_pits(self.options(lv, dist), dist, lv)
             if not opts and (self.blocked or self.failed or self.static or self.dead) and not self.retried:
                 # Before giving up, try again what it got stuck on once: a lift
                 # may be down now, a door it bumped into open, a lift that didn't
@@ -1623,7 +1631,8 @@ class Explorer(pt.Run):
             if not opts:
                 # Nothing left it knows of: as a stuck player does, go along
                 # the walls it has seen using them and shooting them.
-                opts = self.search_options(dist, lv)
+                opts, more = self.split_pits(self.search_options(dist, lv), dist, lv)
+                pits += more
                 if not opts and self.blocked:
                     # What it marked as in the way may wall it in where it
                     # stands: look again without it before giving up.
@@ -1634,6 +1643,11 @@ class Explorer(pt.Run):
                     self.revived = True
                     self.dead.clear()
                     continue
+                if not opts and pits:
+                    # Nothing left up here: down into the pit, then.
+                    self.note("drop", "nothing left up here: down where it sees no way back up")
+                    self.searching = True   # (its search goes on down there)
+                    opts = pits
                 if not opts:
                     done = [f"searched {len(self.searched)} walls"] if self.searched else []
                     done += [f"crossed {len(self.tried)} edges"] if self.tried else []
@@ -1681,6 +1695,73 @@ class Explorer(pt.Run):
                     self.event("exit", "walked over the exit")
                 return None
         return f"--max-time {self.args.max_time:g} min"
+
+    def way_back(self, dist, lv):
+        """The cells it can get to (dist) from which it knows a way back to
+        where it stands: on foot, by a lift, through a teleporter it has used."""
+        plan = self.plan
+        s = plan.free_near(plan.cell(self.pos()), lv)
+        rev = {}
+        for c, ts in self._jumps.items():
+            for t, _i in ts:
+                rev.setdefault(t, []).append(c)
+        back, todo = {s}, [s]
+        while todo:
+            c = todo.pop()
+            for n in rev.get(c, ()):
+                if n in dist and n not in back:
+                    back.add(n)
+                    todo.append(n)
+            for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                n = (c[0] + di, c[1] + dj)
+                if n not in dist or n in back or not plan.can_step(n, c, lv) or (n, c) in plan.cut \
+                        or plan.blocked(n, c):
+                    continue
+                if di and dj and not (plan.can_step(n, (c[0], n[1]), lv) and plan.can_step(n, (n[0], c[1]), lv)):
+                    continue
+                back.add(n)
+                todo.append(n)
+        return back
+
+    def split_pits(self, opts, dist, lv):
+        """Options down in a pit (past a drop with no way back, as far as it
+        knows, in ground it has seen all of) it leaves for last, unless there's
+        something there to go for (a key, switch, door, teleporter, the exit):
+        (the rest, those)."""
+        if not opts:
+            return opts, []
+        back = self.way_back(dist, lv)
+        if len(back) == len(dist):
+            return opts, []
+        g = self.geo
+        h = self.heights_known()
+        closed = {s for s, (f, c) in enumerate(h) if c - f <= 0}
+        pit = {}   # cell past a drop -> it's in a pit
+
+        def in_pit(c):
+            if c in back or c not in dist:
+                return False
+            if c not in pit:
+                part, todo, edge = {c}, [c], False
+                while todo and not edge:
+                    x = todo.pop()
+                    edge = self.frontier(x, closed)
+                    for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                        n = (x[0] + di, x[1] + dj)
+                        if n in dist and n not in back and n not in part and 0 <= n[0] < g.nx and 0 <= n[1] < g.ny:
+                            part.add(n)
+                            todo.append(n)
+                pit.update(dict.fromkeys(part, not edge))
+            return pit[c]
+
+        keep, later = [], []
+        for o in opts:
+            _, kind, c, what = o
+            if what[0] == "cross":   # where crossing the edge takes it
+                c = self.plan.cell(self.spot(what[1], 1 - what[2], 24))
+            (later if kind in ("frontier", "unvisited", "again", "doubt", "wall", "cross") and in_pit(c)
+             else keep).append(o)
+        return keep, later
 
     def missed(self, what, c, chances):
         """It didn't get to `what` (at cell c): after `chances` goes give up on it."""
