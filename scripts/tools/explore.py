@@ -244,6 +244,7 @@ class Explorer(pt.Run):
         self._h_last, self._seen_n, self._seen_secs = None, -1, set()
         self._known = None        # sector -> (floor, ceiling) as it last saw or heard it
         self.doubt = set()        # shut sectors it saw before a switch that moved nothing it saw or heard
+        self.no_open = {}         # door sector -> (tic, times) it last didn't open when used
         self.visited = set()      # cells within VISITED of where it has been
         # Doors a player can open by hand: line -> (door sector, key). Once
         # it has seen one, it can walk through it, opening it on the way.
@@ -711,7 +712,8 @@ class Explorer(pt.Run):
                 continue
             if spec.trigger == "D":
                 if (flags & ML_SECRET and i not in self.door_lines) or bs is None or \
-                        h[bs][1] - h[bs][0] >= pt.HEIGHT_P or ("door", bs) in self.done:
+                        h[bs][1] - h[bs][0] >= pt.HEIGHT_P or ("door", bs) in self.done or (
+                        bs in self.no_open and self.tics - self.no_open[bs][0] < RETRY * 2 ** (self.no_open[bs][1] - 1)):
                     continue
                 kind, sides = "door", (0, 1)
             elif spec.trigger in ("S1", "SR") and not (spec.kind == "lift" and bs is not None and h[bs][1] > h[bs][0]
@@ -772,6 +774,8 @@ class Explorer(pt.Run):
         # A shut place it saw before a switch that moved nothing it saw or
         # heard: it goes where it can see it again (the switch may have opened it).
         for s in self.doubt:
+            if ("doubt", s) in self.failed:
+                continue
             best = None
             for i in g.sector_lines[s]:
                 fs, bs = g.lines[i][5:7]
@@ -1052,11 +1056,11 @@ class Explorer(pt.Run):
             return
         if what[0] == "doubt":
             _, s, i = what
-            self.doubt.discard(s)
             self.go_to(c, prev, lv)
             a, b = self.geo.lines[i][:2]
             self.face(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))
             self.tic(n=LOOK_EVERY)
+            self.doubt.discard(s)   # seen again (look() noted it if open), or not to be seen from here
             return
         if what[0] == "key":
             self.go_to(c, prev, lv, final=what[3])
@@ -1152,11 +1156,12 @@ class Explorer(pt.Run):
             self.look_round()   # as a player does: what did that do?
         if kind == "door" and self.heights()[bs][1] <= pressed[bs][1] \
                 and self.heights()[bs][1] - self.heights()[bs][0] < pt.HEIGHT_P:
-            # It didn't open (bars in front, a wall in the way): not done,
-            # worth another go a minute later.
+            # It didn't open (bars in front, a wall in the way, a key it
+            # doesn't know it needs): not done, worth another go a minute
+            # later, then two, and so on.
             self.done.discard(("door", bs))
             self.note("door", f"{self.name(bs)} didn't open")
-            self.missed(what, c, 1)
+            self.no_open[bs] = (self.tics, self.no_open.get(bs, (0, 0))[1] + 1)
         if kind in ("switch", "again"):
             now = self.heights_known()
             if lowered or heard or any(now[s] != known[s] for s in range(len(now)) if s not in self.geo.lifts):
@@ -1164,7 +1169,9 @@ class Explorer(pt.Run):
             else:
                 self.doubt = self.shut_seen(now)
                 if self.doubt:
-                    self.note("doubt", f"nothing it saw moved: {len(self.doubt)} shut places to look at again")
+                    names = sorted(self.name(s) for s in self.doubt)
+                    self.note("doubt", f"nothing it saw moved: {len(names)} shut places to look at again: "
+                              f"{', '.join(names[:8])}{'...' if len(names) > 8 else ''}")
 
     def seen_lifts(self):
         """Lifts it has seen (a side of a line it has seen)."""
