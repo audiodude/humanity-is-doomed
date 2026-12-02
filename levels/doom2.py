@@ -182,6 +182,7 @@ MONSTER_DOORS = {DR_DOOR}   # the only manual door a monster opens (never an ML_
 # The builder's guesses (model.floor_movers): what moves a tagged floor.
 FLOOR_LOWERERS = {S1_FLOOR_LOWEST, W1_FLOOR_LOWEST, SR_FLOOR_LOWEST, WR_FLOOR_LOWEST}
 FLOOR_RAISERS = {S1_RAISE_CHANGE, W1_RAISE_CHANGE, SR_RAISE_CHANGE, WR_RAISE_CHANGE,
+                 S1_FLOOR_NEXT, W1_FLOOR_NEXT, SR_FLOOR_NEXT, WR_FLOOR_NEXT,
                  S1_FLOOR_NEXT_FAST, W1_FLOOR_NEXT_FAST, SR_FLOOR_NEXT_FAST, WR_FLOOR_NEXT_FAST}
 
 
