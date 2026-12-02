@@ -80,7 +80,7 @@ gzdoom -iwad doom2.wad -file wads/CATHEDRAL.WAD
 
 *Mazes, a different kind on each map.*
 
-`wads/LABRYNTH.WAD` is the test set for the `doom-maze` skill ([agent skills](docs/builder.md#agent-skills)): each map is designed around a maze. It has two maps so far.
+`wads/LABRYNTH.WAD` is the test set for the `doom-maze` skill ([agent skills](docs/builder.md#agent-skills)): each map is designed around a maze. It has three maps so far.
 
 ```sh
 dsda-doom -iwad doom2 -file wads/LABRYNTH.WAD
@@ -90,6 +90,7 @@ dsda-doom -iwad doom2 -file wads/LABRYNTH.WAD
 |---|---|---|---|
 | MAP01 | The Cistern (`cistern_rings`) | A round flooded cistern whose causeway rings make a maze round a lit plinth: seen whole from the gallery, walked in by its spokes, crossed straight out by the bridge the plinth's switch raises. | 18 / 32 / 37 |
 | MAP02 | The Archive (`archive_stacks`) | Two halls of bookcases walked aisle by aisle, a lantern tower at the joint between them, and a domed reading room whose bookcases open when you walk in. | 12 / 29 / 30 |
+| MAP03 | The Bull Court (`bull_court`) | The palace labyrinth: three districts on three grids, walked between high walls, winding in to a sunken court where a bronze bull stands and the Minotaur waits. | 23 / 47 / 53 |
 
 ## The level builder
 

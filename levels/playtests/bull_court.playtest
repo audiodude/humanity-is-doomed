@@ -1,0 +1,174 @@
+# The Bull Court wiring test: the archive stair and the yard (the shotgun),
+# the gate and the plaza, the Old Walls' south quarter (the super shotgun,
+# secret 1) and north row (the chaingun), the serpentine and the c5 run, the
+# arch down, the Undercroft's dark run to the little well (the teleport
+# ambush's closet opens), its east vaults (the blue armor, secret 2), the
+# great well and the home pad, the step up into the walk, the south and east
+# windows (the second ambush's closet opens), the loop to the gate cell, the
+# west half (the west window), the outer ring (secret 3), the court gate (the
+# gate shuts, the closets open, the gate opens again), the exit.
+#   uv run --with vizdoom scripts/tools/playtest.py bull_court
+
+# The archive stair: the yard below, the facade and the gate across it.
+look 0 -4
+shot start
+walk -880 1408
+expect floor -880 1408 == 32
+walk -640 1408
+expect has Shotgun
+look 0 0
+shot facade
+
+# The gate: through it, the plaza's light and the fountain.
+open -80 1408
+walk -100 1408
+look 0 0
+shot gate_open
+walk 64 1408
+expect floor 64 1408 == 0
+
+# The plaza: three openings round the fountain; the medikit.
+killall
+walk 272 1500
+look 0 -4
+shot plaza
+# The east stub (4,8): the clip.
+walk 832 1600
+expect has Clip
+
+# The south quarter: out the south opening, down to the super shotgun at (3,0).
+walk 448 1024 448 832 256 832 256 640 64 640 64 448 64 256 64 64 448 64 448 256 640 256 640 64
+expect has SuperShotgun
+# The stimpack at (1,5) (c), then the carved face at (0,6) (secret 1).
+walk 256 1024
+walk 64 1216
+look 180 0
+shot carved_face
+open -8 1216
+walk -72 1216
+expect has Backpack
+expect secrets == 1
+
+# The serpentine: north out of the plaza, west, up and east to the north loop.
+walk 448 1792 448 1984
+expect has Shell
+# The north row's dead end: the chaingun at (1,11).
+walk 256 2176
+expect has Chaingun
+look 0 0
+shot north_row
+# The north loop, then south down c5 to the arch.
+walk 832 2368 1024 2176 1024 1792 832 1792 1024 1792
+walk 1024 1024
+look 270 0
+shot c5_arch
+walk 1024 928
+expect floor 1024 928 == -16
+
+# The Undercroft: down the arch, west and down c4 to the dark y0 run.
+walk 1024 832
+expect floor 1024 832 == -32
+look 270 0
+shot undercroft
+killall
+walk 1152 64
+look 0 0
+shot y0_run
+# The little well; north into the 4-way opens the closet behind the well.
+walk 1920 64
+look 90 -20
+shot little_well
+walk 1824 256
+expect ceil 1952 -24 > 312
+# The loop off the 4-way to f (5,3).
+walk 1056 640
+expect pos 1056 640 32
+# The east vaults: the blue armor at (15,3) (d), the carved face at (15,0) (secret 2).
+walk 2016 256 2976 640
+expect has BlueArmor
+walk 3264 64
+open 3296 0
+walk 3296 -80
+expect has Soulsphere
+expect secrets == 2
+# The great well (G) and g at (11,2), the home pad's lit niche in its east
+# wall (the pad's teleport is checked by its own engine run: a walk can't
+# follow the player through it).
+walk 2304 448
+expect has ShellBox
+walk 2496 448
+look 0 0
+shot great_well
+
+# The step up: from (11,3) into the outer ring at 270 degrees.
+walk 2240 740
+expect floor 2240 740 == -16
+walk 2240 832
+expect floor 2240 832 == 0
+look 90 0
+shot walk_entry
+killall
+# Four cells in: the south window at r1:12.
+walk 2240 1216
+expect floor 2240 1216 == 16
+look 90 0
+shot south_window
+
+# East round the court: ring 2, then the east window at r1:0, where the
+# second ambush's closet opens.
+walk 2439 1050 2772 1572 2816 1800
+expect ceil 3288 1792 > 280
+look 180 0
+shot east_window
+killall
+# The loop r2:2-r2:5 and in to the gate cell r1:4.
+walk 2772 2012 2905 2176 2439 2534 2460 2324 2240 2368
+look 270 0
+shot gate_cell
+
+# The west half (the other way round): the west window at r1:8, h and i.
+walk 1697 2335
+walk 1575 2176
+walk 1664 1792
+look 0 0
+shot west_window
+# The outer ring: k (r3:7), secret 3 at r3:3, j (r3:17).
+walk 2372 2702 2383 2782
+expect has ArmorBonus
+walk 3038 2325
+open 3098 2365
+walk 3155 2403
+expect has RocketLauncher
+expect secrets == 3
+walk 1298 1605
+expect has ClipBox
+
+# The court gate: back to r1:4, open it: the reveal.
+walk 2240 2368
+open 2240 2276
+walk 2240 2236
+look 270 -8
+shot reveal
+# Down the gate stair: the closets open and the gate shuts behind you.
+walk 2240 2135
+wait 140
+expect ceil 2240 2268 == 16
+expect ceil 2576 2128 > -48
+expect ceil 1904 2128 > -48
+expect ceil 1904 1456 > -48
+look 90 0
+shot gate_shut
+killall
+# The gate opens again 30 s later.
+wait 1300
+expect ceil 2240 2268 > 100
+walk 2240 1980
+look 315 0
+shot court
+
+# The exit door across the court, the switch under its sign.
+open 2573 1459
+walk 2649 1383
+look 315 0
+shot exit_room
+exit 2714 1317
