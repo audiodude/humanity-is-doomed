@@ -37,6 +37,8 @@ Write **five concepts**, each one paragraph:
 
 Make the five structurally different from each other and from the maps in step 1: five different plans, none a plan the target WAD already has twice. Central rooms and rooms you return to are fine; a central room with a key in each wing off it is the template, and there are better alternatives.
 
+A maze is a good part of a larger map: a section the route passes through, or an excursion off it, with open spaces, set pieces and fights around it. A map that is only a maze isn't fun. Four maze-only maps (LABRYNTH.WAD, 2026-12) went from "strange" to "boring" to at best "mixed" in the user's blind plays, even as each fixed the last one's faults. So pitch `maze` as one of a map's parts, not its plan, and use `doom-maze` (skill://doom-maze) to design that part.
+
 For a set of maps, pitch for the whole set in one pass so the maps differ from one another; parallel designers working blind converge on the same idea.
 
 The **Menu** at the end has ideas for a concept's hook, fights and look. Take the ones a concept calls for; none is required.

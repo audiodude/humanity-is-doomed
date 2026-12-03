@@ -80,7 +80,7 @@ gzdoom -iwad doom2.wad -file wads/CATHEDRAL.WAD
 
 *Mazes, a different kind on each map.*
 
-`wads/LABRYNTH.WAD` is the test set for the `doom-maze` skill ([agent skills](docs/builder.md#agent-skills)): each map is designed around a maze. It has four maps so far.
+`wads/LABRYNTH.WAD` is the test set for the `doom-maze` skill ([agent skills](docs/builder.md#agent-skills)): each map is designed around a maze. It has four maps. Each fixed the last one's faults, but none was more than mixed fun in blind play, and the lesson went into `doom-design`: a maze is a good section of a larger map, and a maze-only map isn't fun.
 
 ```sh
 dsda-doom -iwad doom2 -file wads/LABRYNTH.WAD
