@@ -1,0 +1,268 @@
+# The Works of Daedalus wiring test: the drafting hall, W-out (the leat, the
+# sluice house, the far leat's chaingun), the arch into the Foundry, the blue
+# door, the furnace, the east works (the super shotgun, secret 1, the postern
+# home), the chimney and the blue key (its x-gate shuts, the pocket opens),
+# the blue door into the Joinery, the saw-pit nook's window, the west timber
+# yard (blue armor, secret 2, the postern into the blue pocket), the yellow
+# key and its pocket, the yellow door into W-main, the postern to the
+# Joinery, the culvert, the spillway, the mill wheel, the cisterns (secret 3,
+# the postern into the anvil hall), the red key (its gates, here and in the
+# Joinery), the precinct lap past the six windows, the red door, the court
+# gate (the step lines drop the closets' platforms and shut the gate), the exit.
+#   uv run --with vizdoom scripts/tools/playtest.py daedalus_works
+
+# The drafting hall: the maze's corner ahead, the hall door and its bars on the left.
+look 180 0
+shot start
+walk 2040 120
+expect has Shotgun
+walk 2090 -170
+look 163 0
+shot hall_bars
+open 1810 -310
+walk 1692 -310
+expect floor 1692 -310 == 0
+
+# W-out: north along the outer wall to the leat (ankle-deep, lit), the sluice house.
+killall
+walk 1584 -496
+look 240 0
+shot leat
+walk 1476 -682
+expect floor 1476 -682 == -8
+walk 1368 -868 1152 -868 1260 -682 1368 -496
+look 120 10
+shot sluice_house
+
+# The far leat: back up and round the loop to (a), the chaingun.
+walk 1260 -682 1152 -868 1368 -868 1260 -1054 1044 -1054 828 -1054 936 -868 1044 -682
+expect has Chaingun
+
+# The arch FW-1: out of the sluice house at W(6,0), up two steps into the Foundry.
+walk 936 -868 828 -1054 1044 -1054 1152 -868 1260 -682 1368 -496 1260 -310 1368 -124
+look 90 0
+shot arch_fw1
+walk 1422 -31
+expect floor 1422 -31 == 8
+walk 1422 31
+expect floor 1422 31 == 16
+walk 1368 124
+expect floor 1368 124 == 24
+
+# F-out: the anvil hall, the j3 run west, the slag step, the blue door (locked).
+walk 1260 310 1044 310 828 310
+look 150 0
+shot anvil_hall
+walk 720 496 612 682 396 682 180 682 -36 682
+expect floor -252 682 == 40
+walk -252 682
+walk -360 868 -468 1054 -576 1240
+expect has Clip
+look 180 0
+shot blue_door
+
+# East along row j6 into the furnace, round the hearth.
+walk -360 1240 -144 1240 72 1240 288 1240 396 1054
+look 330 0
+shot furnace
+walk 612 1054 504 1240
+
+# The east works: from the furnace's east side round to the super shotgun (b),
+# the carved face (secret 1), and down to the postern home at F(8,0).
+walk 612 1054 720 868 936 868 1152 868 1368 868 1260 1054 1152 1240 1044 1426
+expect has SuperShotgun
+walk 828 1426
+look 120 0
+shot carved_face_1
+open 792 1496
+walk 792 1548
+expect has GreenArmor
+expect secrets == 1
+walk 828 1426 936 1240 1044 1054 828 1054 936 868 1152 868 1260 682 1044 682 1152 496 936 496 828 682
+walk 1044 682 1260 682 1152 868 1368 868 1476 682 1584 496 1692 310 1800 124
+look 0 0
+shot postern_home
+open 1926 124
+walk 1990 150
+expect pos 1990 150 24
+
+# Back to the chimney, and west to the blue key: its x-gate shuts behind, the two
+# gates of the pocket open.
+walk 1800 124 1692 310 1584 496 1476 682 1368 868 1152 868 936 868 720 868 612 1054 504 1240 396 1426
+expect floor 396 1426 == 32
+look 180 0
+shot chimney
+expect ceil 75 1431 > 24
+expect ceil -141 1431 == 24
+walk 180 1426 -83 1426
+expect has BlueCard
+wait 105
+expect ceil 75 1431 == 24
+expect ceil -141 1431 > 100
+expect ceil -627 1338 > 100
+look 177 0
+shot blue_pocket
+
+# The pocket, along the outer wall, out beside the blue door; through it, up into the Joinery.
+walk -252 1426 -468 1426 -684 1426 -576 1240
+open -711 1240
+walk -792 1116
+expect floor -792 1116 == 48
+
+# J-out: the landing, the saw pit, the nook: the tower's exit face through its bars,
+# the red door on the left, an iron gate on the right.
+walk -684 930 -576 744 -468 558 -360 372
+look 314 6
+shot nook_window
+look 60 0
+shot nook_red_door
+
+# The west timber yard: blue armor and the carved face (secret 2) at J(7,7), the
+# postern at J(7,0) into the blue pocket.
+walk -468 558 -576 744 -684 930 -792 744 -900 558 -1008 744 -1116 930 -1224 744 -1332 558 -1440 372 -1548 186 -1656 0
+expect has BlueArmor
+look 240 0
+shot carved_face_2
+open -1699 -66
+walk -1744 -92
+expect has RocketLauncher
+expect secrets == 2
+walk -1656 0 -1548 186 -1440 372 -1332 558 -1224 744 -1116 930 -1008 744 -900 558 -792 744 -900 930 -1008 1116 -900 1302
+look 60 0
+shot postern_jf
+open -832 1418
+walk -684 1426
+expect pos -684 1426 32
+walk -900 1302 -1008 1116 -900 930 -792 744 -684 558
+
+# Up through (3,2), (3,3), west along row k3 to the glue kitchen, up to the yellow door (locked).
+walk -576 372 -684 186 -792 0 -684 -186 -576 -372 -468 -558
+expect floor -468 -558 == 32
+walk -576 -744 -684 -930
+look 300 0
+shot yellow_door
+
+# On to the feather loft, over the plank bridge, round to the wing frames and the yellow key.
+walk -792 -744 -684 -558 -792 -372 -900 -186
+look 180 -10
+shot loft
+walk -1008 0 -1116 -186 -1224 0 -1332 -186
+expect floor -1332 -186 == 64
+walk -1224 -372 -1332 -558 -1224 -744 -1116 -930
+expect ceil -1063 -863 > 48
+expect ceil -951 -832 == 48
+walk -983 -701
+expect has YellowCard
+wait 105
+expect ceil -1063 -863 == 48
+expect ceil -951 -832 > 100
+expect ceil -735 -1018 > 100
+
+# The yellow pocket, out beside the yellow door; down through it into W-main.
+walk -900 -930 -792 -1116 -684 -930
+open -617 -1046
+walk -468 -1054
+expect floor -468 -1054 == -16
+look 240 0
+shot wmain_landing
+
+# W-main: the outfall, and the postern at W(0,7) into the Joinery's wing frames.
+walk -576 -1240
+expect floor -576 -1240 == -32
+walk -360 -1240 -468 -1426 -684 -1426
+look 180 0
+shot postern_wj
+open -819 -1426
+walk -900 -1302
+expect pos -900 -1302 32
+walk -684 -1426 -468 -1426 -252 -1426
+
+# The culvert, the spillway, round to the mill wheel.
+walk -36 -1426
+look 0 0
+shot culvert
+walk 72 -1240 288 -1240 180 -1426 396 -1426 504 -1240
+expect floor 504 -1240 == -32
+walk 612 -1054 396 -1054 180 -1054 -36 -1054
+look 120 0
+shot mill_wheel
+
+# The cisterns: secret 3 at W(5,0), the postern at W(4,0) into the anvil hall.
+walk 180 -1054 396 -1054 504 -868 612 -682 720 -496 828 -310 1044 -310 1152 -124
+look 60 0
+shot carved_face_3
+open 1188 -54
+walk 1188 8
+expect has Soulsphere
+expect secrets == 3
+walk 1152 -124 936 -124
+look 60 0
+shot postern_wf
+open 1003 -8
+walk 936 124
+expect pos 936 124 32
+walk 936 -124 828 -310 720 -496 612 -682 504 -868 396 -1054 180 -1054 -36 -1054 -144 -868 -360 -868 -252 -682
+
+# The red key: its x-gate shuts behind, the gate beside it opens into the precinct,
+# and the gate in the Joinery's nook opens far off.
+expect ceil -141 -677 > -16
+expect ceil 21 -584 == -16
+expect ceil -411 284 == 24
+walk 11 -682
+expect has RedCard
+wait 150
+expect ceil -141 -677 == -16
+expect ceil 21 -584 > 100
+expect ceil -411 284 > 100
+
+# The precinct lap: the waterfall face, the arch into the Joinery's ring, the lancet,
+# the gate the red key opened, the nook, the red door.
+walk 72 -496 -144 -496
+look 74 4
+shot win_270
+walk -360 -372 -468 -186
+look 22 4
+shot win_210
+walk -576 0 -468 186
+expect floor -446 223 == 0
+walk -360 372
+look 314 6
+shot win_150
+open -293 488
+walk -144 496
+expect floor -144 496 == -24
+
+# The Foundry's ring: the horned face, the furnace mouth; the arch into the Waterworks' ring.
+walk 72 496
+look 262 4
+shot win_90
+walk 288 496 396 310 504 124
+look 194 4
+shot win_30
+walk 504 -124
+look 166 4
+shot win_330
+walk 396 -310
+look 180 0
+shot court_gate
+
+# The court gate: the reveal. Down the steps the platforms drop and the gate shuts for 30 s.
+open 297 -310
+look 142 0
+shot reveal
+expect floor -380 -2650 == 152
+walk 223 -310 -171 144
+wait 70
+expect ceil 288 -310 == -24
+expect floor -380 -2650 == 120
+look 320 0
+shot court
+
+# The exit: the door under EXITSIGN, the switch in the tower.
+open -80 46
+walk -4 2
+look 330 0
+shot exit_room
+wait 1050
+expect ceil 288 -310 > 0
+exit 72 -42
